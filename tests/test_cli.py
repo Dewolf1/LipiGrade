@@ -1,0 +1,206 @@
+import csv
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from indicread.cli import main as cli_main
+from indicread.dataset import assign_grouped_splits, build_record, save_corpus
+
+
+class TestCliWorkflow(unittest.TestCase):
+    def test_end_to_end_audit_train_eval_and_export(self):
+        easy_docs = [
+            ("d1", "बिल्ली घर आई। उसने दूध पिया। वह सो गई। शाम हो गई।"),
+            ("d2", "राम ने आम खाया। सीता स्कूल गई। चिड़िया गाना गा रही थी।"),
+            ("d3", "नदी में नाव चली। बच्चे बहुत खुश हुए। सूरज चमक रहा था।"),
+            ("d4", "हवा धीरे चली। पत्ते हिलने लगे। बारिश की बूंदें गिर पड़ीं।"),
+            ("d5", "दादी ने कहानी सुनाई। सब बच्चे ध्यान से सुनते रहे। रात हो गई।"),
+        ]
+        hard_docs = [
+            ("d6", "संवैधानिक लोकतंत्र में संस्थागत उत्तरदायित्व एवं प्रशासनिक पारदर्शिता अत्यंत आवश्यक मानी जाती है।"),
+            ("d7", "अर्थव्यवस्था में मुद्रास्फीति तथा राजकोषीय नीति के पारस्परिक प्रभावों का गहन विश्लेषण किया जाता है।"),
+            ("d8", "वैज्ञानिक अनुसंधान में परिकल्पनाओं के परीक्षण हेतु प्रायोगिक प्रमाणों का व्यवस्थित संकलन आवश्यक होता है।"),
+            ("d9", "जैवविविधता के संरक्षण हेतु पर्यावरणीय नीतियों का प्रभावी क्रियान्वयन समय की महत्वपूर्ण आवश्यकता है।"),
+            ("d10", "संचार प्रौद्योगिकी के विकास ने वैश्विक सूचना तंत्र की संरचना में व्यापक परिवर्तन उत्पन्न किया है।"),
+        ]
+        recs = []
+        for idx, (doc, txt) in enumerate(easy_docs):
+            recs.append(
+                build_record(
+                    record_id=f"hi-e-{idx}",
+                    language="hi",
+                    text=txt,
+                    difficulty_tier=1,
+                    raw_source_level="level_1",
+                    label_basis="pratham_reading_level",
+                    domain="children_fiction",
+                    source_name="test",
+                    source_doc_id=doc,
+                    source_title=doc,
+                    source_url="https://example.org",
+                    author="author",
+                    license_name="CC BY 4.0",
+                    attribution="author",
+                )
+            )
+        for idx, (doc, txt) in enumerate(hard_docs):
+            recs.append(
+                build_record(
+                    record_id=f"hi-h-{idx}",
+                    language="hi",
+                    text=txt,
+                    difficulty_tier=5,
+                    raw_source_level="wiki",
+                    label_basis="wikimedia_encyclopedic_prose",
+                    domain="encyclopedic_informational",
+                    source_name="Wikipedia",
+                    source_doc_id=doc,
+                    source_title=doc,
+                    source_url="https://hi.wikipedia.org",
+                    author="Wikipedia contributors",
+                    license_name="CC BY-SA 4.0",
+                    attribution="Wikipedia contributors",
+                )
+            )
+
+        split_recs = assign_grouped_splits(recs, train_ratio=0.60, dev_ratio=0.20, seed=7)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            corpus_path = tmp_path / "bench.jsonl"
+            weights_path = tmp_path / "weights.json"
+            eval_json = tmp_path / "eval.json"
+            blind_csv = tmp_path / "blind.csv"
+            save_corpus(split_recs, corpus_path)
+
+            self.assertEqual(cli_main(["audit", "--corpus", str(corpus_path), "--min-words", "8"]), 0)
+            self.assertEqual(cli_main(["train", "--corpus", str(corpus_path), "--out", str(weights_path)]), 0)
+            self.assertTrue(weights_path.exists())
+            self.assertEqual(
+                cli_main([
+                    "eval",
+                    "--corpus", str(corpus_path),
+                    "--split", "test",
+                    "--weights", str(weights_path),
+                    "--json-out", str(eval_json),
+                ]),
+                0,
+            )
+            loaded_eval = json.loads(eval_json.read_text(encoding="utf-8"))
+            self.assertTrue(len(loaded_eval) >= 4)
+            self.assertEqual(
+                cli_main(["inspect-errors", "--corpus", str(corpus_path), "--lang", "hi", "--weights", str(weights_path)]),
+                0,
+            )
+            self.assertEqual(
+                cli_main(["export-blind-sheet", "--corpus", str(corpus_path), "--lang", "hi", "--out", str(blind_csv)]),
+                0,
+            )
+            self.assertTrue(blind_csv.exists())
+
+            with blind_csv.open("r", encoding="utf-8") as bf:
+                rows = list(csv.DictReader(bf))
+            self.assertEqual(len(rows), 2)
+
+            # Populate simulated human ratings across mixed tiers and verify audit-human-sheet
+            all_csv = tmp_path / "all_blind.csv"
+            mixed = [split_recs[0], split_recs[1], split_recs[-2], split_recs[-1]]
+            with all_csv.open("w", encoding="utf-8", newline="") as fh:
+                writer = csv.writer(fh)
+                writer.writerow(["id", "language", "word_count", "text", "human_tier_1_to_5", "notes"])
+                for r in mixed:
+                    writer.writerow([r.id, r.language, r.word_count, r.text, str(r.difficulty_tier), "ok"])
+            self.assertEqual(
+                cli_main([
+                    "audit-human-sheet",
+                    "--corpus", str(corpus_path),
+                    "--sheet", str(all_csv),
+                    "--weights", str(weights_path),
+                ]),
+                0,
+            )
+            self.assertEqual(
+                cli_main([
+                    "score",
+                    "--lang", "hi",
+                    "--text", "बच्चा स्कूल गया। संविधान की प्रस्तावना महत्वपूर्ण है।",
+                    "--weights", str(weights_path),
+                    "--explain",
+                    "--json",
+                ]),
+                0,
+            )
+            md_report = tmp_path / "REPORT.md"
+            self.assertEqual(
+                cli_main([
+                    "report",
+                    "--corpus", str(corpus_path),
+                    "--weights", str(weights_path),
+                    "--out", str(md_report),
+                ]),
+                0,
+            )
+            self.assertTrue(md_report.exists())
+
+            self.assertEqual(
+                cli_main([
+                    "compare",
+                    "--lang", "hi",
+                    "--text-a", "राम घर गया। उसने आम खाया।",
+                    "--text-b", "संवैधानिक लोकतंत्र में संस्थागत उत्तरदायित्व एवं प्रशासनिक पारदर्शिता अत्यंत आवश्यक है।",
+                    "--weights", str(weights_path),
+                ]),
+                0,
+            )
+
+            batch_in = tmp_path / "batch.txt"
+            batch_out = tmp_path / "batch_scored.jsonl"
+            batch_in.write_text(
+                "राम घर गया। उसने आम खाया।\n"
+                "संवैधानिक लोकतंत्र में संस्थागत उत्तरदायित्व एवं प्रशासनिक पारदर्शिता अत्यंत आवश्यक है।\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                cli_main([
+                    "batch",
+                    "--lang", "hi",
+                    "--input", str(batch_in),
+                    "--out", str(batch_out),
+                    "--weights", str(weights_path),
+                ]),
+                0,
+            )
+            self.assertTrue(batch_out.exists())
+            scored_lines = [json.loads(ln) for ln in batch_out.read_text(encoding="utf-8").splitlines() if ln.strip()]
+            self.assertEqual(len(scored_lines), 2)
+            self.assertLess(scored_lines[0]["indicread_score"], scored_lines[1]["indicread_score"])
+
+            report_json = tmp_path / "cal_report.json"
+            report_json.write_text(
+                json.dumps({
+                    "corpus_totals": {"all": 10, "test": 2},
+                    "test_results": {"hi": loaded_eval},
+                    "within_storyweaver_t1_4": {},
+                    "lolo_zero_shot": {},
+                    "cross_lingual_parallel": {"parallel_groups": 0, "mean_cross_lang_std": 0.0},
+                    "sample_disagreements": {},
+                }),
+                encoding="utf-8",
+            )
+            dash_html = tmp_path / "dash.html"
+            self.assertEqual(
+                cli_main([
+                    "dashboard",
+                    "--corpus", str(corpus_path),
+                    "--report-json", str(report_json),
+                    "--out", str(dash_html),
+                ]),
+                0,
+            )
+            self.assertTrue(dash_html.exists())
+            self.assertIn("IndicRead Benchmark Dashboard", dash_html.read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()
+

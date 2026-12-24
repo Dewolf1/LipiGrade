@@ -1,0 +1,2511 @@
+{
+  "weights_path": "src/indicread/models/default_weights.json",
+  "corpus_totals": {
+    "all": 2474,
+    "train": 1485,
+    "dev": 372,
+    "test": 617
+  },
+  "test_results": {
+    "bn": [
+      {
+        "scorer_name": "indicread_calibrated",
+        "language": "bn",
+        "n_passages": 42,
+        "n_documents": 23,
+        "spearman_rho": 0.8935,
+        "spearman_ci95": [
+          0.7952,
+          0.9307
+        ],
+        "pearson_r": 0.949,
+        "pairwise_concordance": 0.9549,
+        "concordance_ci95": [
+          0.8971,
+          0.9917
+        ],
+        "mae": 0.3652,
+        "rmse": 0.4886,
+        "qwk": 0.9182,
+        "tier_means": {
+          "1": 1.31,
+          "2": 2.2842,
+          "3": 2.7421,
+          "5": 4.7265
+        }
+      },
+      {
+        "scorer_name": "hindi_readability_hgl",
+        "language": "bn",
+        "n_passages": 42,
+        "n_documents": 23,
+        "spearman_rho": 0.9021,
+        "spearman_ci95": [
+          0.7818,
+          0.9679
+        ],
+        "pearson_r": 0.8276,
+        "pairwise_concordance": 0.9324,
+        "concordance_ci95": [
+          0.867,
+          0.9863
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 4.9667,
+          "2": 7.701,
+          "3": 8.2611,
+          "5": 10.083
+        }
+      },
+      {
+        "scorer_name": "sinha_structural",
+        "language": "bn",
+        "n_passages": 42,
+        "n_documents": 23,
+        "spearman_rho": 0.8774,
+        "spearman_ci95": [
+          0.7571,
+          0.9279
+        ],
+        "pearson_r": 0.8955,
+        "pairwise_concordance": 0.9416,
+        "concordance_ci95": [
+          0.8681,
+          0.9927
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 2.5915,
+          "2": 3.3113,
+          "3": 3.5569,
+          "5": 5.4133
+        }
+      },
+      {
+        "scorer_name": "length_only",
+        "language": "bn",
+        "n_passages": 42,
+        "n_documents": 23,
+        "spearman_rho": 0.8781,
+        "spearman_ci95": [
+          0.7679,
+          0.9287
+        ],
+        "pearson_r": 0.857,
+        "pairwise_concordance": 0.9432,
+        "concordance_ci95": [
+          0.8756,
+          0.9888
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 2.3235,
+          "2": 2.8178,
+          "3": 3.1044,
+          "5": 4.318
+        }
+      }
+    ],
+    "gu": [
+      {
+        "scorer_name": "indicread_calibrated",
+        "language": "gu",
+        "n_passages": 45,
+        "n_documents": 21,
+        "spearman_rho": 0.932,
+        "spearman_ci95": [
+          0.8772,
+          0.9501
+        ],
+        "pearson_r": 0.9213,
+        "pairwise_concordance": 0.9684,
+        "concordance_ci95": [
+          0.9243,
+          0.9956
+        ],
+        "mae": 0.4343,
+        "rmse": 0.5823,
+        "qwk": 0.8633,
+        "tier_means": {
+          "1": 1.7552,
+          "2": 2.4429,
+          "3": 3.1593,
+          "4": 3.0737,
+          "5": 4.6547
+        }
+      },
+      {
+        "scorer_name": "hindi_readability_hgl",
+        "language": "gu",
+        "n_passages": 45,
+        "n_documents": 21,
+        "spearman_rho": 0.9659,
+        "spearman_ci95": [
+          0.9312,
+          0.9836
+        ],
+        "pearson_r": 0.9511,
+        "pairwise_concordance": 0.9863,
+        "concordance_ci95": [
+          0.9617,
+          1.0
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 4.6384,
+          "2": 5.6467,
+          "3": 8.0073,
+          "4": 8.8164,
+          "5": 10.0425
+        }
+      },
+      {
+        "scorer_name": "sinha_structural",
+        "language": "gu",
+        "n_passages": 45,
+        "n_documents": 21,
+        "spearman_rho": 0.9303,
+        "spearman_ci95": [
+          0.8728,
+          0.9564
+        ],
+        "pearson_r": 0.908,
+        "pairwise_concordance": 0.9767,
+        "concordance_ci95": [
+          0.9404,
+          0.996
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 2.4705,
+          "2": 2.8581,
+          "3": 3.492,
+          "4": 3.6625,
+          "5": 4.6233
+        }
+      },
+      {
+        "scorer_name": "length_only",
+        "language": "gu",
+        "n_passages": 45,
+        "n_documents": 21,
+        "spearman_rho": 0.8626,
+        "spearman_ci95": [
+          0.7162,
+          0.9394
+        ],
+        "pearson_r": 0.8375,
+        "pairwise_concordance": 0.9355,
+        "concordance_ci95": [
+          0.8643,
+          0.98
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 2.2623,
+          "2": 2.5776,
+          "3": 3.2002,
+          "4": 3.2279,
+          "5": 3.9578
+        }
+      }
+    ],
+    "hi": [
+      {
+        "scorer_name": "indicread_calibrated",
+        "language": "hi",
+        "n_passages": 102,
+        "n_documents": 45,
+        "spearman_rho": 0.8157,
+        "spearman_ci95": [
+          0.7112,
+          0.8796
+        ],
+        "pearson_r": 0.8831,
+        "pairwise_concordance": 0.8863,
+        "concordance_ci95": [
+          0.8315,
+          0.9262
+        ],
+        "mae": 0.47,
+        "rmse": 0.6296,
+        "qwk": 0.853,
+        "tier_means": {
+          "1": 1.8338,
+          "2": 2.054,
+          "3": 2.9295,
+          "4": 2.8006,
+          "5": 4.634
+        }
+      },
+      {
+        "scorer_name": "hindi_readability_hgl",
+        "language": "hi",
+        "n_passages": 102,
+        "n_documents": 45,
+        "spearman_rho": 0.7896,
+        "spearman_ci95": [
+          0.683,
+          0.8556
+        ],
+        "pearson_r": 0.8671,
+        "pairwise_concordance": 0.8726,
+        "concordance_ci95": [
+          0.8204,
+          0.9137
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 3.8061,
+          "2": 4.2047,
+          "3": 5.8798,
+          "4": 5.2991,
+          "5": 9.6228
+        }
+      },
+      {
+        "scorer_name": "sinha_structural",
+        "language": "hi",
+        "n_passages": 102,
+        "n_documents": 45,
+        "spearman_rho": 0.7864,
+        "spearman_ci95": [
+          0.6783,
+          0.8477
+        ],
+        "pearson_r": 0.8303,
+        "pairwise_concordance": 0.869,
+        "concordance_ci95": [
+          0.8132,
+          0.9092
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 2.4103,
+          "2": 2.5502,
+          "3": 3.1183,
+          "4": 2.8002,
+          "5": 4.4475
+        }
+      },
+      {
+        "scorer_name": "length_only",
+        "language": "hi",
+        "n_passages": 102,
+        "n_documents": 45,
+        "spearman_rho": 0.7823,
+        "spearman_ci95": [
+          0.6863,
+          0.84
+        ],
+        "pearson_r": 0.7857,
+        "pairwise_concordance": 0.8652,
+        "concordance_ci95": [
+          0.8129,
+          0.9054
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 2.3362,
+          "2": 2.4644,
+          "3": 3.0322,
+          "4": 2.6745,
+          "5": 4.1004
+        }
+      }
+    ],
+    "kn": [
+      {
+        "scorer_name": "indicread_calibrated",
+        "language": "kn",
+        "n_passages": 89,
+        "n_documents": 40,
+        "spearman_rho": 0.7597,
+        "spearman_ci95": [
+          0.6191,
+          0.8546
+        ],
+        "pearson_r": 0.8448,
+        "pairwise_concordance": 0.8557,
+        "concordance_ci95": [
+          0.7877,
+          0.91
+        ],
+        "mae": 0.5758,
+        "rmse": 0.7529,
+        "qwk": 0.8202,
+        "tier_means": {
+          "1": 1.9539,
+          "2": 2.1405,
+          "3": 2.6303,
+          "4": 3.6048,
+          "5": 4.5212
+        }
+      },
+      {
+        "scorer_name": "hindi_readability_hgl",
+        "language": "kn",
+        "n_passages": 89,
+        "n_documents": 40,
+        "spearman_rho": 0.1594,
+        "spearman_ci95": [
+          0.0,
+          0.2854
+        ],
+        "pearson_r": 0.1372,
+        "pairwise_concordance": 0.5125,
+        "concordance_ci95": [
+          0.5,
+          0.5398
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 9.8594,
+          "2": 10.083,
+          "3": 10.083,
+          "4": 10.083,
+          "5": 10.083
+        }
+      },
+      {
+        "scorer_name": "sinha_structural",
+        "language": "kn",
+        "n_passages": 89,
+        "n_documents": 40,
+        "spearman_rho": 0.7364,
+        "spearman_ci95": [
+          0.5918,
+          0.8317
+        ],
+        "pearson_r": 0.7707,
+        "pairwise_concordance": 0.8423,
+        "concordance_ci95": [
+          0.7736,
+          0.8996
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 4.2504,
+          "2": 4.5466,
+          "3": 4.8488,
+          "4": 5.4946,
+          "5": 6.2279
+        }
+      },
+      {
+        "scorer_name": "length_only",
+        "language": "kn",
+        "n_passages": 89,
+        "n_documents": 40,
+        "spearman_rho": 0.7407,
+        "spearman_ci95": [
+          0.5904,
+          0.8328
+        ],
+        "pearson_r": 0.7624,
+        "pairwise_concordance": 0.844,
+        "concordance_ci95": [
+          0.7695,
+          0.8989
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 3.2479,
+          "2": 3.4509,
+          "3": 3.7022,
+          "4": 4.1191,
+          "5": 4.9019
+        }
+      }
+    ],
+    "ml": [
+      {
+        "scorer_name": "indicread_calibrated",
+        "language": "ml",
+        "n_passages": 32,
+        "n_documents": 21,
+        "spearman_rho": 0.7788,
+        "spearman_ci95": [
+          0.6065,
+          0.874
+        ],
+        "pearson_r": 0.7848,
+        "pairwise_concordance": 0.8923,
+        "concordance_ci95": [
+          0.7917,
+          0.9804
+        ],
+        "mae": 0.8029,
+        "rmse": 1.0933,
+        "qwk": 0.6946,
+        "tier_means": {
+          "1": 2.5171,
+          "2": 2.9475,
+          "3": 1.9369,
+          "5": 4.5181
+        }
+      },
+      {
+        "scorer_name": "hindi_readability_hgl",
+        "language": "ml",
+        "n_passages": 32,
+        "n_documents": 21,
+        "spearman_rho": 0.2755,
+        "spearman_ci95": [
+          0.0,
+          0.5383
+        ],
+        "pearson_r": 0.2729,
+        "pairwise_concordance": 0.5421,
+        "concordance_ci95": [
+          0.5,
+          0.6486
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 10.0798,
+          "2": 10.083,
+          "3": 10.083,
+          "5": 10.083
+        }
+      },
+      {
+        "scorer_name": "sinha_structural",
+        "language": "ml",
+        "n_passages": 32,
+        "n_documents": 21,
+        "spearman_rho": 0.811,
+        "spearman_ci95": [
+          0.6745,
+          0.8789
+        ],
+        "pearson_r": 0.7769,
+        "pairwise_concordance": 0.9226,
+        "concordance_ci95": [
+          0.8417,
+          0.9838
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 5.037,
+          "2": 5.623,
+          "3": 5.5333,
+          "5": 7.2995
+        }
+      },
+      {
+        "scorer_name": "length_only",
+        "language": "ml",
+        "n_passages": 32,
+        "n_documents": 21,
+        "spearman_rho": 0.7838,
+        "spearman_ci95": [
+          0.6322,
+          0.8671
+        ],
+        "pearson_r": 0.7434,
+        "pairwise_concordance": 0.9057,
+        "concordance_ci95": [
+          0.8162,
+          0.976
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 3.7772,
+          "2": 4.1619,
+          "3": 4.012,
+          "5": 5.3693
+        }
+      }
+    ],
+    "mr": [
+      {
+        "scorer_name": "indicread_calibrated",
+        "language": "mr",
+        "n_passages": 94,
+        "n_documents": 42,
+        "spearman_rho": 0.7942,
+        "spearman_ci95": [
+          0.6795,
+          0.8735
+        ],
+        "pearson_r": 0.851,
+        "pairwise_concordance": 0.8783,
+        "concordance_ci95": [
+          0.8199,
+          0.9273
+        ],
+        "mae": 0.5481,
+        "rmse": 0.7255,
+        "qwk": 0.8047,
+        "tier_means": {
+          "1": 1.5803,
+          "2": 2.2446,
+          "3": 2.8581,
+          "4": 2.6015,
+          "5": 4.4951
+        }
+      },
+      {
+        "scorer_name": "hindi_readability_hgl",
+        "language": "mr",
+        "n_passages": 94,
+        "n_documents": 42,
+        "spearman_rho": 0.6827,
+        "spearman_ci95": [
+          0.5544,
+          0.7868
+        ],
+        "pearson_r": 0.5878,
+        "pairwise_concordance": 0.795,
+        "concordance_ci95": [
+          0.7351,
+          0.8473
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 7.1579,
+          "2": 8.9083,
+          "3": 9.7432,
+          "4": 9.4432,
+          "5": 10.083
+        }
+      },
+      {
+        "scorer_name": "sinha_structural",
+        "language": "mr",
+        "n_passages": 94,
+        "n_documents": 42,
+        "spearman_rho": 0.7932,
+        "spearman_ci95": [
+          0.6749,
+          0.8725
+        ],
+        "pearson_r": 0.8401,
+        "pairwise_concordance": 0.878,
+        "concordance_ci95": [
+          0.8175,
+          0.9331
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 3.0052,
+          "2": 3.5512,
+          "3": 3.9936,
+          "4": 3.7031,
+          "5": 5.3534
+        }
+      },
+      {
+        "scorer_name": "length_only",
+        "language": "mr",
+        "n_passages": 94,
+        "n_documents": 42,
+        "spearman_rho": 0.7769,
+        "spearman_ci95": [
+          0.6553,
+          0.8619
+        ],
+        "pearson_r": 0.805,
+        "pairwise_concordance": 0.8686,
+        "concordance_ci95": [
+          0.8072,
+          0.9236
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 2.495,
+          "2": 2.8578,
+          "3": 3.2479,
+          "4": 2.958,
+          "5": 4.2026
+        }
+      }
+    ],
+    "or": [
+      {
+        "scorer_name": "indicread_calibrated",
+        "language": "or",
+        "n_passages": 48,
+        "n_documents": 23,
+        "spearman_rho": 0.8108,
+        "spearman_ci95": [
+          0.6619,
+          0.8903
+        ],
+        "pearson_r": 0.8556,
+        "pairwise_concordance": 0.8784,
+        "concordance_ci95": [
+          0.8009,
+          0.9469
+        ],
+        "mae": 0.5323,
+        "rmse": 0.7849,
+        "qwk": 0.8235,
+        "tier_means": {
+          "1": 1.9713,
+          "2": 2.2151,
+          "3": 2.4685,
+          "4": 2.3664,
+          "5": 4.7158
+        }
+      },
+      {
+        "scorer_name": "hindi_readability_hgl",
+        "language": "or",
+        "n_passages": 48,
+        "n_documents": 23,
+        "spearman_rho": 0.7612,
+        "spearman_ci95": [
+          0.547,
+          0.9077
+        ],
+        "pearson_r": 0.7117,
+        "pairwise_concordance": 0.854,
+        "concordance_ci95": [
+          0.7575,
+          0.9409
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 6.2794,
+          "2": 7.865,
+          "3": 8.3141,
+          "4": 8.744,
+          "5": 10.083
+        }
+      },
+      {
+        "scorer_name": "sinha_structural",
+        "language": "or",
+        "n_passages": 48,
+        "n_documents": 23,
+        "spearman_rho": 0.6675,
+        "spearman_ci95": [
+          0.3897,
+          0.873
+        ],
+        "pearson_r": 0.6677,
+        "pairwise_concordance": 0.8272,
+        "concordance_ci95": [
+          0.7117,
+          0.9351
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 3.4113,
+          "2": 3.6094,
+          "3": 3.5263,
+          "4": 3.5907,
+          "5": 5.2852
+        }
+      },
+      {
+        "scorer_name": "length_only",
+        "language": "or",
+        "n_passages": 48,
+        "n_documents": 23,
+        "spearman_rho": 0.6686,
+        "spearman_ci95": [
+          0.3904,
+          0.8812
+        ],
+        "pearson_r": 0.4409,
+        "pairwise_concordance": 0.8367,
+        "concordance_ci95": [
+          0.7155,
+          0.941
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 3.0219,
+          "2": 3.1778,
+          "3": 3.0361,
+          "4": 2.9915,
+          "5": 4.1792
+        }
+      }
+    ],
+    "pa": [
+      {
+        "scorer_name": "indicread_calibrated",
+        "language": "pa",
+        "n_passages": 35,
+        "n_documents": 20,
+        "spearman_rho": 0.8053,
+        "spearman_ci95": [
+          0.671,
+          0.8527
+        ],
+        "pearson_r": 0.9304,
+        "pairwise_concordance": 0.8889,
+        "concordance_ci95": [
+          0.8005,
+          0.9679
+        ],
+        "mae": 0.6187,
+        "rmse": 0.7824,
+        "qwk": 0.8511,
+        "tier_means": {
+          "1": 2.1369,
+          "2": 2.0288,
+          "5": 4.4772
+        }
+      },
+      {
+        "scorer_name": "hindi_readability_hgl",
+        "language": "pa",
+        "n_passages": 35,
+        "n_documents": 20,
+        "spearman_rho": 0.8633,
+        "spearman_ci95": [
+          0.7785,
+          0.9083
+        ],
+        "pearson_r": 0.9401,
+        "pairwise_concordance": 0.9471,
+        "concordance_ci95": [
+          0.8737,
+          1.0
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 3.4164,
+          "2": 4.0271,
+          "5": 8.9938
+        }
+      },
+      {
+        "scorer_name": "sinha_structural",
+        "language": "pa",
+        "n_passages": 35,
+        "n_documents": 20,
+        "spearman_rho": 0.8308,
+        "spearman_ci95": [
+          0.7215,
+          0.8766
+        ],
+        "pearson_r": 0.8823,
+        "pairwise_concordance": 0.9153,
+        "concordance_ci95": [
+          0.8324,
+          0.984
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 2.3642,
+          "2": 2.4017,
+          "5": 4.1157
+        }
+      },
+      {
+        "scorer_name": "length_only",
+        "language": "pa",
+        "n_passages": 35,
+        "n_documents": 20,
+        "spearman_rho": 0.8074,
+        "spearman_ci95": [
+          0.6791,
+          0.8545
+        ],
+        "pearson_r": 0.8467,
+        "pairwise_concordance": 0.8915,
+        "concordance_ci95": [
+          0.8019,
+          0.9679
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 2.3422,
+          "2": 2.3189,
+          "5": 4.0464
+        }
+      }
+    ],
+    "ta": [
+      {
+        "scorer_name": "indicread_calibrated",
+        "language": "ta",
+        "n_passages": 48,
+        "n_documents": 25,
+        "spearman_rho": 0.8187,
+        "spearman_ci95": [
+          0.6791,
+          0.8809
+        ],
+        "pearson_r": 0.8371,
+        "pairwise_concordance": 0.8781,
+        "concordance_ci95": [
+          0.8009,
+          0.9353
+        ],
+        "mae": 0.6276,
+        "rmse": 0.7917,
+        "qwk": 0.7408,
+        "tier_means": {
+          "1": 2.2703,
+          "2": 2.5282,
+          "3": 2.9756,
+          "4": 2.949,
+          "5": 4.4589
+        }
+      },
+      {
+        "scorer_name": "hindi_readability_hgl",
+        "language": "ta",
+        "n_passages": 48,
+        "n_documents": 25,
+        "spearman_rho": 0.0,
+        "spearman_ci95": [
+          0.0,
+          0.0
+        ],
+        "pearson_r": 0.0,
+        "pairwise_concordance": 0.5,
+        "concordance_ci95": [
+          0.5,
+          0.5
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 10.083,
+          "2": 10.083,
+          "3": 10.083,
+          "4": 10.083,
+          "5": 10.083
+        }
+      },
+      {
+        "scorer_name": "sinha_structural",
+        "language": "ta",
+        "n_passages": 48,
+        "n_documents": 25,
+        "spearman_rho": 0.7376,
+        "spearman_ci95": [
+          0.579,
+          0.8312
+        ],
+        "pearson_r": 0.7295,
+        "pairwise_concordance": 0.832,
+        "concordance_ci95": [
+          0.7413,
+          0.9016
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 5.039,
+          "2": 5.321,
+          "3": 5.4604,
+          "4": 5.7932,
+          "5": 6.4218
+        }
+      },
+      {
+        "scorer_name": "length_only",
+        "language": "ta",
+        "n_passages": 48,
+        "n_documents": 25,
+        "spearman_rho": 0.7611,
+        "spearman_ci95": [
+          0.6136,
+          0.8493
+        ],
+        "pearson_r": 0.7378,
+        "pairwise_concordance": 0.8438,
+        "concordance_ci95": [
+          0.7616,
+          0.9118
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 3.8145,
+          "2": 4.0286,
+          "3": 4.0776,
+          "4": 4.3282,
+          "5": 4.9435
+        }
+      }
+    ],
+    "te": [
+      {
+        "scorer_name": "indicread_calibrated",
+        "language": "te",
+        "n_passages": 82,
+        "n_documents": 41,
+        "spearman_rho": 0.779,
+        "spearman_ci95": [
+          0.6542,
+          0.8645
+        ],
+        "pearson_r": 0.8042,
+        "pairwise_concordance": 0.8658,
+        "concordance_ci95": [
+          0.7977,
+          0.9177
+        ],
+        "mae": 0.6344,
+        "rmse": 0.8537,
+        "qwk": 0.7356,
+        "tier_means": {
+          "1": 1.5265,
+          "2": 2.012,
+          "3": 2.6665,
+          "4": 2.8537,
+          "5": 4.0882
+        }
+      },
+      {
+        "scorer_name": "hindi_readability_hgl",
+        "language": "te",
+        "n_passages": 82,
+        "n_documents": 41,
+        "spearman_rho": 0.4439,
+        "spearman_ci95": [
+          0.2606,
+          0.5913
+        ],
+        "pearson_r": 0.2655,
+        "pairwise_concordance": 0.6207,
+        "concordance_ci95": [
+          0.5568,
+          0.6834
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 9.4636,
+          "2": 9.9419,
+          "3": 9.9306,
+          "4": 10.083,
+          "5": 10.083
+        }
+      },
+      {
+        "scorer_name": "sinha_structural",
+        "language": "te",
+        "n_passages": 82,
+        "n_documents": 41,
+        "spearman_rho": 0.6851,
+        "spearman_ci95": [
+          0.5235,
+          0.7976
+        ],
+        "pearson_r": 0.6754,
+        "pairwise_concordance": 0.8178,
+        "concordance_ci95": [
+          0.7386,
+          0.8789
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 3.8891,
+          "2": 4.3169,
+          "3": 4.549,
+          "4": 4.5446,
+          "5": 5.4552
+        }
+      },
+      {
+        "scorer_name": "length_only",
+        "language": "te",
+        "n_passages": 82,
+        "n_documents": 41,
+        "spearman_rho": 0.7011,
+        "spearman_ci95": [
+          0.5536,
+          0.8037
+        ],
+        "pearson_r": 0.632,
+        "pairwise_concordance": 0.8258,
+        "concordance_ci95": [
+          0.7519,
+          0.8877
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 3.0533,
+          "2": 3.4041,
+          "3": 3.5798,
+          "4": 3.5776,
+          "5": 4.2933
+        }
+      }
+    ]
+  },
+  "within_storyweaver_t1_4": {
+    "bn": {
+      "scorer_name": "indicread_within_t1_4",
+      "language": "bn",
+      "n_passages": 25,
+      "n_documents": 11,
+      "spearman_rho": 0.6289,
+      "spearman_ci95": [
+        0.3023,
+        0.8489
+      ],
+      "pearson_r": 0.6669,
+      "pairwise_concordance": 0.8448,
+      "concordance_ci95": [
+        0.6706,
+        0.9565
+      ],
+      "mae": 0.4275,
+      "rmse": 0.5427,
+      "qwk": 0.5599,
+      "tier_means": {
+        "1": 1.31,
+        "2": 2.2842,
+        "3": 2.7421
+      }
+    },
+    "gu": {
+      "scorer_name": "indicread_within_t1_4",
+      "language": "gu",
+      "n_passages": 27,
+      "n_documents": 10,
+      "spearman_rho": 0.8377,
+      "spearman_ci95": [
+        0.6594,
+        0.9082
+      ],
+      "pearson_r": 0.7778,
+      "pairwise_concordance": 0.9136,
+      "concordance_ci95": [
+        0.8007,
+        0.9814
+      ],
+      "mae": 0.4936,
+      "rmse": 0.5804,
+      "qwk": 0.6056,
+      "tier_means": {
+        "1": 1.7552,
+        "2": 2.4429,
+        "3": 3.1593,
+        "4": 3.0737
+      }
+    },
+    "hi": {
+      "scorer_name": "indicread_within_t1_4",
+      "language": "hi",
+      "n_passages": 84,
+      "n_documents": 34,
+      "spearman_rho": 0.6666,
+      "spearman_ci95": [
+        0.5147,
+        0.7681
+      ],
+      "pearson_r": 0.658,
+      "pairwise_concordance": 0.8137,
+      "concordance_ci95": [
+        0.7436,
+        0.8709
+      ],
+      "mae": 0.4923,
+      "rmse": 0.6471,
+      "qwk": 0.6003,
+      "tier_means": {
+        "1": 1.8338,
+        "2": 2.054,
+        "3": 2.9295,
+        "4": 2.8006
+      }
+    },
+    "kn": {
+      "scorer_name": "indicread_within_t1_4",
+      "language": "kn",
+      "n_passages": 68,
+      "n_documents": 28,
+      "spearman_rho": 0.4669,
+      "spearman_ci95": [
+        0.2481,
+        0.6432
+      ],
+      "pearson_r": 0.5001,
+      "pairwise_concordance": 0.7262,
+      "concordance_ci95": [
+        0.6223,
+        0.8201
+      ],
+      "mae": 0.6058,
+      "rmse": 0.7723,
+      "qwk": 0.5026,
+      "tier_means": {
+        "1": 1.9539,
+        "2": 2.1405,
+        "3": 2.6303,
+        "4": 3.6048
+      }
+    },
+    "ml": {
+      "scorer_name": "indicread_within_t1_4",
+      "language": "ml",
+      "n_passages": 13,
+      "n_documents": 7,
+      "spearman_rho": -0.0091,
+      "spearman_ci95": [
+        -0.5697,
+        0.5236
+      ],
+      "pearson_r": -0.1241,
+      "pairwise_concordance": 0.48,
+      "concordance_ci95": [
+        0.1999,
+        0.8
+      ],
+      "mae": 1.272,
+      "rmse": 1.4874,
+      "qwk": -0.1529,
+      "tier_means": {
+        "1": 2.5171,
+        "2": 2.9475,
+        "3": 1.9369
+      }
+    },
+    "mr": {
+      "scorer_name": "indicread_within_t1_4",
+      "language": "mr",
+      "n_passages": 74,
+      "n_documents": 31,
+      "spearman_rho": 0.5805,
+      "spearman_ci95": [
+        0.3878,
+        0.7345
+      ],
+      "pearson_r": 0.5588,
+      "pairwise_concordance": 0.7824,
+      "concordance_ci95": [
+        0.6899,
+        0.8705
+      ],
+      "mae": 0.5598,
+      "rmse": 0.7416,
+      "qwk": 0.5442,
+      "tier_means": {
+        "1": 1.5803,
+        "2": 2.2446,
+        "3": 2.8581,
+        "4": 2.6015
+      }
+    },
+    "or": {
+      "scorer_name": "indicread_within_t1_4",
+      "language": "or",
+      "n_passages": 31,
+      "n_documents": 13,
+      "spearman_rho": 0.356,
+      "spearman_ci95": [
+        -0.019,
+        0.6744
+      ],
+      "pearson_r": 0.2324,
+      "pairwise_concordance": 0.6731,
+      "concordance_ci95": [
+        0.4943,
+        0.8322
+      ],
+      "mae": 0.6684,
+      "rmse": 0.9325,
+      "qwk": 0.2132,
+      "tier_means": {
+        "1": 1.9713,
+        "2": 2.2151,
+        "3": 2.4685,
+        "4": 2.3664
+      }
+    },
+    "pa": {
+      "scorer_name": "indicread_within_t1_4",
+      "language": "pa",
+      "n_passages": 17,
+      "n_documents": 8,
+      "spearman_rho": -0.1443,
+      "spearman_ci95": [
+        -0.6144,
+        0.3858
+      ],
+      "pearson_r": -0.1547,
+      "pairwise_concordance": 0.4167,
+      "concordance_ci95": [
+        0.1286,
+        0.7274
+      ],
+      "mae": 0.7201,
+      "rmse": 0.8962,
+      "qwk": -0.0721,
+      "tier_means": {
+        "1": 2.1369,
+        "2": 2.0288
+      }
+    },
+    "ta": {
+      "scorer_name": "indicread_within_t1_4",
+      "language": "ta",
+      "n_passages": 30,
+      "n_documents": 13,
+      "spearman_rho": 0.4443,
+      "spearman_ci95": [
+        0.1107,
+        0.6661
+      ],
+      "pearson_r": 0.4135,
+      "pairwise_concordance": 0.6984,
+      "concordance_ci95": [
+        0.5506,
+        0.8182
+      ],
+      "mae": 0.6795,
+      "rmse": 0.8502,
+      "qwk": 0.317,
+      "tier_means": {
+        "1": 2.2703,
+        "2": 2.5282,
+        "3": 2.9756,
+        "4": 2.949
+      }
+    },
+    "te": {
+      "scorer_name": "indicread_within_t1_4",
+      "language": "te",
+      "n_passages": 64,
+      "n_documents": 29,
+      "spearman_rho": 0.5925,
+      "spearman_ci95": [
+        0.4027,
+        0.7471
+      ],
+      "pearson_r": 0.5938,
+      "pairwise_concordance": 0.7896,
+      "concordance_ci95": [
+        0.6909,
+        0.8781
+      ],
+      "mae": 0.5564,
+      "rmse": 0.7183,
+      "qwk": 0.5367,
+      "tier_means": {
+        "1": 1.5265,
+        "2": 2.012,
+        "3": 2.6665,
+        "4": 2.8537
+      }
+    }
+  },
+  "lolo_zero_shot": {
+    "bn": {
+      "scorer_name": "lolo_zero_shot_transfer",
+      "language": "bn",
+      "n_passages": 42,
+      "n_documents": 23,
+      "spearman_rho": 0.8946,
+      "spearman_ci95": [
+        0.7986,
+        0.9357
+      ],
+      "pearson_r": 0.9369,
+      "pairwise_concordance": 0.9466,
+      "concordance_ci95": [
+        0.8968,
+        0.9853
+      ],
+      "mae": 0.3824,
+      "rmse": 0.542,
+      "qwk": 0.9264,
+      "tier_means": {
+        "1": 1.3578,
+        "2": 2.3551,
+        "3": 3.0562,
+        "5": 4.8537
+      }
+    },
+    "gu": {
+      "scorer_name": "lolo_zero_shot_transfer",
+      "language": "gu",
+      "n_passages": 45,
+      "n_documents": 21,
+      "spearman_rho": 0.9003,
+      "spearman_ci95": [
+        0.8022,
+        0.9454
+      ],
+      "pearson_r": 0.9032,
+      "pairwise_concordance": 0.952,
+      "concordance_ci95": [
+        0.8953,
+        0.9904
+      ],
+      "mae": 0.5057,
+      "rmse": 0.7337,
+      "qwk": 0.8681,
+      "tier_means": {
+        "1": 1.2431,
+        "2": 1.8716,
+        "3": 2.9477,
+        "4": 2.9909,
+        "5": 4.2303
+      }
+    },
+    "hi": {
+      "scorer_name": "lolo_zero_shot_transfer",
+      "language": "hi",
+      "n_passages": 102,
+      "n_documents": 45,
+      "spearman_rho": 0.802,
+      "spearman_ci95": [
+        0.7139,
+        0.8533
+      ],
+      "pearson_r": 0.8392,
+      "pairwise_concordance": 0.8747,
+      "concordance_ci95": [
+        0.8256,
+        0.9135
+      ],
+      "mae": 0.5754,
+      "rmse": 0.7299,
+      "qwk": 0.8043,
+      "tier_means": {
+        "1": 1.8956,
+        "2": 2.1468,
+        "3": 3.1781,
+        "4": 3.0045,
+        "5": 4.3825
+      }
+    },
+    "kn": {
+      "scorer_name": "lolo_zero_shot_transfer",
+      "language": "kn",
+      "n_passages": 89,
+      "n_documents": 40,
+      "spearman_rho": 0.7476,
+      "spearman_ci95": [
+        0.6077,
+        0.8384
+      ],
+      "pearson_r": 0.7997,
+      "pairwise_concordance": 0.8484,
+      "concordance_ci95": [
+        0.7833,
+        0.9002
+      ],
+      "mae": 0.8244,
+      "rmse": 1.0742,
+      "qwk": 0.6312,
+      "tier_means": {
+        "1": 2.622,
+        "2": 2.9476,
+        "3": 3.3727,
+        "4": 4.2148,
+        "5": 4.8243
+      }
+    },
+    "ml": {
+      "scorer_name": "lolo_zero_shot_transfer",
+      "language": "ml",
+      "n_passages": 32,
+      "n_documents": 21,
+      "spearman_rho": 0.8684,
+      "spearman_ci95": [
+        0.7595,
+        0.9326
+      ],
+      "pearson_r": 0.8494,
+      "pairwise_concordance": 0.9192,
+      "concordance_ci95": [
+        0.8365,
+        0.9863
+      ],
+      "mae": 0.619,
+      "rmse": 1.016,
+      "qwk": 0.7741,
+      "tier_means": {
+        "1": 2.4814,
+        "2": 3.3354,
+        "3": 2.3577,
+        "5": 4.8521
+      }
+    },
+    "mr": {
+      "scorer_name": "lolo_zero_shot_transfer",
+      "language": "mr",
+      "n_passages": 94,
+      "n_documents": 42,
+      "spearman_rho": 0.7734,
+      "spearman_ci95": [
+        0.6621,
+        0.8479
+      ],
+      "pearson_r": 0.8391,
+      "pairwise_concordance": 0.861,
+      "concordance_ci95": [
+        0.8022,
+        0.9074
+      ],
+      "mae": 0.6479,
+      "rmse": 0.8561,
+      "qwk": 0.7763,
+      "tier_means": {
+        "1": 2.185,
+        "2": 2.6669,
+        "3": 3.2839,
+        "4": 3.1282,
+        "5": 4.8299
+      }
+    },
+    "or": {
+      "scorer_name": "lolo_zero_shot_transfer",
+      "language": "or",
+      "n_passages": 48,
+      "n_documents": 23,
+      "spearman_rho": 0.7031,
+      "spearman_ci95": [
+        0.4517,
+        0.8768
+      ],
+      "pearson_r": 0.7447,
+      "pairwise_concordance": 0.8361,
+      "concordance_ci95": [
+        0.7204,
+        0.9262
+      ],
+      "mae": 0.6784,
+      "rmse": 1.0815,
+      "qwk": 0.6967,
+      "tier_means": {
+        "1": 2.5871,
+        "2": 2.9368,
+        "3": 2.9562,
+        "4": 2.9791,
+        "5": 4.8546
+      }
+    },
+    "pa": {
+      "scorer_name": "lolo_zero_shot_transfer",
+      "language": "pa",
+      "n_passages": 35,
+      "n_documents": 20,
+      "spearman_rho": 0.7892,
+      "spearman_ci95": [
+        0.619,
+        0.847
+      ],
+      "pearson_r": 0.8845,
+      "pairwise_concordance": 0.873,
+      "concordance_ci95": [
+        0.7602,
+        0.9595
+      ],
+      "mae": 1.0174,
+      "rmse": 1.1825,
+      "qwk": 0.6694,
+      "tier_means": {
+        "1": 1.6959,
+        "2": 1.5464,
+        "5": 3.5824
+      }
+    },
+    "ta": {
+      "scorer_name": "lolo_zero_shot_transfer",
+      "language": "ta",
+      "n_passages": 48,
+      "n_documents": 25,
+      "spearman_rho": 0.7072,
+      "spearman_ci95": [
+        0.5262,
+        0.8176
+      ],
+      "pearson_r": 0.705,
+      "pairwise_concordance": 0.8166,
+      "concordance_ci95": [
+        0.7258,
+        0.894
+      ],
+      "mae": 0.8982,
+      "rmse": 1.1649,
+      "qwk": 0.495,
+      "tier_means": {
+        "1": 3.2416,
+        "2": 3.4354,
+        "3": 3.6568,
+        "4": 3.9061,
+        "5": 4.6048
+      }
+    },
+    "te": {
+      "scorer_name": "lolo_zero_shot_transfer",
+      "language": "te",
+      "n_passages": 82,
+      "n_documents": 41,
+      "spearman_rho": 0.7368,
+      "spearman_ci95": [
+        0.6151,
+        0.8278
+      ],
+      "pearson_r": 0.7396,
+      "pairwise_concordance": 0.8394,
+      "concordance_ci95": [
+        0.7761,
+        0.893
+      ],
+      "mae": 1.1097,
+      "rmse": 1.3921,
+      "qwk": 0.4773,
+      "tier_means": {
+        "1": 1.1242,
+        "2": 1.3781,
+        "3": 1.8418,
+        "4": 1.74,
+        "5": 3.0175
+      }
+    }
+  },
+  "cross_lingual_parallel": {
+    "parallel_groups": 206,
+    "pb_parallel_groups": 133,
+    "wp_parallel_groups": 73,
+    "mean_cross_lang_std": 0.3072,
+    "pb_cross_lang_std": 0.2782,
+    "wp_cross_lang_std": 0.3602,
+    "mean_pairwise_lang_rho": 0.8063,
+    "pair_correlations": {
+      "bn-gu": 0.8474,
+      "bn-hi": 0.8326,
+      "bn-kn": 0.8381,
+      "bn-ml": 0.5782,
+      "bn-mr": 0.8543,
+      "bn-or": 0.9048,
+      "bn-pa": 0.7942,
+      "bn-ta": 0.7366,
+      "bn-te": 0.8487,
+      "gu-hi": 0.8786,
+      "gu-kn": 0.8626,
+      "gu-ml": 0.342,
+      "gu-mr": 0.9036,
+      "gu-or": 0.8624,
+      "gu-pa": 0.8136,
+      "gu-ta": 0.7482,
+      "gu-te": 0.8529,
+      "hi-kn": 0.8744,
+      "hi-ml": 0.8383,
+      "hi-mr": 0.8926,
+      "hi-or": 0.8325,
+      "hi-pa": 0.816,
+      "hi-ta": 0.8396,
+      "hi-te": 0.8253,
+      "kn-ml": 0.8027,
+      "kn-mr": 0.8838,
+      "kn-or": 0.8064,
+      "kn-pa": 0.8145,
+      "kn-ta": 0.8854,
+      "kn-te": 0.8902,
+      "ml-mr": 0.7461,
+      "ml-or": 0.7858,
+      "ml-pa": 0.579,
+      "ml-ta": 0.7187,
+      "ml-te": 0.7681,
+      "mr-or": 0.8673,
+      "mr-pa": 0.8086,
+      "mr-ta": 0.8588,
+      "mr-te": 0.8719,
+      "or-pa": 0.8594,
+      "or-ta": 0.8545,
+      "or-te": 0.8227,
+      "pa-ta": 0.5624,
+      "pa-te": 0.8272,
+      "ta-te": 0.8513
+    }
+  },
+  "sample_disagreements": {
+    "bn": [
+      {
+        "id": "bn-sw-0012_shob-chak-chake-natun-p01",
+        "language": "bn",
+        "difficulty_tier": 2,
+        "predicted_score": 3.04,
+        "abs_error": 1.04,
+        "signed_error": 1.04,
+        "source_title": "সব চক-চাকে নতুন",
+        "raw_source_level": "storyweaver_level_2",
+        "word_count": 79,
+        "text_preview": "আজ বসন্ত পঞ্চমী। বাবা-মা বলেন যে আজ বসন্ত ঋতুর প্রথম দিন। বসন্ত হলো শীত আর গ্রীষ্মের মধ্যের ঋতু। সংস্কৃত ভাষায়ও এটাকে বসন্ত ঋতু বলে। ভারতবর্ষের অনেক প্রান্তে আজ বিদ্যা, সঙ্গীত আর কলার দেবীর পুজো করা হয়। আমার বাড়ির কাছ..."
+      },
+      {
+        "id": "bn-sw-0003_bayu-paban-p01",
+        "language": "bn",
+        "difficulty_tier": 2,
+        "predicted_score": 2.999,
+        "abs_error": 0.999,
+        "signed_error": 0.999,
+        "source_title": "বায়ু পবন",
+        "raw_source_level": "storyweaver_level_2",
+        "word_count": 77,
+        "text_preview": "চান করি আমি যতবার ও‍ই গরম গরম জলেতে শীতল হয় যে সারা শরীর সে কার মন্ত্র বলেতে? যাঁর তরে সব হয় যে এমন তাঁর নাম জেনো বায়ু বা পবন। পেয়ালাতে আমার দুধ হোক না গরম যত‍ই, ঠান্ডা হয়ে গলা দিয়ে নামবে সময় মতো‍ই। যাঁর তরে সব হব..."
+      },
+      {
+        "id": "bn-sw-0015_garam-cha-aar-ushno-kombol-p03",
+        "language": "bn",
+        "difficulty_tier": 2,
+        "predicted_score": 2.912,
+        "abs_error": 0.912,
+        "signed_error": 0.912,
+        "source_title": "গরম চা আর উষ্ণ কম্বল",
+        "raw_source_level": "storyweaver_level_2",
+        "word_count": 99,
+        "text_preview": "তারপর সেই বন্ধুকে তাদের জন্য ভোজ দিতে হয়। আমার বরফে খেলে নান আর রোগান জোশের ভোজ খেতে ইচ্ছে করছে। রজনী বলে বরফে ঢাকা গাছগুলোকে দেখতে খুব সুন্দর লাগে। অন্য সকলের গরম চা খেতে ভালো লাগে আর ওর ভালো লাগে গুড়ের সাথে গরম দূধ। ..."
+      },
+      {
+        "id": "bn-sw-0397_jadob-aar-taar-gaachher-jaayga-p01",
+        "language": "bn",
+        "difficulty_tier": 3,
+        "predicted_score": 2.105,
+        "abs_error": 0.895,
+        "signed_error": -0.895,
+        "source_title": "যাদব আর তার গাছের জায়গা",
+        "raw_source_level": "storyweaver_level_3",
+        "word_count": 99,
+        "text_preview": "এ হলো যাদব , যে গাছ পোঁতে। গাছে ভরা জায়গা তার ভালো লাগে কারণ তারা প্রানবন্ত। “গাছেরা আর জীব জন্তুরা আমাকে খুশি করে!” যেখানে কোনো গাছ নেই সেই জায়গাগুলো ওকে খুব দুঃখ দেয় , মনে হয় তারা মরে গেছে। অনেকদিন আগে মহান ব্রহ্মপ..."
+      },
+      {
+        "id": "bn-sw-0015_garam-cha-aar-ushno-kombol-p02",
+        "language": "bn",
+        "difficulty_tier": 2,
+        "predicted_score": 2.816,
+        "abs_error": 0.816,
+        "signed_error": 0.816,
+        "source_title": "গরম চা আর উষ্ণ কম্বল",
+        "raw_source_level": "storyweaver_level_2",
+        "word_count": 118,
+        "text_preview": "আমি একটা সুন্দর নীল রঙের গরম জামা পরে মেলায় গিয়েছিলাম। সারা রাস্তার ধারে কত ছোট দোকান পাট ছিল। মনু চর্খিতে চড়তে চায়। আমি ঠাম্মার জন্য একটা গরম, নরম শাল কিনতে চাই। এখন কী শীত। আমি স্কুলে হেঁটে যাওয়ার পথে হাথ ঘষি। আমা..."
+      }
+    ],
+    "gu": [
+      {
+        "id": "gu-wp-1387-p02",
+        "language": "gu",
+        "difficulty_tier": 5,
+        "predicted_score": 3.428,
+        "abs_error": 1.572,
+        "signed_error": -1.572,
+        "source_title": "ધરતીકંપ",
+        "raw_source_level": "wikipedia_encyclopedic",
+        "word_count": 51,
+        "text_preview": "ધ્રુજારી, આંચકા દ્વારા અને કોઈક વખત જમીન ખસેડીને ભૂકંપ ધરતીની સપાટી પર બહાર આવે છે. જયારે ભૂકંપ બિંદુ (એપિસેન્ટર) (epicenter) દરિયામાં કયાંક બહુ દૂર હોય ત્યારે ઘણી વખત સમુદ્ર તળ એટલું ખસે છે કે તેનાથી ત્સુનામી (tsunami) ..."
+      },
+      {
+        "id": "gu-sw-0058_lal-sadhnun-wahan-p02",
+        "language": "gu",
+        "difficulty_tier": 4,
+        "predicted_score": 2.777,
+        "abs_error": 1.223,
+        "signed_error": -1.223,
+        "source_title": "લાલ સઢનું વહાણ",
+        "raw_source_level": "storyweaver_level_4",
+        "word_count": 227,
+        "text_preview": "દૂર દૂરના સુંદર દેશોમાંથી આવેલા વહાણોમાંથી જાતજાતનો અને ભાતભાતનો માલ ઉતરતો દેખાતો હતો- રેશમથી ભરેલી પેટીઓ અને માટીનાં વાસણો, મદિરાથી ભરેલી સુરાહી તથા ઘડા, અત્તર અને ક્યારેક ક્યારેક ઘોડા પણ. જે વહાણ પર એમના પિતા ગયા હતા, ..."
+      },
+      {
+        "id": "gu-wp-8000-p01",
+        "language": "gu",
+        "difficulty_tier": 5,
+        "predicted_score": 3.853,
+        "abs_error": 1.147,
+        "signed_error": -1.147,
+        "source_title": "ઉપગ્રહ પ્રક્ષેપણ યાન",
+        "raw_source_level": "wikipedia_encyclopedic",
+        "word_count": 78,
+        "text_preview": "ભારતીય ઉપગ્રહ પ્રક્ષેપણ યાન (Satellite Launch Vehicle) અથવા (SLV)નો કાર્યક્રમ ઇ.સ. ૧૯૭૦ની શરૂઆતમાં ઇસરો દ્વારા શરૂ કરવામાં આવેલો, તેનો ઉદ્દેશ ઉપગ્રહનાં પ્રક્ષેપણ માટે તકનિકી વિકાસ કરવાનો હતો. આ કાર્યક્રમનાં વડા અબ્દુલ કલ..."
+      },
+      {
+        "id": "gu-sw-0063_ramat-gamat-p02",
+        "language": "gu",
+        "difficulty_tier": 1,
+        "predicted_score": 2.039,
+        "abs_error": 1.039,
+        "signed_error": 1.039,
+        "source_title": "રમત ગમત",
+        "raw_source_level": "storyweaver_level_1",
+        "word_count": 48,
+        "text_preview": "“તું!” “હા, હું.” “તું એવું કેવી રીતે કરી શકે?” છોટુ ચિંતામાં બોલ્યો. “આવી રીતે!” ગોલુએ એને બતાડ્યું. ધમ...ધમ...ધમ... ગોલુના માથા પર નારીયળોનો જાણે વરસાદ પડ્યો. ડરનો માર્યો ઈ જીવ લઈને નાઠો. છોટુ ઉપર એક નાનું નારિયલ પડ્યુ..."
+      },
+      {
+        "id": "gu-sw-0101_udata-udata-p01",
+        "language": "gu",
+        "difficulty_tier": 2,
+        "predicted_score": 2.973,
+        "abs_error": 0.973,
+        "signed_error": 0.973,
+        "source_title": "ઊડતાં... ઊડતાં...",
+        "raw_source_level": "storyweaver_level_2",
+        "word_count": 99,
+        "text_preview": "માની વાર્તા સાંભળતાં સાંભળતાં ચંદુને ગાઢ ઊંઘ આવી ગઈ. સ્વપ્નાના તરંગમાં તે લહેરાવા લાગ્યો. ઊડતાં... ઊડતાં ચંદુ બાગમાં આવ્યો. ત્યાં તેને એક પતંગિયું મળ્યું. પતંગિયાએ તેને પૂછયું, \"કેમ ભાઈ, તને અહીં કેવું લાગે છે ?\" ચંદુએ ક..."
+      }
+    ],
+    "hi": [
+      {
+        "id": "hi-sw-0021_chhuk-chhuk-chhak-p01",
+        "language": "hi",
+        "difficulty_tier": 1,
+        "predicted_score": 2.554,
+        "abs_error": 1.554,
+        "signed_error": 1.554,
+        "source_title": "छुक-छुक-छक",
+        "raw_source_level": "storyweaver_level_1",
+        "word_count": 97,
+        "text_preview": "नन्ही ने सलेट और चॉक उठाई। वह एक लम्बी रेलगाड़ी बनाना चाहती थी। लम्बी रेलगाड़ी के लिए नन्ही ने बनाया, एक बड़ा-सा धुआँ उगलता इंजन। “मगर अब डिब्बे कहाँ बनाऊँ?” सलेट पर तो जगह ही नहीं थी। नन्ही ने सलेट फ़र्श पर रखी और सोचने..."
+      },
+      {
+        "id": "hi-sw-0395_chhote-mani-ki-uljhan-badi-p01",
+        "language": "hi",
+        "difficulty_tier": 4,
+        "predicted_score": 2.486,
+        "abs_error": 1.514,
+        "signed_error": -1.514,
+        "source_title": "छोटे मणि की उलझन बड़ी",
+        "raw_source_level": "storyweaver_level_4",
+        "word_count": 90,
+        "text_preview": "मणि अपना स्कूलबैग बैठक में रखी कॉफ़ी टेबल पर रख कर सीधा होते ही कराह उठा। उसके कंधे दर्द कर रहे थे, लेकिन सिर में और भी तेज़ दर्द था। दिन भर की भाग-दौड़ के बाद वह थक कर चूर हो चुका था। तभी उसकी गर्दन में पड़े तावीज़ में ..."
+      },
+      {
+        "id": "hi-sw-0008_meri-machli-nahin-meri-machli-p02",
+        "language": "hi",
+        "difficulty_tier": 1,
+        "predicted_score": 2.49,
+        "abs_error": 1.49,
+        "signed_error": 1.49,
+        "source_title": "“मेरी मछली!” “नहीं, मेरी मछली!”",
+        "raw_source_level": "storyweaver_level_1",
+        "word_count": 82,
+        "text_preview": "उन्होंने मुनिया की बात नहीं सुनी। वे सीधे पोखर की ओर चल पड़े। किच्चू और चोरु पोखर के किनारे बैठ गए। दो मछलियाँ सामने से तैरती हुई निकल गयीं, एक पतली और दूसरी गोल। फिर तीसरी मछली आई। आज तक उन्होंने इतनी बड़ी मछली नहीं देख..."
+      },
+      {
+        "id": "hi-sw-0081_kauva-ke-rishtedar-p03",
+        "language": "hi",
+        "difficulty_tier": 3,
+        "predicted_score": 1.702,
+        "abs_error": 1.298,
+        "signed_error": -1.298,
+        "source_title": "कौए के रिश्तेदार",
+        "raw_source_level": "storyweaver_level_3",
+        "word_count": 130,
+        "text_preview": "मोर के पास जाकर पूछा कि क्या मुझे नाच सिखाओगे? मोर ने कहा,\"ठीक है। मेरे जैसे ही कहा,\"ठीक है। मेरे जैसे ही नाचो।\" कौए ने अपने पर खोले, पाँव थिरकाये। मोर ने फिर नाच कर दिखा या कि वैसे नहीं ऐसे। कौए ने फिर पाँव थिरकाये। “ऐस..."
+      },
+      {
+        "id": "hi-sw-0008_meri-machli-nahin-meri-machli-p01",
+        "language": "hi",
+        "difficulty_tier": 1,
+        "predicted_score": 2.296,
+        "abs_error": 1.296,
+        "signed_error": 1.296,
+        "source_title": "“मेरी मछली!” “नहीं, मेरी मछली!”",
+        "raw_source_level": "storyweaver_level_1",
+        "word_count": 79,
+        "text_preview": "एक सुबह किच्चू जल्दी उठा। उसने जम्हाई लेते हुए कहा, “चल कर थोड़ी मछलियाँ पकड़ी जाएँ।” पोखर के रास्ते में उसे चोरु मिल गया। वे पक्के दोस्त थे जो सारा दिन एक साथ खेलते रहते थे। मुनिया ने उन्हें मछली पकड़ने की बंसीे ले कर ज..."
+      }
+    ],
+    "kn": [
+      {
+        "id": "kn-sw-0081_kaage-balagava-kareyithu-p02",
+        "language": "kn",
+        "difficulty_tier": 3,
+        "predicted_score": 1.0,
+        "abs_error": 2.0,
+        "signed_error": -2.0,
+        "source_title": "ಕಾಗೆ ಬಳಗವ ಕರೆಯಿತು",
+        "raw_source_level": "storyweaver_level_3",
+        "word_count": 130,
+        "text_preview": "ಕಾಗೆಗೆ ತುಂಬಾ ಬೇಸರವಾಯಿತು. ಸಪ್ಪೆ ಮೋರೆ ಹಾಕಿಕೊಂಡು ಮನೆಗೆ ಬಂತು. ಕಾಗೆಗೆ ತುಂಬಾ ಬೇಸರವಾಯಿತು. ಸಪ್ಪೆ ಮೋರೆ ಹಾಕಿಕೊಂಡು ಮನೆಗೆ ಬಂತು. ಆಮೇಲೆ ಸ್ವಲ್ಪ ದಿನಗಳು ಕಳೆದವು. ಒಂದು ದಿನ ಆಕಾಶದ ತುಂಬ ಮೋಡ. ಸಣ್ಣಗೆ ತಂಗಾಳಿ ಬೀಸಿ ಮಳೆ ಹನಿಯ ತೊಡಗಿತು. ಕಾಗೆ ಮನೆಯಲ್ಲೇ ..."
+      },
+      {
+        "id": "kn-sw-0106_ayite-p01",
+        "language": "kn",
+        "difficulty_tier": 1,
+        "predicted_score": 2.845,
+        "abs_error": 1.845,
+        "signed_error": 1.845,
+        "source_title": "ಹೀಗಾಗಿದ್ದರೆ?",
+        "raw_source_level": "storyweaver_level_1",
+        "word_count": 84,
+        "text_preview": "ನನ್ನ ಹೆಸರು ಶ್ಯಾಮ್, ನನಗೆ ಹತ್ತು ವರ್ಷ ವಯಸ್ಸು. ನೋಡಲು ನಾನು ಸ್ವಲ್ಪ ತೆಳ್ಳಗಿದ್ದೇನೆ, ಆದರೆ ಬಹಳ ಧೈರ್ಯವಂತ ! ಶಾಲೆಗೆ ಹೋಗಲು ಏಳುವುದರಲ್ಲಿ ಸ್ವಲ್ಪವೂ ಮಜವಿಲ್ಲ. ಏಳುವಾಗ ಎಷ್ಟು ನಿದ್ದೆ ಎಂದರೆ, ಬೀಳುತ್ತೇನೆ ಅನಿಸುತ್ತೆ. ಹಲ್ಲುಜ್ಜಲು ಶುರು ಮಾಡಿದಾಗ ಕಣ್ಣುಗಳು..."
+      },
+      {
+        "id": "kn-sw-0126_busy-ants-churukaada-iruvegalu-p02",
+        "language": "kn",
+        "difficulty_tier": 1,
+        "predicted_score": 2.781,
+        "abs_error": 1.781,
+        "signed_error": 1.781,
+        "source_title": "ಚುರುಕಾದ ಇರುವೆಗಳು",
+        "raw_source_level": "storyweaver_level_1",
+        "word_count": 55,
+        "text_preview": "ನೀವು ನಂಬುವಿರೋ ಇಲ್ಲವೋ, ನಮ್ಮಲ್ಲಿ ನೂರಾರು ಇರುವೆಗಳು ಒಂದು ಗುಂಪಿನಲ್ಲಿ ಸಂತೋಷದಿಂದ ಜೀವಿಸುತ್ತೇವೆ. ಕೆಲವು ಹೊಸ ಪದಗಳನ್ನು ಕಲಿಯೋಣ. ಚಿಕ್ಕ - ದೊಡ್ಡ ನಿಧಾನ - ಬೇಗ ಕುಳ್ಳ - ಎತ್ತರ ತೆಳುವು - ದಪ್ಪ ಗಟ್ಟಿ - ಮೃದು ಶಬ್ದ - ನಿಶ್ಯಬ್ದ ಇಲ್ಲಿ ಕೆಲವು ಪದಗಳನ್ನು ಮತ..."
+      },
+      {
+        "id": "kn-wp-11108-p01",
+        "language": "kn",
+        "difficulty_tier": 5,
+        "predicted_score": 3.281,
+        "abs_error": 1.719,
+        "signed_error": -1.719,
+        "source_title": "ಭಾಷಾ ವಿಜ್ಞಾನ",
+        "raw_source_level": "wikipedia_encyclopedic",
+        "word_count": 63,
+        "text_preview": "ಭಾಷೆ ಎನ್ನುವುದು ಮನುಕುಲಕ್ಕೆ ಮಾತ್ರ ಸೀಮಿತವಾದದ್ದು. ಭೂಮಿಯ ಮೇಲಿನ ಪ್ರತಿಯೊಂದು ಪ್ರಾಣಿ, ಪಕ್ಷಿಯು ಶಬ್ದೋತ್ಪಾದನೆ ಮಾಡುತ್ತದೆ. ಇದನ್ನು ಸಂವಹನ ಎಂದೂ ಕರೆಯಬಹುದು. ಉದಾಹರಣೆಗೆ ನಾಯಿ ಬೊಗಳುತ್ತದೆ, ಹುಲಿ ಘರ್ಜಿಸುತ್ತದೆ, ಆನೆ ಘೀಳಿಡುತ್ತದೆ. ಇಲ್ಲಿ ಶಬ್ದೋತ್ಪಾದನೆ ..."
+      },
+      {
+        "id": "kn-sw-0106_ayite-p02",
+        "language": "kn",
+        "difficulty_tier": 1,
+        "predicted_score": 2.411,
+        "abs_error": 1.411,
+        "signed_error": 1.411,
+        "source_title": "ಹೀಗಾಗಿದ್ದರೆ?",
+        "raw_source_level": "storyweaver_level_1",
+        "word_count": 62,
+        "text_preview": "ಒಂದು ವೇಳೆ ಎಲ್ಲಾ ವಸ್ತುಗಳು ನನ್ನ ಹಲ್ಲುಗಳಿಗೆ ಮೃದುವಾಗಿದ್ದರೆ ? ಏನೆನೆಲ್ಲಾ ನಾನು ತಿನ್ನಬಹುದಾಗಿತ್ತು ಎಂದು ಯೋಚಿಸಿ! ಒಂದು ವೇಳೆ ನನ್ನ ಹೊಟ್ಟೆ ಪೂರ್ತಿಯಾಗಿ ಗುಂಡಗಿದ್ದಿದ್ದರೆ? ನನ್ನ ಸ್ನೇಹಿತರೆಲ್ಲರೂ ಅದರ ಮೇಲೆ ಕುಣಿದು ಕುಪ್ಪಳಿಸಬಹುದಾಗಿತ್ತು! ಒಂದು ವೇಳೆ ನ..."
+      }
+    ],
+    "ml": [
+      {
+        "id": "ml-sw-0126_utsahikalaya-urumbukal-p02",
+        "language": "ml",
+        "difficulty_tier": 1,
+        "predicted_score": 4.146,
+        "abs_error": 3.146,
+        "signed_error": 3.146,
+        "source_title": "ഉത്സാഹികളായ ഉറുമ്പുകൾ",
+        "raw_source_level": "storyweaver_level_1",
+        "word_count": 56,
+        "text_preview": "വിശ്വസിച്ചാലും ഇല്ലെങ്കിലും, ഞങ്ങളെപ്പോലുള്ള നൂറു കണക്കിന് ഉറുമ്പുകൾ സന്തോഷമായി ഒരു കോളനിയിൽ ഒന്നിച്ചു താമസിക്കാറുണ്ട്. നമുക്ക് ചില പുതിയ വാക്കുകൾ പഠിക്കാം. ചെറുത് - വലുത് പതുക്കെ - വേഗത്തിൽ കുറുകിയ - നീണ്ട മെലിഞ്ഞത് - ത..."
+      },
+      {
+        "id": "ml-sw-0052_kunju-peyintarmaar-p01",
+        "language": "ml",
+        "difficulty_tier": 1,
+        "predicted_score": 3.219,
+        "abs_error": 2.219,
+        "signed_error": 2.219,
+        "source_title": "കുഞ്ഞു പെയിന്റടിക്കാർ",
+        "raw_source_level": "storyweaver_level_1",
+        "word_count": 88,
+        "text_preview": "ഒരവധിദിവസം വീണയും വിനയും കൂടി വീടിനു പുറത്തുള്ള പൂന്തോട്ടത്തിൽ കളിയ്ക്കുകയായിരുന്നു. അപ്പോൾ അവിടെ നിരത്തി വെച്ചിരിക്കുന്ന പെയിന്റു പാട്ടകളവർ കണ്ടു. അവിടെ വെള്ള പെയിന്റുണ്ടായിരുന്നു, ചുവപ്പ് പെയിന്റുണ്ടായിരുന്നു, പച്ച പെയ..."
+      },
+      {
+        "id": "ml-sw-0126_utsahikalaya-urumbukal-p01",
+        "language": "ml",
+        "difficulty_tier": 1,
+        "predicted_score": 2.912,
+        "abs_error": 1.912,
+        "signed_error": 1.912,
+        "source_title": "ഉത്സാഹികളായ ഉറുമ്പുകൾ",
+        "raw_source_level": "storyweaver_level_1",
+        "word_count": 81,
+        "text_preview": "നമസ്കാരം. വരിയിൽ നാലാമനാണ് ഞാൻ. നിനക്കെന്നെ കാണാമോ? ഇടത്തോട്ട് , വലത്തോട്ട്, ഇടത്തോട്ട് , വലത്തോട്ട്. ഞങ്ങൾ ശബ്ദമുണ്ടാക്കാതെ വരി വരിയായി നടന്നു നീങ്ങുന്നു. എനിക്ക് ഒരു ബുദ്ധി തോന്നുന്നു. വേഗത്തിൽ നീങ്ങാൻ വേണ്ടി ഞാൻ ചക്രങ..."
+      },
+      {
+        "id": "ml-wp-7190-p02",
+        "language": "ml",
+        "difficulty_tier": 5,
+        "predicted_score": 3.249,
+        "abs_error": 1.751,
+        "signed_error": -1.751,
+        "source_title": "ഇന്ത്യയുടെ സ്വാതന്ത്ര്യസമരം",
+        "raw_source_level": "wikipedia_encyclopedic",
+        "word_count": 51,
+        "text_preview": "1950 ജനുവരി 26 വരെ ഇന്ത്യ ബ്രിട്ടീഷ് സാമ്രാജ്യത്തിലെ ഒരു ഡൊമീനിയൻ ആയി തുടർന്നു. 1950 ജനുവരി 26-നു ഇന്ത്യൻ ഭരണഘടന അംഗീകരിക്കുകയും ഇന്ത്യ സ്വയം ഒരു റിപ്പബ്ലിക്ക് ആയി പ്രഖ്യാപിക്കുകയും ചെയ്തു. പാകിസ്താൻ റിപ്പബ്ലിക്ക് ആയി പ്..."
+      },
+      {
+        "id": "ml-sw-0052_kunju-peyintarmaar-p02",
+        "language": "ml",
+        "difficulty_tier": 1,
+        "predicted_score": 2.602,
+        "abs_error": 1.602,
+        "signed_error": 1.602,
+        "source_title": "കുഞ്ഞു പെയിന്റടിക്കാർ",
+        "raw_source_level": "storyweaver_level_1",
+        "word_count": 62,
+        "text_preview": "പെയിന്റു താഴെ വീണു, പെയിന്റു മതിലിൽ വീണു, പെയിന്റു അവരുടെ മുകളിലും വീണു, അവസാനം അവർ പെയിന്റു ചെയ്തു കഴിഞ്ഞു. തറയിൽ വീണ പെയിന്റെല്ലാം അവർ തുടച്ചു കളഞ്ഞു, എന്നിട്ട് മതിലിലായ പെയിന്റും അവർ തുടച്ചുകളഞ്ഞു. അത് കഴിഞ്ഞ് സ്വന്തം..."
+      }
+    ],
+    "mr": [
+      {
+        "id": "mr-sw-0313_dostee-zindaabaad-p03",
+        "language": "mr",
+        "difficulty_tier": 4,
+        "predicted_score": 1.73,
+        "abs_error": 2.27,
+        "signed_error": -2.27,
+        "source_title": "दोस्ती झिंदाबाद! मुलांसाठी विनोदी नाटुकले",
+        "raw_source_level": "storyweaver_level_4",
+        "word_count": 296,
+        "text_preview": "शीला: … आता भारतात मलेरिया हा काही जीवघेणा आजार राहिलेला नाहीये, मिस्टर रोहन: आमचा मित्र औषध घेतो आहेच की मलेरियावरचं. हो की नाही रे विक्रम? विक्रम: हे बघ, या माझ्या गोळ्या. आणि आता माझा तापही उतरतोय म्हटलं… रीटा: …आणि थ..."
+      },
+      {
+        "id": "mr-sw-0313_dostee-zindaabaad-p02",
+        "language": "mr",
+        "difficulty_tier": 4,
+        "predicted_score": 1.883,
+        "abs_error": 2.117,
+        "signed_error": -2.117,
+        "source_title": "दोस्ती झिंदाबाद! मुलांसाठी विनोदी नाटुकले",
+        "raw_source_level": "storyweaver_level_4",
+        "word_count": 378,
+        "text_preview": "विक्रम: अहो, माझं ऐकून तरी घ्या जरा… यमदूत: वेळ नाही रे बाबा माझ्याकडे तुझं ऐकून घ्यायला. लवकर निघायला हवं. तुला वर पोहचवल्यावर मला दिल्लीला जायचंय. तिथली अपॉइन्टमेन्ट आहे. कम ऑन, डोन्ट वेस्ट माय टाईम. आम्ही खूप बिझी असत..."
+      },
+      {
+        "id": "mr-sw-0126_busy-ants-kaamsoo-mungya-p02",
+        "language": "mr",
+        "difficulty_tier": 1,
+        "predicted_score": 2.814,
+        "abs_error": 1.814,
+        "signed_error": 1.814,
+        "source_title": "कामसू मुंग्या",
+        "raw_source_level": "storyweaver_level_1",
+        "word_count": 56,
+        "text_preview": "विश्वास नाही बसणार पण वारुळात आम्ही शेकडोजणी आनंदानं राहतो. चला, काही नवे शब्द शिकूया. लहान - मोठा हळू - वेगात बुटका - उंच सडपातळ - लठ्ठ कठीण - मऊ बडबड्या - शांत वर दिलेले शब्द विरुद्ध अर्थाचे आहेत. उदाहरणार्थ, ‘मुंगी लह..."
+      },
+      {
+        "id": "mr-wp-92818-p02",
+        "language": "mr",
+        "difficulty_tier": 5,
+        "predicted_score": 3.329,
+        "abs_error": 1.671,
+        "signed_error": -1.671,
+        "source_title": "डीएनए",
+        "raw_source_level": "wikipedia_encyclopedic",
+        "word_count": 52,
+        "text_preview": "डीएनए मध्ये कोडिंग आणि नॉनकोडिंग असे क्रम असतात. नॉन कोडिंग डीएनए बेसेसचा क्रम प्रत्येक व्यक्तीचा वेगळा असतो. व्यक्तीचे वेगळेपण या क्रमावर अवलंबून असते. त्यामुळे व्यक्तीची ओळख नॉन कोडिंग बेसेसच्या क्रमावरून होते. आई, वडी..."
+      },
+      {
+        "id": "mr-sw-0102_rumniya-p02",
+        "language": "mr",
+        "difficulty_tier": 2,
+        "predicted_score": 3.524,
+        "abs_error": 1.524,
+        "signed_error": 1.524,
+        "source_title": "रुमनिया",
+        "raw_source_level": "storyweaver_level_2",
+        "word_count": 84,
+        "text_preview": "एवढ्या लोकांच्या घोळक्यात छोट्याश्या दीड वर्षाच्या चिमुरडीला लोकांचे चेहरे बघून आजीला शोधणेे शक्य नव्हते. पण त्यांच्या पायांकडे बघून माणूस शोधणं सोपे होते; चे जोडे आणि चपला बघून! हेच रुमनियाने केले. चपलांबरोबर साडीचीपण ओ..."
+      }
+    ],
+    "or": [
+      {
+        "id": "or-sw-0053_janhara-uphar-p01",
+        "language": "or",
+        "difficulty_tier": 1,
+        "predicted_score": 3.651,
+        "abs_error": 2.651,
+        "signed_error": 2.651,
+        "source_title": "ଜହ୍ନର ଉପହାର",
+        "raw_source_level": "storyweaver_level_1",
+        "word_count": 111,
+        "text_preview": "ଆମେ ସମସ୍ତେ ଦଶହରା ମେଳା ଦେଖିବାକୁ ଗଲୁ | ବାପା ଚିଣ୍ଟୁ ପାଇଁ ସଉକିଆ ଚଷମା କିଣିଦେଲେ| ମାଆ ମୋ ପାଇଁ ଚିକିମିକିଆ ନୀଳ ଟୋପି କିଣିଦେଲେ ଆଉ ମୁନ୍ନୀକୁ ମିଳିଲା ଟଫି | ଘରକୁ ଯିବାବେଳେ ଜୋରରେ ପବନ ବହିଲା| ସିଏ ମୋ ଟୋପି ଉଡ଼େଇ ନେଲା | ମୋ ଟୋପି ଯାଇ ଗୋଟେ ପୁରୁଣା ..."
+      },
+      {
+        "id": "or-sw-0093_swadhinata-ra-jatra-p02",
+        "language": "or",
+        "difficulty_tier": 4,
+        "predicted_score": 1.982,
+        "abs_error": 2.018,
+        "signed_error": -2.018,
+        "source_title": "ସ୍ୱାଧୀନତାର ଯାତ୍ରା",
+        "raw_source_level": "storyweaver_level_4",
+        "word_count": 128,
+        "text_preview": "ସେଦିନ ସକାଳେ ଧନୀ ବିନିକୁ କଅଁଳିଆ ଘାସ ଖୋଇସାରି ତା’ ତାଟିଆରେ ପାଣିରଖି କହିଲା। ବିନି ଏଠି କ’ଣ ଗୋଟିଏ ଚାଲିଛି। ସେମାନେ ସମସ୍ତେ ଗାନ୍ଧୀଜୀଙ୍କ କଠୋରିରେ ବସି ଆଲୋଚନା କରୁଛନ୍ତି। ଏକଥା ମୁଁ ଜାଣିପାରୁଛି। ବିନି ଘାସ ଚୋବାଉ ଚୋବାଉ ମୁଣ୍ତ ହଲାଉ ଥିଲା ଯେପରିକି ସେ ..."
+      },
+      {
+        "id": "or-sw-0023_alapa-alapa-kari-p01",
+        "language": "or",
+        "difficulty_tier": 2,
+        "predicted_score": 3.76,
+        "abs_error": 1.76,
+        "signed_error": 1.76,
+        "source_title": "ଅଳ୍ପ ଅଳ୍ପ କରି",
+        "raw_source_level": "storyweaver_level_2",
+        "word_count": 119,
+        "text_preview": "ଟୁଲୁ ଓ ବୁଲୁ ଦୁଇଟି ଯାଆଁଳା ଠେକୁଆ ଏକ ଜଙ୍ଗଲରେ ରହୁଥିଲେ | ଜଙ୍ଗଲରେ ବନ୍ୟଜନ୍ତୁ ଭର୍ତ୍ତି ହୋଇଥିଲେ | କିନ୍ତୁ ଟୁଲୁ ଓ ବୁଲୁ ନିଜପାଇଁ ଗୋଟିଏ ମଜବୁତ୍‌ ଘର ତିଆରି କଲେ ଓ ସେଥିରେ ନିରାପଦରେ ରହିଲେ | ଏକ ଶୀତୁଆ ରାତିରେ ଯାଆଁଳା ଦୁହେଁ ଯେଉଁ ନିଆଁ ଜାଳିଥିଲେ, ସେଥ..."
+      },
+      {
+        "id": "or-sw-0093_swadhinata-ra-jatra-p03",
+        "language": "or",
+        "difficulty_tier": 4,
+        "predicted_score": 2.361,
+        "abs_error": 1.639,
+        "signed_error": -1.639,
+        "source_title": "ସ୍ୱାଧୀନତାର ଯାତ୍ରା",
+        "raw_source_level": "storyweaver_level_4",
+        "word_count": 407,
+        "text_preview": "ବିନ୍ଦା ମୁଣ୍ତ ହଲାଇଲା ସେ କିଛି କହିବା ପୂର୍ବରୁ ଧନୀ ଆଗ୍ରହରେ ପଚାରିଲା, “ଏକ ପଦଯାତ୍ରା ହେଉଛି? ସେମାନେ କୁଆଡ଼େ ଯାଉଛନ୍ତି? କ’ଣ ସବୁ ହେଉଛି?” ବିନ୍ଦା ଆଳୁ ଖୋଳିବା ବନ୍ଦ କରି କହିଲା “ମୁଁ ତୋ ସବୁ ପ୍ରଶ୍ନର ଉତ୍ତର ଦେବି। ତୁ ପ୍ରଥମେ ତୋ ଦୁଷ୍ଟ ଛେଳିକୁ ବାନ୍ଧି..."
+      },
+      {
+        "id": "or-sw-0130_balak-o-bajaa-p02",
+        "language": "or",
+        "difficulty_tier": 3,
+        "predicted_score": 1.552,
+        "abs_error": 1.448,
+        "signed_error": -1.448,
+        "source_title": "ବାଳକ ଓ ବାଜା",
+        "raw_source_level": "storyweaver_level_3",
+        "word_count": 166,
+        "text_preview": "ବର୍ଣ୍ଣନା କାରୀ – ପିଲାଟିକୁ ବାଜା ବଜାଇବା ପାଇଁ ଭଲ ଲାଗେ, ତେଣୁ ସେ କହିଲା । ବାଳକ – ମୋତେ ବାଜା ବଜେଇବାକୁ ବହୁତ ଭଲ ଲାଗେ । ମୋ ପାଇଁ ଗୋଟିଏ ବାଜା ଆଣିଦେବ। ବର୍ଣ୍ଣନା କାରୀ – ମା’ ଏକଥା ଜାଣିଥିଲେ ଯେ, ପୁଅ ପାଇଁ ଗୋଟିଏ ବାଜା କିଣି ପାରିବା ଭଳି ଏତେ ପଇସା ତା..."
+      }
+    ],
+    "pa": [
+      {
+        "id": "pa-sw-0030_timmy-ate-pepe-p02",
+        "language": "pa",
+        "difficulty_tier": 1,
+        "predicted_score": 2.745,
+        "abs_error": 1.745,
+        "signed_error": 1.745,
+        "source_title": "ਟਿੰਮੀ ਅਤੇ ਪੇਪੇ",
+        "raw_source_level": "storyweaver_level_1",
+        "word_count": 101,
+        "text_preview": "ਮੈਂ ਦੱਸਦੀ ਹਾਂ, “ਦੇਖ ਮੈਂ ਆਪਣੀਆਂ ਲੱਤਾਂ ‘ਤੇ ਨੱਚ ਸਕਦੀ ਹਾਂ”। ਜਵਾਬ ਵਿਚ ਉਹ ਕਹਿੰਦਾ ਹੈ, “ਭਉਂ, ਭਉਂ, ਭਉਂ, ਭਉਂ।” ਇਸਦਾ ਮਤਲਬ ਉਹ ਵੀ ਨੱਚ ਸਕਦਾ ਹੈ। ਮੈਂ ਕਹਿੰਦੀ ਹਾਂ, “ਦੇਖ, ਮੇਰੀ ਜੀਭ ਹੈ।” ਜਵਾਬ ਵਿਚ ਉਹ ਕਹਿੰਦਾ ਹੈ, “ਭਉਂ”। ਇਸਦਾ ਮਤਲਬ ਉਸਦੀ ਵੀ ਜੀਭ ਹੈ..."
+      },
+      {
+        "id": "pa-sw-0018_gol-gol-goloo-p01",
+        "language": "pa",
+        "difficulty_tier": 1,
+        "predicted_score": 2.534,
+        "abs_error": 1.534,
+        "signed_error": 1.534,
+        "source_title": "ਗੋਲ ਗੋਲ ਗੋਲੂ",
+        "raw_source_level": "storyweaver_level_1",
+        "word_count": 103,
+        "text_preview": "ਜੀ ਹਾਂ ਮੈੰ ਗੋਲ-ਗੋਲ ਗੋਲੂ ਹਾਂ। ਮੈੰ ਹਾਂ ਬੜਾ ਸੋਹਣਾ! ਹਰ ਕੋਈ ਮੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹੈ। ਤੁਸੀੰ ਮੈਨੂੰ ਕਿਤੇ ਵੀ ਅਤੇ ਕਦੇ ਵੀ ਦੇਖ ਸਕਤੇ ਹੋ! ਸੂਰਜ ਵੀ ਮੇਰੇ ਵਰਗਾ ਹੈ। ਜਦੋਂ ਧੁੱਪ ਬਹੁਤ ਤੇਜ਼ ਹੁੰਦੀ ਹੈ, ਤੁਹਾਨੂੰ ਛਤਰੀ ਦੀ ਯਾਦ ਆਉਂਦੀ ਹੈ। ਛਤਰੀ ਕਿਹੋ ਜਿਹੀ ਹੁੰਦ..."
+      },
+      {
+        "id": "pa-wp-11652-p01",
+        "language": "pa",
+        "difficulty_tier": 5,
+        "predicted_score": 3.565,
+        "abs_error": 1.435,
+        "signed_error": -1.435,
+        "source_title": "ਸਾਹਿਤ",
+        "raw_source_level": "wikipedia_encyclopedic",
+        "word_count": 63,
+        "text_preview": "ਸਾਹਿਤ ਵੱਡੇ ਅਰਥਾਂ ਵਿੱਚ ਕਿਸੇ ਵੀ ਲਿਖਤ ਨੂੰ ਕਿਹਾ ਜਾ ਸਕਦਾ ਹੈ। ਜ਼ਿਆਦਾ ਸਪਸ਼ਟ ਅਰਥਾਂ ਵਿੱਚ ਇਹ ਆਮ ਭਾਸ਼ਾ ਤੋਂ ਵੱਖਰੀ, ਰਚਨਾਤਮਕ ਅਤੇ ਸੁਹਜਾਤਮਕ ਰਚਨਾ ਹੁੰਦੀ ਹੈ। ਇਸਨੂੰ ਦੋ ਭਾਗਾਂ ਵਿੱਚ ਵੰਡਿਆ ਜਾਂਦਾ ਹੈ; ਪਦ ਅਤੇ ਗਦ। ਇੱਕ ਅਲੱਗ ਅਧਾਰ ਦੇ ਅਨੁਸਾਰ ਇਸਨੂੰ ਗਲਪ ..."
+      },
+      {
+        "id": "pa-sw-0030_timmy-ate-pepe-p01",
+        "language": "pa",
+        "difficulty_tier": 1,
+        "predicted_score": 2.419,
+        "abs_error": 1.419,
+        "signed_error": 1.419,
+        "source_title": "ਟਿੰਮੀ ਅਤੇ ਪੇਪੇ",
+        "raw_source_level": "storyweaver_level_1",
+        "word_count": 90,
+        "text_preview": "ਮੈਂ ਟਿੰਮੀ ਹਾਂ ਇਹ ਮੇਰਾ ਦੋਸਤ ਪੇਪੇ ਹੈ। ਮੈਨੂੰ ਪੇਪੇ ਨੂੰ ਚਿੜਾਉਣ ਵਿਚ ਬਹੁਤ ਮਜ਼ਾ ਆਉਂਦਾ ਹੈ। ਮੈਂ ਉਸਨੂੰ ਕਹਿੰਦੀ ਹਾਂ, “ਮੈਂ ਤੇਰੇ ਤੋਂ ਚੰਗੀ ਹਾਂ।” ਉਸਨੂੰ ਇਹ ਚੰਗਾ ਨਹੀਂ ਲੱਗਦਾ। ਮੈਂ ਉਸਨੂੰ ਕਹਿੰਦੀ ਹਾਂ, “ਦੇਖ ਮੇਰੀ ਨੱਕ ਹੈ।” ਜਵਾਬ ਵਿਚ ਉਹ ਕਹਿੰਦਾ ਹੈ, “..."
+      },
+      {
+        "id": "pa-sw-0018_gol-gol-goloo-p02",
+        "language": "pa",
+        "difficulty_tier": 1,
+        "predicted_score": 2.223,
+        "abs_error": 1.223,
+        "signed_error": 1.223,
+        "source_title": "ਗੋਲ ਗੋਲ ਗੋਲੂ",
+        "raw_source_level": "storyweaver_level_1",
+        "word_count": 113,
+        "text_preview": "ਚੀਤਾ, ਹਿਰਨ, ਕਈ ਤਰ੍ਹਾਂ ਦੀਆਂ ਤਿਤਲੀਆਂ ਅਤੇ ਕੀੜਿਆਂ ਨੂੰ ਵੀ ਮੈਂ ਸਜਾਇਆ ਹੈ। ਖੇਡ ਦੇ ਮੈਦਾਨ ਵਿਚ ਵੀ ਮੈਂ ਤੁਹਾਨੂੰ ਮਿਲਾਂਗਾ। ਗੇਂਦ ਨੂੰ ਤੁਸੀਂ ਦੌੜ ਕੇ ਫੜ ਸਕਦੇ ਹੋ, ਜ਼ੋਰ ਨਾਲ ਦੂਰ ਸੁੱਟਦੇ ਹੋ। ਪਰ ਮੈਨੂੰ ਬੁਰਾ ਨਹੀਂ ਲੱਗਦਾ। ਖੇਡ ਤਾਂ ਖੇਡ ਹੈ। ਇਥੇ ਸਭ ਖ਼ੁਸ਼..."
+      }
+    ],
+    "ta": [
+      {
+        "id": "ta-sw-0053_nillavum-toppiyum-p01",
+        "language": "ta",
+        "difficulty_tier": 1,
+        "predicted_score": 2.677,
+        "abs_error": 1.677,
+        "signed_error": 1.677,
+        "source_title": "நிலாவும் தொப்பியும்",
+        "raw_source_level": "storyweaver_level_1",
+        "word_count": 107,
+        "text_preview": "நாங்கள் எல்லோரும் தசரா விழாவுக்கு சென்றோம். அப்பா சிண்டுவுக்கு அலங்காரமான கண்ணாடி வாங்கிக் கொடுத்தார். அம்மா எனக்கு நீல நிறத் தொப்பி வாங்கிக் கொடுத்தார். சின்ன பாப்பாவுக்கு இனிப்பு மிட்டாய் கிடைத்தது. வீடு திரும்பும்பொழு..."
+      },
+      {
+        "id": "ta-sw-0348_vimaanangal-parappudu-yeppadi-p02",
+        "language": "ta",
+        "difficulty_tier": 3,
+        "predicted_score": 4.594,
+        "abs_error": 1.594,
+        "signed_error": 1.594,
+        "source_title": "விமானங்கள் பறப்பது எப்படி?",
+        "raw_source_level": "storyweaver_level_3",
+        "word_count": 122,
+        "text_preview": "பறவைகளைப்போல் இல்லையென்றாலும், மனிதர்களாலும் பறக்கமுடியும் என்று சரளா தெரிந்துகொண்டாள். மனித இனத்தின் உன்னதமான கண்டுபிடிப்புகளில் ஒன்றான விமானத்தின்மூலம் உலகின் எந்த நகரத்திற்கு வேண்டுமானாலும் நாம் பறந்துசெல்லலாம். இந்தச..."
+      },
+      {
+        "id": "ta-sw-0106_oruvelai-p02",
+        "language": "ta",
+        "difficulty_tier": 1,
+        "predicted_score": 2.552,
+        "abs_error": 1.552,
+        "signed_error": 1.552,
+        "source_title": "ஒருவேளை…",
+        "raw_source_level": "storyweaver_level_1",
+        "word_count": 56,
+        "text_preview": "ஒருவேளை, என் பற்களால எதையும் கடிக்க முடிஞ்சா நல்லாயிருக்குமே! நான் பார்க்கறதையெல்லாம் தின்னு தீர்க்கலாமே! ஒருவேளை, என் வயிறு பெரிய பந்தாக மாறினா என்ன ஆகும்? நண்பர்களெல்லாம் என்மேலே குதிச்சி விளையாடமுடியும்! ஒருவேளை, எனக்..."
+      },
+      {
+        "id": "ta-sw-0102_tamizhselvi-p01",
+        "language": "ta",
+        "difficulty_tier": 2,
+        "predicted_score": 3.365,
+        "abs_error": 1.365,
+        "signed_error": 1.365,
+        "source_title": "ரும்னியா (எ) தமிழ்செல்வி",
+        "raw_source_level": "storyweaver_level_2",
+        "word_count": 81,
+        "text_preview": "பல ஆண்டுகளுக்கு முன்பு, தமிழ்செல்வி ஒரு குழந்தையாக இருந்த போது அவள் தன் தாத்தா, பாட்டியுடன் ஒரு திருமணத்திற்குச் சென்றாள். அந்த திருமணத்திற்கு நிறைய பேர் வந்திருந்தனர். அதில் பெரும்பாலானோர் உணவருந்தும் இடத்தருகே இருந்தனர..."
+      },
+      {
+        "id": "ta-sw-0106_oruvelai-p01",
+        "language": "ta",
+        "difficulty_tier": 1,
+        "predicted_score": 2.325,
+        "abs_error": 1.325,
+        "signed_error": 1.325,
+        "source_title": "ஒருவேளை…",
+        "raw_source_level": "storyweaver_level_1",
+        "word_count": 84,
+        "text_preview": "என் பேர் ஷ்யாம், எனக்குப் பத்து வயசு! நான் கொஞ்சம் ஒல்லிதான், ஆனா தைரியம் பெரிசு! ஸ்கூலுக்குப் போறதுன்னாலே எனக்குப் பிடிக்காது, ச்சே, தூக்கத்தை விட்டுட்டு அங்கே போகணுமா? நடக்காது! பல் தேய்க்கப் போறேன், ஆனா கண் ரெண்டும் ச..."
+      }
+    ],
+    "te": [
+      {
+        "id": "te-wp-75284-p01",
+        "language": "te",
+        "difficulty_tier": 5,
+        "predicted_score": 2.397,
+        "abs_error": 2.603,
+        "signed_error": -2.603,
+        "source_title": "సౌర కుటుంబం",
+        "raw_source_level": "wikipedia_encyclopedic",
+        "word_count": 48,
+        "text_preview": "సూర్యుడు, దాని చుట్టూ తిరిగే గ్రహాలు, వాటి ఉపగ్రహాలు, ఇతర ఖగోళ వస్తువుల సముదాయాన్ని సౌర కుటుంబం అంటారు. దీన్ని సౌర వ్యవస్థ (Solar system) అని కూడా అంటారు. నేరుగా సూర్యుని చుట్టూ తిరిగే వస్తువుల్లో అతి పెద్దవి గ్రహాలు. మి..."
+      },
+      {
+        "id": "te-wp-89736-p01",
+        "language": "te",
+        "difficulty_tier": 5,
+        "predicted_score": 2.931,
+        "abs_error": 2.069,
+        "signed_error": -2.069,
+        "source_title": "గురుత్వాకర్షణ",
+        "raw_source_level": "wikipedia_encyclopedic",
+        "word_count": 55,
+        "text_preview": "భూమి మీద జీవులు, నిర్జీవ వస్తువులూ నిలబడి ఉన్నాయంటే దానికి కారణం భూమి యొక్క గురుత్వాకర్షణే. భూమి గురుత్వాకర్షణ వలనే వస్తువులకు (ద్రవ్యరాశికి) \"బరువు\" అనే లక్షణం సంతరిస్తోంది. భూమి మీద ఉన్న ఒక వస్తువు యొక్క బరువు భూమి ఆకర..."
+      },
+      {
+        "id": "te-sw-0360_reethi-mariyu-midhu-p02",
+        "language": "te",
+        "difficulty_tier": 3,
+        "predicted_score": 1.0,
+        "abs_error": 2.0,
+        "signed_error": -2.0,
+        "source_title": "రీతి మరియు మిథు",
+        "raw_source_level": "storyweaver_level_3",
+        "word_count": 155,
+        "text_preview": "ఒక రోజు డోర్బెల్ మోగింది. తలుపు తెరిస్తే పొరుగింటిలో ఉండే దాస్ అంకుల్ అక్కడ నిలబడి ఉన్నారు. అయన చేతిలో నలుపు పంజరంలో ఒక ప్రకాశవంతమైన పచ్చని చిలుక ఉంది. అయన అన్నారు. \"మేము ఊరు వదిలి వెళుతున్నాము. మా మిధుని ఒక పెంపుడు పక్ష..."
+      },
+      {
+        "id": "te-sw-0395_visisgipoyina-manikantan-p02",
+        "language": "te",
+        "difficulty_tier": 4,
+        "predicted_score": 2.038,
+        "abs_error": 1.962,
+        "signed_error": -1.962,
+        "source_title": "విసిగిపోయాడు మణికంటన్",
+        "raw_source_level": "storyweaver_level_4",
+        "word_count": 138,
+        "text_preview": "\"నువ్వు రెండు సార్లు మూలిగావ్\" గదిగొంతు ఎక్కడో అట్టడుగు నుంచి మాట్లాడుతూ ఉన్నట్లనిపించింది. \"నీకు తలనొప్పిగా ఉందా మణికంటన్?\" మరోసారి అంది గది. విసిగి పోయిన మణి \"నన్ను ఒంటరిగా వదిలై బాబూ\" అన్నాడు. “అవును నాకు తల నొప్పిగా ..."
+      },
+      {
+        "id": "te-wp-75284-p02",
+        "language": "te",
+        "difficulty_tier": 5,
+        "predicted_score": 3.062,
+        "abs_error": 1.938,
+        "signed_error": -1.938,
+        "source_title": "సౌర కుటుంబం",
+        "raw_source_level": "wikipedia_encyclopedic",
+        "word_count": 100,
+        "text_preview": "సుమారు 460 కోట్ల సంవత్సరాల క్రితం ఖగోళంలో ఓ మహా పరమాణు మేఘం దాని గురుత్వ శక్తి కారణంగా కుంచించుకు పోయి సౌర వ్యవస్థ ఏర్పడింది. దీని మొత్తం ద్రవ్యరాశిలో అత్యధిక భాగం సూర్యుడిలోనే ఉంది. మిగతా దానిలో అత్యధిక భాగం బృహస్పతిలో ..."
+      }
+    ]
+  },
+  "feature_weights": {
+    "bn": {
+      "log_avg_sentence_len": 0.527261,
+      "p90_sentence_len_words": 0.051411,
+      "clause_punct_per_sentence": -0.169397,
+      "avg_word_len_syllables": 0.05396,
+      "avg_word_len_chars": -0.02182,
+      "unique_word_len_chars": 0.133745,
+      "conjunct_per_100_aksharas": 0.175414,
+      "conjunct_word_ratio": 0.220682,
+      "coda_virama_per_word": 0.212333,
+      "matra_per_akshara": -0.169866,
+      "heavy_matra_ratio": 0.041053,
+      "polysyllabic_word_ratio_3plus": 0.0239,
+      "long_word_ratio_chars": 0.300841,
+      "mattr_20": 0.073431
+    },
+    "gu": {
+      "log_avg_sentence_len": 0.192444,
+      "p90_sentence_len_words": 0.276197,
+      "clause_punct_per_sentence": -0.137139,
+      "avg_word_len_syllables": -0.044847,
+      "avg_word_len_chars": -0.024976,
+      "unique_word_len_chars": 0.585564,
+      "conjunct_per_100_aksharas": 0.16951,
+      "conjunct_word_ratio": 0.110618,
+      "coda_virama_per_word": 0.089016,
+      "matra_per_akshara": -0.207427,
+      "heavy_matra_ratio": 0.002329,
+      "polysyllabic_word_ratio_3plus": -0.074059,
+      "long_word_ratio_chars": 0.235166,
+      "mattr_20": 0.001179
+    },
+    "hi": {
+      "log_avg_sentence_len": 0.297153,
+      "p90_sentence_len_words": 0.270035,
+      "clause_punct_per_sentence": -0.155326,
+      "avg_word_len_syllables": 0.15143,
+      "avg_word_len_chars": -0.389464,
+      "unique_word_len_chars": 0.21086,
+      "conjunct_per_100_aksharas": 0.363968,
+      "conjunct_word_ratio": 0.153178,
+      "coda_virama_per_word": 0.050329,
+      "matra_per_akshara": -0.067867,
+      "heavy_matra_ratio": -0.112343,
+      "polysyllabic_word_ratio_3plus": 0.149183,
+      "long_word_ratio_chars": 0.100133,
+      "mattr_20": 0.147778
+    },
+    "kn": {
+      "log_avg_sentence_len": 0.224266,
+      "p90_sentence_len_words": 0.182658,
+      "clause_punct_per_sentence": 0.006779,
+      "avg_word_len_syllables": 0.205556,
+      "avg_word_len_chars": 0.159066,
+      "unique_word_len_chars": 0.139026,
+      "conjunct_per_100_aksharas": -0.02279,
+      "conjunct_word_ratio": 0.024072,
+      "coda_virama_per_word": 0.114729,
+      "matra_per_akshara": -0.287536,
+      "heavy_matra_ratio": 0.059488,
+      "polysyllabic_word_ratio_3plus": 0.068407,
+      "long_word_ratio_chars": 0.099416,
+      "mattr_20": 0.066335
+    },
+    "ml": {
+      "log_avg_sentence_len": 0.190306,
+      "p90_sentence_len_words": 0.032709,
+      "clause_punct_per_sentence": 0.041454,
+      "avg_word_len_syllables": 0.038876,
+      "avg_word_len_chars": 0.219218,
+      "unique_word_len_chars": 0.159017,
+      "conjunct_per_100_aksharas": -0.23008,
+      "conjunct_word_ratio": -0.276131,
+      "coda_virama_per_word": 0.229181,
+      "matra_per_akshara": -0.241133,
+      "heavy_matra_ratio": 0.010227,
+      "polysyllabic_word_ratio_3plus": 0.148395,
+      "long_word_ratio_chars": 0.520555,
+      "mattr_20": 0.18456
+    },
+    "mr": {
+      "log_avg_sentence_len": 0.225147,
+      "p90_sentence_len_words": 0.203934,
+      "clause_punct_per_sentence": -0.03754,
+      "avg_word_len_syllables": 0.101669,
+      "avg_word_len_chars": 0.083573,
+      "unique_word_len_chars": 0.125697,
+      "conjunct_per_100_aksharas": 0.123912,
+      "conjunct_word_ratio": 0.123512,
+      "coda_virama_per_word": 0.052782,
+      "matra_per_akshara": -0.005507,
+      "heavy_matra_ratio": -0.016011,
+      "polysyllabic_word_ratio_3plus": 0.051484,
+      "long_word_ratio_chars": 0.143423,
+      "mattr_20": 0.045784
+    },
+    "or": {
+      "log_avg_sentence_len": 0.277274,
+      "p90_sentence_len_words": 0.048369,
+      "clause_punct_per_sentence": -0.053717,
+      "avg_word_len_syllables": 0.229636,
+      "avg_word_len_chars": 0.048191,
+      "unique_word_len_chars": -0.067994,
+      "conjunct_per_100_aksharas": 0.210503,
+      "conjunct_word_ratio": 0.135814,
+      "coda_virama_per_word": -0.020221,
+      "matra_per_akshara": -0.318158,
+      "heavy_matra_ratio": 0.011353,
+      "polysyllabic_word_ratio_3plus": 0.044676,
+      "long_word_ratio_chars": 0.335352,
+      "mattr_20": -0.011277
+    },
+    "pa": {
+      "log_avg_sentence_len": 0.865065,
+      "p90_sentence_len_words": -0.274044,
+      "clause_punct_per_sentence": 0.006882,
+      "avg_word_len_syllables": 0.234601,
+      "avg_word_len_chars": -0.384012,
+      "unique_word_len_chars": 0.557386,
+      "conjunct_per_100_aksharas": 0.022745,
+      "conjunct_word_ratio": -0.164157,
+      "coda_virama_per_word": 0.0,
+      "matra_per_akshara": -0.176383,
+      "heavy_matra_ratio": -0.098157,
+      "polysyllabic_word_ratio_3plus": 0.074821,
+      "long_word_ratio_chars": 0.37116,
+      "mattr_20": 0.069154
+    },
+    "ta": {
+      "log_avg_sentence_len": 0.245346,
+      "p90_sentence_len_words": 0.225324,
+      "clause_punct_per_sentence": 0.072341,
+      "avg_word_len_syllables": 0.414585,
+      "avg_word_len_chars": 0.045375,
+      "unique_word_len_chars": 0.33236,
+      "conjunct_per_100_aksharas": -0.158963,
+      "conjunct_word_ratio": 0.013757,
+      "coda_virama_per_word": -0.287131,
+      "matra_per_akshara": -0.180402,
+      "heavy_matra_ratio": -0.194949,
+      "polysyllabic_word_ratio_3plus": -0.044266,
+      "long_word_ratio_chars": -0.037509,
+      "mattr_20": -0.016103
+    },
+    "te": {
+      "log_avg_sentence_len": 0.393622,
+      "p90_sentence_len_words": -0.209923,
+      "clause_punct_per_sentence": 0.106635,
+      "avg_word_len_syllables": 0.343303,
+      "avg_word_len_chars": 0.095954,
+      "unique_word_len_chars": 0.150732,
+      "conjunct_per_100_aksharas": 0.233624,
+      "conjunct_word_ratio": -0.151785,
+      "coda_virama_per_word": 0.103472,
+      "matra_per_akshara": -0.285408,
+      "heavy_matra_ratio": 0.033581,
+      "polysyllabic_word_ratio_3plus": 0.035281,
+      "long_word_ratio_chars": 0.120315,
+      "mattr_20": 0.173094
+    }
+  },
+  "fallback_weights": {
+    "family:dravidian": {
+      "log_avg_sentence_len": 0.539943,
+      "p90_sentence_len_words": -0.123646,
+      "clause_punct_per_sentence": 0.079289,
+      "avg_word_len_syllables": 0.139372,
+      "avg_word_len_chars": 0.309042,
+      "unique_word_len_chars": 0.180321,
+      "conjunct_per_100_aksharas": -0.166563,
+      "conjunct_word_ratio": -0.113678,
+      "coda_virama_per_word": -0.303363,
+      "matra_per_akshara": -0.415606,
+      "heavy_matra_ratio": 0.211313,
+      "polysyllabic_word_ratio_3plus": 0.140048,
+      "long_word_ratio_chars": 0.126614,
+      "mattr_20": 0.048139
+    },
+    "family:indo_aryan": {
+      "log_avg_sentence_len": 0.750684,
+      "p90_sentence_len_words": 0.007955,
+      "clause_punct_per_sentence": -0.081415,
+      "avg_word_len_syllables": -0.032393,
+      "avg_word_len_chars": -0.312419,
+      "unique_word_len_chars": 0.526359,
+      "conjunct_per_100_aksharas": 0.268225,
+      "conjunct_word_ratio": -0.246017,
+      "coda_virama_per_word": 0.009637,
+      "matra_per_akshara": -0.248311,
+      "heavy_matra_ratio": -0.049317,
+      "polysyllabic_word_ratio_3plus": -0.044455,
+      "long_word_ratio_chars": 0.465041,
+      "mattr_20": 0.09129
+    },
+    "universal": {
+      "log_avg_sentence_len": 0.800848,
+      "p90_sentence_len_words": -0.064221,
+      "clause_punct_per_sentence": -0.006576,
+      "avg_word_len_syllables": 0.42323,
+      "avg_word_len_chars": -0.505035,
+      "unique_word_len_chars": 0.322311,
+      "conjunct_per_100_aksharas": 0.229797,
+      "conjunct_word_ratio": -0.283041,
+      "coda_virama_per_word": -0.115566,
+      "matra_per_akshara": -0.267531,
+      "heavy_matra_ratio": 0.267401,
+      "polysyllabic_word_ratio_3plus": 0.080917,
+      "long_word_ratio_chars": 0.558371,
+      "mattr_20": 0.0808
+    }
+  }
+}

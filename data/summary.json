@@ -1,0 +1,216 @@
+{
+  "total_passages": 2474,
+  "languages": {
+    "bn": 174,
+    "gu": 181,
+    "hi": 406,
+    "kn": 332,
+    "ml": 125,
+    "mr": 381,
+    "or": 196,
+    "pa": 149,
+    "ta": 188,
+    "te": 342
+  },
+  "splits": {
+    "dev": 372,
+    "test": 617,
+    "train": 1485
+  },
+  "tiers_by_language": {
+    "bn": {
+      "1": 19,
+      "2": 59,
+      "3": 21,
+      "5": 75
+    },
+    "gu": {
+      "1": 16,
+      "2": 42,
+      "3": 36,
+      "4": 12,
+      "5": 75
+    },
+    "hi": {
+      "1": 68,
+      "2": 155,
+      "3": 87,
+      "4": 21,
+      "5": 75
+    },
+    "kn": {
+      "1": 53,
+      "2": 123,
+      "3": 66,
+      "4": 15,
+      "5": 75
+    },
+    "ml": {
+      "1": 23,
+      "2": 23,
+      "3": 4,
+      "5": 75
+    },
+    "mr": {
+      "1": 62,
+      "2": 144,
+      "3": 76,
+      "4": 24,
+      "5": 75
+    },
+    "or": {
+      "1": 23,
+      "2": 73,
+      "3": 24,
+      "4": 6,
+      "5": 70
+    },
+    "pa": {
+      "1": 22,
+      "2": 49,
+      "3": 3,
+      "5": 75
+    },
+    "ta": {
+      "1": 15,
+      "2": 48,
+      "3": 41,
+      "4": 9,
+      "5": 75
+    },
+    "te": {
+      "1": 54,
+      "2": 121,
+      "3": 62,
+      "4": 30,
+      "5": 75
+    }
+  },
+  "storyweaver_stats": {
+    "hi": {
+      "pb_files": 146,
+      "matched_books": 135,
+      "unmatched_books": 11,
+      "passages_by_tier": {
+        "1": 68,
+        "2": 155,
+        "3": 87,
+        "4": 21
+      }
+    },
+    "mr": {
+      "pb_files": 135,
+      "matched_books": 129,
+      "unmatched_books": 6,
+      "passages_by_tier": {
+        "1": 62,
+        "2": 144,
+        "3": 76,
+        "4": 24
+      }
+    },
+    "bn": {
+      "pb_files": 46,
+      "matched_books": 42,
+      "unmatched_books": 4,
+      "passages_by_tier": {
+        "1": 19,
+        "2": 59,
+        "3": 21
+      }
+    },
+    "gu": {
+      "pb_files": 49,
+      "matched_books": 40,
+      "unmatched_books": 9,
+      "passages_by_tier": {
+        "1": 16,
+        "2": 42,
+        "3": 36,
+        "4": 12
+      }
+    },
+    "pa": {
+      "pb_files": 38,
+      "matched_books": 35,
+      "unmatched_books": 3,
+      "passages_by_tier": {
+        "1": 22,
+        "2": 49,
+        "3": 3
+      }
+    },
+    "or": {
+      "pb_files": 57,
+      "matched_books": 51,
+      "unmatched_books": 6,
+      "passages_by_tier": {
+        "1": 23,
+        "2": 73,
+        "3": 24,
+        "4": 6
+      }
+    },
+    "ta": {
+      "pb_files": 59,
+      "matched_books": 48,
+      "unmatched_books": 10,
+      "passages_by_tier": {
+        "1": 15,
+        "2": 48,
+        "3": 41,
+        "4": 9
+      }
+    },
+    "te": {
+      "pb_files": 128,
+      "matched_books": 116,
+      "unmatched_books": 12,
+      "passages_by_tier": {
+        "1": 54,
+        "2": 121,
+        "3": 62,
+        "4": 30
+      }
+    },
+    "kn": {
+      "pb_files": 116,
+      "matched_books": 111,
+      "unmatched_books": 3,
+      "passages_by_tier": {
+        "1": 53,
+        "2": 123,
+        "3": 66,
+        "4": 15
+      }
+    },
+    "ml": {
+      "pb_files": 27,
+      "matched_books": 27,
+      "unmatched_books": 0,
+      "passages_by_tier": {
+        "1": 23,
+        "2": 23,
+        "3": 4
+      }
+    }
+  },
+  "wikipedia_tier5_stats": {
+    "hi": 75,
+    "mr": 75,
+    "bn": 75,
+    "gu": 75,
+    "pa": 75,
+    "or": 70,
+    "ta": 75,
+    "te": 75,
+    "kn": 75,
+    "ml": 75
+  },
+  "licenses": {
+    "CC BY 4.0": 1729,
+    "CC BY-SA 4.0": 745
+  },
+  "audit_passed": true,
+  "audit_warnings": 0
+}
