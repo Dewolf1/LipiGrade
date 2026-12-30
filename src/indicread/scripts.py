@@ -231,7 +231,7 @@ LANGUAGE_FAMILIES: dict[str, str] = {
 
 _SENTENCE_SPLIT_RE = re.compile(r"[।\u0964\u0965.!?]+")
 _CLAUSE_PUNCT_RE = re.compile(r"[,;:\-\u2013\u2014()]")
-_ZWJ_ZWNJ_RE = re.compile(r"[\u200C\u200D]")
+_ZWJ_RE = re.compile(r"\u200D")
 
 
 def normalize_text(text: str) -> str:
@@ -286,7 +286,10 @@ class WordStats:
 
 def analyze_word(word: str, spec: ScriptSpec) -> WordStats:
     """Segment a word into orthographic aksharas, prosodic syllables, conjuncts, and matras."""
-    clean = _ZWJ_ZWNJ_RE.sub("", unicodedata.normalize("NFC", word))
+    # ZWJ enables script-specific ligatures such as Marathi eyelash-ra and can
+    # be ignored for counting. ZWNJ is meaningful: it explicitly prevents a
+    # virama from joining the following consonant and must remain in the scan.
+    clean = _ZWJ_RE.sub("", unicodedata.normalize("NFC", word))
     n = len(clean)
     i = 0
 
@@ -338,6 +341,11 @@ def analyze_word(word: str, spec: ScriptSpec) -> WordStats:
 
             if spec.uses_ligature_conjuncts:
                 while i < n and clean[i] == spec.virama:
+                    if i + 1 < n and clean[i + 1] == "\u200C":
+                        has_coda_virama = True
+                        coda_virama_count += 1
+                        i += 2
+                        break
                     if i + 1 < n and clean[i + 1] in spec.consonants:
                         conjunct_count += 1
                         cluster_consonants += 1
