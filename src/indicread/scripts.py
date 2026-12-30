@@ -255,9 +255,12 @@ def count_clause_punctuation(text: str) -> int:
     return len(_CLAUSE_PUNCT_RE.findall(normalize_text(text)))
 
 
+_UNSPACED_PUNCT_RE = re.compile(r"(?<=[^\s।॥.!?])[।॥.!?]+(?=[^\s।॥.!?])")
+
+
 def tokenize_words(text: str, spec: ScriptSpec) -> list[str]:
     """Extract words containing at least one alphabetic letter from the target script."""
-    norm = normalize_text(text)
+    norm = _UNSPACED_PUNCT_RE.sub(" ", normalize_text(text))
     tokens: list[str] = []
     for raw in norm.split():
         cleaned = raw.strip(".,!?;:\"'`()[]{}«»“”‘’—–-…।\u0964\u0965/")

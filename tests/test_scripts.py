@@ -4,6 +4,12 @@ from indicread.scripts import analyze_text, analyze_word, split_sentences, SUPPO
 
 
 class TestScripts(unittest.TestCase):
+    def test_unspaced_sentence_punct_splits_words(self):
+        for text in ("घर।वह", "पूल.नदी"):
+            r = analyze_text(text, "hi")
+            self.assertEqual(r.word_count, 2)
+            self.assertEqual(r.word_count, sum(r.sentence_word_counts))
+
     def test_sentence_splitting_danda_and_latin_punct(self):
         text = "रानी स्कूल गई। वह बहुत खुश थी! क्या उसने नए दोस्त बनाए?"
         sents = split_sentences(text)
