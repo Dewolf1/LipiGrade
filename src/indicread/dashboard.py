@@ -104,12 +104,22 @@ def render_dashboard_html(
             f"</tr>"
         )
 
-    embedded_json = json.dumps(
-        {
-            "samples": samples_payload,
-            "disagreements": disagreements,
-        },
-        ensure_ascii=False,
+    embedded_json = (
+        json.dumps(
+            {
+                "samples": samples_payload,
+                "disagreements": disagreements,
+            },
+            ensure_ascii=False,
+        )
+        # The JSON is inlined in a <script> block, so passage text must not be
+        # able to terminate it (e.g. a literal "</script>") or open an HTML
+        # comment. Unicode escapes keep the JSON valid and decode identically.
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("&", "\\u0026")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
     )
 
     page = f"""<!DOCTYPE html>
