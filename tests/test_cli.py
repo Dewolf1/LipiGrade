@@ -1,4 +1,6 @@
+from contextlib import redirect_stdout
 import csv
+import io
 import json
 from pathlib import Path
 import tempfile
@@ -9,6 +11,11 @@ from indicread.dataset import assign_grouped_splits, build_record, save_corpus
 
 
 class TestCliWorkflow(unittest.TestCase):
+    def run_json(self, args, expected_code=0):
+        with redirect_stdout(io.StringIO()) as stdout:
+            self.assertEqual(cli_main([*args, "--json"]), expected_code)
+        return json.loads(stdout.getvalue())
+
     def test_end_to_end_audit_train_eval_and_export(self):
         easy_docs = [
             ("d1", "बिल्ली घर आई। उसने दूध पिया। वह सो गई। शाम हो गई।"),
@@ -74,6 +81,21 @@ class TestCliWorkflow(unittest.TestCase):
             save_corpus(split_recs, corpus_path)
 
             self.assertEqual(cli_main(["audit", "--corpus", str(corpus_path), "--min-words", "8"]), 0)
+            audit_args = ["audit", "--corpus", str(corpus_path), "--min-words"]
+            audit = self.run_json([*audit_args, "8"])
+            self.assertEqual(set(audit), {
+                "total_records", "languages", "splits", "licenses", "wikipedia_audit",
+                "errors", "warnings", "passed",
+            })
+            self.assertTrue(audit["passed"])
+            self.assertEqual(audit["total_records"], len(split_recs))
+            self.assertEqual(audit["languages"], {"hi": len(split_recs)})
+            # The fixture lacks Wikipedia revision metadata, required only for release.
+            self.assertTrue(audit["warnings"])
+            failed = self.run_json([*audit_args, "8", "--release"], expected_code=1)
+            self.assertFalse(failed["passed"])
+            self.assertTrue(failed["errors"])
+
             self.assertEqual(cli_main(["train", "--corpus", str(corpus_path), "--out", str(weights_path)]), 0)
             self.assertTrue(weights_path.exists())
             self.assertEqual(
@@ -142,16 +164,26 @@ class TestCliWorkflow(unittest.TestCase):
             )
             self.assertTrue(md_report.exists())
 
-            self.assertEqual(
-                cli_main([
-                    "compare",
-                    "--lang", "hi",
-                    "--text-a", "राम घर गया। उसने आम खाया।",
-                    "--text-b", "संवैधानिक लोकतंत्र में संस्थागत उत्तरदायित्व एवं प्रशासनिक पारदर्शिता अत्यंत आवश्यक है।",
-                    "--weights", str(weights_path),
-                ]),
-                0,
-            )
+            compare_args = [
+                "compare",
+                "--lang", "hi",
+                "--text-a", "राम घर गया। उसने आम खाया।",
+                "--text-b", "संवैधानिक लोकतंत्र में संस्थागत उत्तरदायित्व एवं प्रशासनिक पारदर्शिता अत्यंत आवश्यक है।",
+                "--weights", str(weights_path),
+            ]
+            self.assertEqual(cli_main(compare_args), 0)
+            comparison = self.run_json(compare_args)
+            self.assertEqual(set(comparison), {"passage_a", "passage_b", "delta", "top_drivers"})
+            a, b = comparison["passage_a"], comparison["passage_b"]
+            for passage in (a, b):
+                self.assertEqual(set(passage), {"predicted_score", "predicted_tier", "ease_score", "word_count"})
+                self.assertGreater(passage["word_count"], 0)
+            self.assertAlmostEqual(comparison["delta"]["score"], b["predicted_score"] - a["predicted_score"])
+            self.assertAlmostEqual(comparison["delta"]["ease"], b["ease_score"] - a["ease_score"])
+            drivers = comparison["top_drivers"]
+            self.assertEqual(len(drivers), 5)
+            magnitudes = [abs(d["contribution_delta"]) for d in drivers]
+            self.assertEqual(magnitudes, sorted(magnitudes, reverse=True))
 
             batch_in = tmp_path / "batch.txt"
             batch_out = tmp_path / "batch_scored.jsonl"
