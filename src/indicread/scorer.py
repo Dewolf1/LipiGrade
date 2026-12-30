@@ -72,6 +72,8 @@ class ScoreResult:
     contributions: dict[str, float]  # Feature contributions relative to model mean
     calibrated: bool
     model_scope: str = "language"    # "language" | "family:<name>" | "universal" | "heuristic"
+    valid: bool = True               # False when text has no (or almost no) target-script words
+    warning: str = ""
 
 
 @dataclass(frozen=True)
@@ -353,7 +355,13 @@ class IndicReadScorer:
 
         tier = int(_clamp(round(pred), 1, 5))
         ease = _clamp(100.0 - ((pred - 1.0) * 25.0), 0.0, 100.0)
+        invalid = feats["word_count"] == 0 or feats["script_purity"] < 0.25
+        warning = ""
+        if invalid:
+            warning = f"no/low target-script text for '{language}' (word_count={feats['word_count']:.0f}, script_purity={feats['script_purity']:.2f}); score is unreliable"
         return ScoreResult(
+            valid=not invalid,
+            warning=warning,
             language=language,
             predicted_score=round(pred, 4),
             predicted_tier=tier,
