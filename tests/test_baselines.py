@@ -1,6 +1,6 @@
 import unittest
 
-from indicread.baselines import HindiReadabilityBaseline, LengthOnlyBaseline, SinhaBaseline
+from indicread.baselines import HindiReadabilityBaseline, SinhaBaseline, StructuralFormulaBaseline
 
 
 class TestBaselines(unittest.TestCase):
@@ -14,10 +14,10 @@ class TestBaselines(unittest.TestCase):
         self.assertGreater(r_hard.difficulty_score, r_easy.difficulty_score)
         self.assertGreater(r_hard.details["hci"], r_easy.details["hci"])
 
-    def test_sinha_and_length_baselines_across_languages(self):
+    def test_sinha_and_structural_formula_baselines_across_languages(self):
         ta_easy = "பூனை பால் குடித்தது. நாய் ஓடியது."
         ta_hard = "பொருளாதார மேம்பாட்டிற்கான கட்டமைப்பு சீர்திருத்தங்கள் அறிவியல் தொழில்நுட்ப வளர்ச்சியைச் சார்ந்துள்ளன."
-        for cls in (SinhaBaseline, LengthOnlyBaseline):
+        for cls in (SinhaBaseline, StructuralFormulaBaseline):
             scorer = cls()
             s1 = scorer.score(ta_easy, language="ta")
             s2 = scorer.score(ta_hard, language="ta")

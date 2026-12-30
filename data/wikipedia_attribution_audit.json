@@ -1,0 +1,391 @@
+{
+  "policy": "Every Wikipedia (CC BY-SA 4.0) record requires title, URL, revision_id, page_history_url, and retrieved_at.",
+  "verification": {
+    "wikipedia_jsonl": {
+      "file": "data/wikipedia.jsonl",
+      "totals": {
+        "input": 745,
+        "matched_verbatim": 726,
+        "reextracted_verbatim": 19,
+        "dropped": 0,
+        "kept_total": 745
+      },
+      "by_language": {
+        "bn": {
+          "input": 75,
+          "matched_verbatim": 73,
+          "reextracted_verbatim": 2,
+          "dropped": 0,
+          "kept_total": 75
+        },
+        "gu": {
+          "input": 75,
+          "matched_verbatim": 74,
+          "reextracted_verbatim": 1,
+          "dropped": 0,
+          "kept_total": 75
+        },
+        "hi": {
+          "input": 75,
+          "matched_verbatim": 71,
+          "reextracted_verbatim": 4,
+          "dropped": 0,
+          "kept_total": 75
+        },
+        "kn": {
+          "input": 75,
+          "matched_verbatim": 74,
+          "reextracted_verbatim": 1,
+          "dropped": 0,
+          "kept_total": 75
+        },
+        "ml": {
+          "input": 75,
+          "matched_verbatim": 75,
+          "reextracted_verbatim": 0,
+          "dropped": 0,
+          "kept_total": 75
+        },
+        "mr": {
+          "input": 75,
+          "matched_verbatim": 71,
+          "reextracted_verbatim": 4,
+          "dropped": 0,
+          "kept_total": 75
+        },
+        "or": {
+          "input": 70,
+          "matched_verbatim": 67,
+          "reextracted_verbatim": 3,
+          "dropped": 0,
+          "kept_total": 70
+        },
+        "pa": {
+          "input": 75,
+          "matched_verbatim": 73,
+          "reextracted_verbatim": 2,
+          "dropped": 0,
+          "kept_total": 75
+        },
+        "ta": {
+          "input": 75,
+          "matched_verbatim": 73,
+          "reextracted_verbatim": 2,
+          "dropped": 0,
+          "kept_total": 75
+        },
+        "te": {
+          "input": 75,
+          "matched_verbatim": 75,
+          "reextracted_verbatim": 0,
+          "dropped": 0,
+          "kept_total": 75
+        }
+      },
+      "reextracted_ids": [
+        "hi-wp-27410-p01",
+        "hi-wp-102334-p02",
+        "hi-wp-181973-p01",
+        "hi-wp-181973-p02",
+        "mr-wp-65284-p01",
+        "mr-wp-4410-p01",
+        "mr-wp-1159-p01",
+        "mr-wp-88211-p01",
+        "bn-wp-549006-p02",
+        "bn-wp-70934-p01",
+        "gu-wp-83212-p02",
+        "pa-wp-11006-p01",
+        "pa-wp-68752-p01",
+        "or-wp-72927-p01",
+        "or-wp-34714-p01",
+        "or-wp-20350-p01",
+        "ta-wp-4604-p01",
+        "ta-wp-118017-p01",
+        "kn-wp-16362-p01"
+      ],
+      "dropped_ids": []
+    },
+    "fresh_holdout_wikipedia_jsonl": {
+      "file": "data/fresh_holdout_wikipedia.jsonl",
+      "totals": {
+        "input": 272,
+        "matched_verbatim": 267,
+        "reextracted_verbatim": 5,
+        "dropped": 0,
+        "kept_total": 272
+      },
+      "by_language": {
+        "bn": {
+          "input": 30,
+          "matched_verbatim": 30,
+          "reextracted_verbatim": 0,
+          "dropped": 0,
+          "kept_total": 30
+        },
+        "gu": {
+          "input": 21,
+          "matched_verbatim": 21,
+          "reextracted_verbatim": 0,
+          "dropped": 0,
+          "kept_total": 21
+        },
+        "hi": {
+          "input": 30,
+          "matched_verbatim": 30,
+          "reextracted_verbatim": 0,
+          "dropped": 0,
+          "kept_total": 30
+        },
+        "kn": {
+          "input": 30,
+          "matched_verbatim": 26,
+          "reextracted_verbatim": 4,
+          "dropped": 0,
+          "kept_total": 30
+        },
+        "ml": {
+          "input": 30,
+          "matched_verbatim": 30,
+          "reextracted_verbatim": 0,
+          "dropped": 0,
+          "kept_total": 30
+        },
+        "mr": {
+          "input": 30,
+          "matched_verbatim": 30,
+          "reextracted_verbatim": 0,
+          "dropped": 0,
+          "kept_total": 30
+        },
+        "or": {
+          "input": 16,
+          "matched_verbatim": 15,
+          "reextracted_verbatim": 1,
+          "dropped": 0,
+          "kept_total": 16
+        },
+        "pa": {
+          "input": 30,
+          "matched_verbatim": 30,
+          "reextracted_verbatim": 0,
+          "dropped": 0,
+          "kept_total": 30
+        },
+        "ta": {
+          "input": 30,
+          "matched_verbatim": 30,
+          "reextracted_verbatim": 0,
+          "dropped": 0,
+          "kept_total": 30
+        },
+        "te": {
+          "input": 25,
+          "matched_verbatim": 25,
+          "reextracted_verbatim": 0,
+          "dropped": 0,
+          "kept_total": 25
+        }
+      },
+      "reextracted_ids": [
+        "fh-or-wp-19320-p01",
+        "fh-kn-wp-123407-p01",
+        "fh-kn-wp-23038-p01",
+        "fh-kn-wp-126515-p01",
+        "fh-kn-wp-126515-p02"
+      ],
+      "dropped_ids": []
+    }
+  },
+  "wikipedia_jsonl": {
+    "total_wikipedia_records": 745,
+    "complete_records": 745,
+    "missing_title": [],
+    "missing_url": [],
+    "missing_revision_id": [],
+    "missing_page_history_url": [],
+    "missing_retrieved_at": [],
+    "missing_counts_by_lang": {
+      "bn": {
+        "total": 75,
+        "missing_title": 0,
+        "missing_url": 0,
+        "missing_revision_id": 0,
+        "missing_page_history_url": 0,
+        "missing_retrieved_at": 0
+      },
+      "gu": {
+        "total": 75,
+        "missing_title": 0,
+        "missing_url": 0,
+        "missing_revision_id": 0,
+        "missing_page_history_url": 0,
+        "missing_retrieved_at": 0
+      },
+      "hi": {
+        "total": 75,
+        "missing_title": 0,
+        "missing_url": 0,
+        "missing_revision_id": 0,
+        "missing_page_history_url": 0,
+        "missing_retrieved_at": 0
+      },
+      "kn": {
+        "total": 75,
+        "missing_title": 0,
+        "missing_url": 0,
+        "missing_revision_id": 0,
+        "missing_page_history_url": 0,
+        "missing_retrieved_at": 0
+      },
+      "ml": {
+        "total": 75,
+        "missing_title": 0,
+        "missing_url": 0,
+        "missing_revision_id": 0,
+        "missing_page_history_url": 0,
+        "missing_retrieved_at": 0
+      },
+      "mr": {
+        "total": 75,
+        "missing_title": 0,
+        "missing_url": 0,
+        "missing_revision_id": 0,
+        "missing_page_history_url": 0,
+        "missing_retrieved_at": 0
+      },
+      "or": {
+        "total": 70,
+        "missing_title": 0,
+        "missing_url": 0,
+        "missing_revision_id": 0,
+        "missing_page_history_url": 0,
+        "missing_retrieved_at": 0
+      },
+      "pa": {
+        "total": 75,
+        "missing_title": 0,
+        "missing_url": 0,
+        "missing_revision_id": 0,
+        "missing_page_history_url": 0,
+        "missing_retrieved_at": 0
+      },
+      "ta": {
+        "total": 75,
+        "missing_title": 0,
+        "missing_url": 0,
+        "missing_revision_id": 0,
+        "missing_page_history_url": 0,
+        "missing_retrieved_at": 0
+      },
+      "te": {
+        "total": 75,
+        "missing_title": 0,
+        "missing_url": 0,
+        "missing_revision_id": 0,
+        "missing_page_history_url": 0,
+        "missing_retrieved_at": 0
+      }
+    }
+  },
+  "fresh_holdout_wikipedia_jsonl": {
+    "total_wikipedia_records": 272,
+    "complete_records": 272,
+    "missing_title": [],
+    "missing_url": [],
+    "missing_revision_id": [],
+    "missing_page_history_url": [],
+    "missing_retrieved_at": [],
+    "missing_counts_by_lang": {
+      "bn": {
+        "total": 30,
+        "missing_title": 0,
+        "missing_url": 0,
+        "missing_revision_id": 0,
+        "missing_page_history_url": 0,
+        "missing_retrieved_at": 0
+      },
+      "gu": {
+        "total": 21,
+        "missing_title": 0,
+        "missing_url": 0,
+        "missing_revision_id": 0,
+        "missing_page_history_url": 0,
+        "missing_retrieved_at": 0
+      },
+      "hi": {
+        "total": 30,
+        "missing_title": 0,
+        "missing_url": 0,
+        "missing_revision_id": 0,
+        "missing_page_history_url": 0,
+        "missing_retrieved_at": 0
+      },
+      "kn": {
+        "total": 30,
+        "missing_title": 0,
+        "missing_url": 0,
+        "missing_revision_id": 0,
+        "missing_page_history_url": 0,
+        "missing_retrieved_at": 0
+      },
+      "ml": {
+        "total": 30,
+        "missing_title": 0,
+        "missing_url": 0,
+        "missing_revision_id": 0,
+        "missing_page_history_url": 0,
+        "missing_retrieved_at": 0
+      },
+      "mr": {
+        "total": 30,
+        "missing_title": 0,
+        "missing_url": 0,
+        "missing_revision_id": 0,
+        "missing_page_history_url": 0,
+        "missing_retrieved_at": 0
+      },
+      "or": {
+        "total": 16,
+        "missing_title": 0,
+        "missing_url": 0,
+        "missing_revision_id": 0,
+        "missing_page_history_url": 0,
+        "missing_retrieved_at": 0
+      },
+      "pa": {
+        "total": 30,
+        "missing_title": 0,
+        "missing_url": 0,
+        "missing_revision_id": 0,
+        "missing_page_history_url": 0,
+        "missing_retrieved_at": 0
+      },
+      "ta": {
+        "total": 30,
+        "missing_title": 0,
+        "missing_url": 0,
+        "missing_revision_id": 0,
+        "missing_page_history_url": 0,
+        "missing_retrieved_at": 0
+      },
+      "te": {
+        "total": 25,
+        "missing_title": 0,
+        "missing_url": 0,
+        "missing_revision_id": 0,
+        "missing_page_history_url": 0,
+        "missing_retrieved_at": 0
+      }
+    }
+  },
+  "release_audit_main": {
+    "passed": true,
+    "errors": [],
+    "warnings": []
+  },
+  "release_audit_holdout": {
+    "passed": true,
+    "errors": [],
+    "warnings": []
+  }
+}

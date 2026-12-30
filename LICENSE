@@ -21,10 +21,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-Note on Corpus Licensing:
+Note on Corpus Licensing (MIT Applies to Code Only):
 The software (`src/`, `scripts/`, `tests/`) is licensed under the MIT License
-above. Each passage in `data/benchmark.jsonl` carries its own upstream open
-content license (`CC BY 4.0` for Pratham Books StoryWeaver stories via
-`global-asp/pb-source`; `CC BY-SA 4.0` for Wikipedia articles) and explicit
-per-record attribution metadata. See `LICENSING.md` and `DATA_CARD.md`.
+above. The benchmark distribution is split strictly by upstream open license:
+- `data/storyweaver.jsonl` and `data/fresh_holdout_storyweaver.jsonl`: `CC BY 4.0`
+  (Pratham Books StoryWeaver via `global-asp/pb-source`).
+- `data/wikipedia.jsonl` and `data/fresh_holdout_wikipedia.jsonl`: `CC BY-SA 4.0`
+  (Wikipedia articles).
+See `LICENSES.md` and `DATA_CARD.md` for verified per-record attribution and
+revision metadata.
 

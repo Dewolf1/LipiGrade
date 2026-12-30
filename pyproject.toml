@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "indicread"
 version = "0.1.0"
-description = "A validated multi-language readability benchmark and script-aware scorer for Indian languages (Hindi, Bengali, Tamil, Marathi)."
+description = "Open-licensed readability benchmark resource, blind human-rating protocol, and baseline suite for 10 Indian languages (unvalidated against human ratings)."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -24,4 +24,7 @@ indicread = "indicread.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+indicread = ["models/*.json"]
 

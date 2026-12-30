@@ -8,9 +8,19 @@ import hashlib
 import json
 from pathlib import Path
 import random
-from typing import Iterable
+from typing import Iterable, Sequence
 
 from indicread.scripts import SUPPORTED_LANGUAGES, analyze_text, normalize_text
+
+DEFAULT_CORPUS_PATHS: tuple[Path, ...] = (
+    Path("data/storyweaver.jsonl"),
+    Path("data/wikipedia.jsonl"),
+)
+
+_LEGACY_SPLIT_FILENAMES: dict[str, tuple[str, ...]] = {
+    "benchmark.jsonl": ("storyweaver.jsonl", "wikipedia.jsonl"),
+    "fresh_holdout.jsonl": ("fresh_holdout_storyweaver.jsonl", "fresh_holdout_wikipedia.jsonl"),
+}
 
 ALLOWED_LICENSES: frozenset[str] = frozenset(
     {
@@ -19,8 +29,6 @@ ALLOWED_LICENSES: frozenset[str] = frozenset(
         "CC BY-SA 4.0",
         "CC-BY-SA-4.0",
         "CC BY-SA 3.0",
-        "Public Domain",
-        "CC0 1.0",
     }
 )
 
@@ -60,12 +68,22 @@ class BenchmarkRecord:
     sentence_count: int
     script_purity: float
     parallel_group_id: str | None = None
+    revision_id: str | None = None
+    page_history_url: str | None = None
+    retrieved_at: str | None = None
 
     def to_dict(self) -> dict:
-        return asdict(self)
+        d = asdict(self)
+        for opt_k in ("revision_id", "page_history_url", "retrieved_at"):
+            if d.get(opt_k) is None:
+                d.pop(opt_k, None)
+        return d
 
     @classmethod
     def from_dict(cls, data: dict) -> BenchmarkRecord:
+        rev = data.get("revision_id")
+        hist = data.get("page_history_url")
+        ret = data.get("retrieved_at")
         return cls(
             id=str(data["id"]),
             language=str(data["language"]),
@@ -88,6 +106,9 @@ class BenchmarkRecord:
             sentence_count=int(data["sentence_count"]),
             script_purity=float(data["script_purity"]),
             parallel_group_id=data.get("parallel_group_id"),
+            revision_id=str(rev).strip() if rev is not None and str(rev).strip() else None,
+            page_history_url=str(hist).strip() if hist is not None and str(hist).strip() else None,
+            retrieved_at=str(ret).strip() if ret is not None and str(ret).strip() else None,
         )
 
 
@@ -202,23 +223,63 @@ def assign_grouped_splits(
     return updated
 
 
-def load_corpus(path: str | Path, language: str | None = None, split: str | None = None) -> list[BenchmarkRecord]:
-    """Load BenchmarkRecord entries from a JSONL file, optionally filtering by language/split."""
+def resolve_corpus_paths(path: str | Path | Sequence[str | Path] | None = None) -> list[Path]:
+    """Resolve a corpus path, directory, legacy split alias, or path sequence into JSONL files."""
+    if path is None:
+        raw_items: list[str | Path] = list(DEFAULT_CORPUS_PATHS)
+    elif isinstance(path, (str, Path)):
+        raw_items = [path]
+    else:
+        raw_items = list(path)
+
+    resolved: list[Path] = []
+    seen: set[Path] = set()
+    for item in raw_items:
+        p = Path(item)
+        if p.is_dir():
+            sw = p / "storyweaver.jsonl"
+            wp = p / "wikipedia.jsonl"
+            candidates = [sw, wp] if (sw.exists() and wp.exists()) else sorted(p.glob("*.jsonl"))
+        elif p.exists():
+            candidates = [p]
+        elif p.name in _LEGACY_SPLIT_FILENAMES:
+            siblings = [p.parent / name for name in _LEGACY_SPLIT_FILENAMES[p.name] if (p.parent / name).exists()]
+            if not siblings:
+                raise FileNotFoundError(f"Corpus file not found: {p}")
+            candidates = siblings
+        else:
+            raise FileNotFoundError(f"Corpus file not found: {p}")
+
+        for c in candidates:
+            key = c.resolve()
+            if key not in seen:
+                seen.add(key)
+                resolved.append(c)
+    return resolved
+
+
+def load_corpus(
+    path: str | Path | Sequence[str | Path] | None = None,
+    language: str | None = None,
+    split: str | None = None,
+) -> list[BenchmarkRecord]:
+    """Load BenchmarkRecord entries from one or more JSONL files (default: split SW + Wikipedia)."""
     records: list[BenchmarkRecord] = []
-    with Path(path).open("r", encoding="utf-8") as fh:
-        for line_no, line in enumerate(fh, start=1):
-            stripped = line.strip()
-            if not stripped:
-                continue
-            try:
-                rec = BenchmarkRecord.from_dict(json.loads(stripped))
-            except Exception as exc:
-                raise ValueError(f"Invalid record at {path}:{line_no}: {exc}") from exc
-            if language is not None and rec.language != language:
-                continue
-            if split is not None and rec.split != split:
-                continue
-            records.append(rec)
+    for file_path in resolve_corpus_paths(path):
+        with file_path.open("r", encoding="utf-8") as fh:
+            for line_no, line in enumerate(fh, start=1):
+                stripped = line.strip()
+                if not stripped:
+                    continue
+                try:
+                    rec = BenchmarkRecord.from_dict(json.loads(stripped))
+                except Exception as exc:
+                    raise ValueError(f"Invalid record at {file_path}:{line_no}: {exc}") from exc
+                if language is not None and rec.language != language:
+                    continue
+                if split is not None and rec.split != split:
+                    continue
+                records.append(rec)
     return records
 
 
@@ -231,9 +292,84 @@ def save_corpus(records: Iterable[BenchmarkRecord], path: str | Path) -> None:
             fh.write(json.dumps(rec.to_dict(), ensure_ascii=False) + "\n")
 
 
+def is_wikipedia_record(rec: BenchmarkRecord) -> bool:
+    """Return True if record originates from Wikipedia / CC BY-SA encyclopedic tier."""
+    return (
+        rec.domain == "encyclopedic_informational"
+        or "wikipedia" in rec.source_name.lower()
+        or "CC BY-SA" in rec.license
+    )
+
+
+def check_wikipedia_attribution(records: Iterable[BenchmarkRecord]) -> dict:
+    """Verify title, URL, revision_id, page_history_url, and retrieved_at across Wikipedia records."""
+    missing_title: list[str] = []
+    missing_url: list[str] = []
+    missing_revision_id: list[str] = []
+    missing_page_history_url: list[str] = []
+    missing_retrieved_at: list[str] = []
+    by_lang: dict[str, dict[str, int]] = {}
+    total = 0
+    complete = 0
+
+    for rec in records:
+        if not is_wikipedia_record(rec):
+            continue
+        total += 1
+        lang_bucket = by_lang.setdefault(
+            rec.language,
+            {
+                "total": 0,
+                "missing_title": 0,
+                "missing_url": 0,
+                "missing_revision_id": 0,
+                "missing_page_history_url": 0,
+                "missing_retrieved_at": 0,
+            },
+        )
+        lang_bucket["total"] += 1
+
+        has_title = bool(rec.source_title.strip())
+        has_url = bool(rec.source_url.strip()) and rec.source_url.startswith(("http://", "https://"))
+        has_rev = bool(rec.revision_id and rec.revision_id.strip())
+        has_hist = bool(
+            (rec.page_history_url and rec.page_history_url.strip() and "action=history" in rec.page_history_url)
+            or "action=history" in rec.attribution
+        )
+        has_ret = bool(rec.retrieved_at and rec.retrieved_at.strip())
+        if not has_title:
+            missing_title.append(rec.id)
+            lang_bucket["missing_title"] += 1
+        if not has_url:
+            missing_url.append(rec.id)
+            lang_bucket["missing_url"] += 1
+        if not has_rev:
+            missing_revision_id.append(rec.id)
+            lang_bucket["missing_revision_id"] += 1
+        if not has_hist:
+            missing_page_history_url.append(rec.id)
+            lang_bucket["missing_page_history_url"] += 1
+        if not has_ret:
+            missing_retrieved_at.append(rec.id)
+            lang_bucket["missing_retrieved_at"] += 1
+        if has_title and has_url and has_rev and has_hist and has_ret:
+            complete += 1
+
+    return {
+        "total_wikipedia_records": total,
+        "complete_records": complete,
+        "missing_title": missing_title,
+        "missing_url": missing_url,
+        "missing_revision_id": missing_revision_id,
+        "missing_page_history_url": missing_page_history_url,
+        "missing_retrieved_at": missing_retrieved_at,
+        "missing_counts_by_lang": dict(sorted(by_lang.items())),
+    }
+
+
 @dataclass(frozen=True)
 class AuditReport:
-    """Results of running quality, licensing, and split-leakage checks on a corpus."""
+    """Results of running quality, licensing, attribution, and split-leakage checks on a corpus."""
 
     total_records: int
     languages: dict[str, int]
@@ -241,6 +377,8 @@ class AuditReport:
     tiers_by_language: dict[str, dict[int, int]]
     errors: list[str]
     warnings: list[str]
+    licenses: dict[str, int] | None = None
+    wikipedia_audit: dict | None = None
 
     @property
     def passed(self) -> bool:
@@ -251,8 +389,10 @@ def audit_corpus(
     records: Iterable[BenchmarkRecord],
     min_words: int = 12,
     min_purity: float = 0.80,
+    expected_license: str | None = None,
+    release: bool = False,
 ) -> AuditReport:
-    """Verify open licenses, attributions, passage bounds, and zero doc/text leakage across splits."""
+    """Verify open licenses, attributions, Wikipedia metadata, and zero split leakage."""
     rec_list = list(records)
     errors: list[str] = []
     warnings: list[str] = []
@@ -262,6 +402,7 @@ def audit_corpus(
 
     lang_counts: Counter[str] = Counter()
     split_counts: Counter[str] = Counter()
+    license_counts: Counter[str] = Counter()
     tiers_by_lang: dict[str, Counter[int]] = defaultdict(Counter)
 
     for rec in rec_list:
@@ -277,8 +418,12 @@ def audit_corpus(
             errors.append(f"{rec.id}: invalid split {rec.split!r}")
         if rec.license not in ALLOWED_LICENSES:
             errors.append(f"{rec.id}: non-open or unrecognized license {rec.license!r}")
+        if expected_license is not None and rec.license != expected_license:
+            errors.append(f"{rec.id}: mixed license {rec.license!r} inside file requiring {expected_license!r}")
         if not rec.attribution.strip() or not rec.source_url.strip():
             errors.append(f"{rec.id}: missing attribution or source_url")
+        if release and (not rec.author.strip() or not rec.source_title.strip() or not rec.source_doc_id.strip()):
+            errors.append(f"{rec.id}: release audit requires author, source_title, and source_doc_id")
         if rec.word_count < min_words:
             warnings.append(f"{rec.id}: short passage ({rec.word_count} words < {min_words})")
         if rec.script_purity < min_purity:
@@ -290,6 +435,7 @@ def audit_corpus(
 
         lang_counts[rec.language] += 1
         split_counts[rec.split] += 1
+        license_counts[rec.license] += 1
         tiers_by_lang[rec.language][rec.difficulty_tier] += 1
 
     for (lang, doc_id), splits in doc_splits.items():
@@ -301,6 +447,32 @@ def audit_corpus(
         if len(splits_only) > 1:
             errors.append(f"Duplicate text leakage across splits (sha256={digest[:10]}): {sorted(tag_set)}")
 
+    wiki_audit = check_wikipedia_attribution(rec_list)
+    if wiki_audit["total_wikipedia_records"] > 0:
+        for rid in wiki_audit["missing_title"]:
+            errors.append(f"{rid}: Wikipedia record missing source_title")
+        for rid in wiki_audit["missing_url"]:
+            errors.append(f"{rid}: Wikipedia record missing valid source_url")
+        n_wp = wiki_audit["total_wikipedia_records"]
+        n_rev = len(wiki_audit["missing_revision_id"])
+        n_hist = len(wiki_audit["missing_page_history_url"])
+        n_ret = len(wiki_audit["missing_retrieved_at"])
+        if n_rev or n_hist or n_ret:
+            msg = (
+                f"Wikipedia attribution incomplete: {n_rev}/{n_wp} missing revision_id, "
+                f"{n_hist}/{n_wp} missing page_history_url, {n_ret}/{n_wp} missing retrieved_at"
+            )
+            if release:
+                errors.append(msg)
+                for rid in wiki_audit["missing_revision_id"][:10]:
+                    errors.append(f"{rid}: missing revision_id")
+                for rid in wiki_audit["missing_page_history_url"][:10]:
+                    errors.append(f"{rid}: missing page_history_url")
+                for rid in wiki_audit["missing_retrieved_at"][:10]:
+                    errors.append(f"{rid}: missing retrieved_at")
+            else:
+                warnings.append(msg)
+
     return AuditReport(
         total_records=len(rec_list),
         languages=dict(sorted(lang_counts.items())),
@@ -308,5 +480,45 @@ def audit_corpus(
         tiers_by_language={lang: dict(sorted(cnt.items())) for lang, cnt in sorted(tiers_by_lang.items())},
         errors=errors,
         warnings=warnings,
+        licenses=dict(sorted(license_counts.items())),
+        wikipedia_audit=wiki_audit,
+    )
+
+
+def audit_corpus_files(
+    paths: str | Path | Sequence[str | Path] | None = None,
+    min_words: int = 12,
+    min_purity: float = 0.80,
+    release: bool = False,
+) -> AuditReport:
+    """Audit split corpus files for per-file license isolation plus combined split/attribution integrity."""
+    resolved = resolve_corpus_paths(paths)
+    all_records: list[BenchmarkRecord] = []
+    per_file_errors: list[str] = []
+
+    for fp in resolved:
+        recs = load_corpus(fp)
+        all_records.extend(recs)
+        lname = fp.name.lower()
+        expected: str | None = None
+        if "storyweaver" in lname:
+            expected = "CC BY 4.0"
+        elif "wikipedia" in lname:
+            expected = "CC BY-SA 4.0"
+        if expected is not None:
+            for r in recs:
+                if r.license != expected:
+                    per_file_errors.append(f"{fp.name}:{r.id}: expected {expected!r}, found {r.license!r}")
+
+    combined = audit_corpus(all_records, min_words=min_words, min_purity=min_purity, release=release)
+    return AuditReport(
+        total_records=combined.total_records,
+        languages=combined.languages,
+        splits=combined.splits,
+        tiers_by_language=combined.tiers_by_language,
+        errors=per_file_errors + combined.errors,
+        warnings=combined.warnings,
+        licenses=combined.licenses,
+        wikipedia_audit=combined.wikipedia_audit,
     )
 

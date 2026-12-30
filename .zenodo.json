@@ -1,0 +1,34 @@
+{
+  "title": "LipiGrade (IndicRead): Open-Licensed Readability Benchmark Resource, Rating Protocol, and Baseline Suite for 10 Indian Languages (Software & Protocol)",
+  "upload_type": "software",
+  "version": "0.1.0",
+  "license": "MIT",
+  "access_right": "open",
+  "description": "LipiGrade (package: indicread) software package, script-native feature extractors, baseline evaluators, blind human-rating protocol, and offline corpus-validation tooling across 10 Indian languages (bn, gu, hi, kn, ml, mr, or, pa, ta, te). MIT applies to code/scripts/docs only. Dataset files are license-separated and proposed as distinct dataset records: StoryWeaver subset (CC-BY-4.0: data/storyweaver.jsonl, data/fresh_holdout_storyweaver.jsonl) and Wikipedia subset (CC-BY-SA-4.0: data/wikipedia.jsonl, data/fresh_holdout_wikipedia.jsonl).",
+  "creators": [
+    {
+      "name": "Adeeb, Mohd"
+    },
+    {
+      "name": "IndicRead Contributors"
+    }
+  ],
+  "keywords": [
+    "Indic NLP",
+    "readability",
+    "benchmark",
+    "human evaluation protocol",
+    "open license",
+    "Hindi",
+    "Marathi",
+    "Bengali",
+    "Gujarati",
+    "Punjabi",
+    "Odia",
+    "Tamil",
+    "Telugu",
+    "Kannada",
+    "Malayalam"
+  ],
+  "notes": "Draft Zenodo metadata for code record only (MIT). Repository: https://github.com/Dewolf1/LipiGrade. Because Zenodo depositions assign one license globally across all files in a record (no per-file license field in .zenodo.json schema), publish as three linked Zenodo records: (1) Software/Code (MIT, this .zenodo.json), (2) StoryWeaver Dataset Split (upload_type=dataset, license=cc-by-4.0), and (3) Wikipedia Dataset Split (upload_type=dataset, license=cc-by-sa-4.0). Do not publish until human validation is collected."
+}

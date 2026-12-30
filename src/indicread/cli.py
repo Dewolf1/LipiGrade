@@ -11,12 +11,13 @@ import sys
 
 import numpy as np
 
-from indicread.baselines import HindiReadabilityBaseline, LengthOnlyBaseline, SinhaBaseline
+from indicread.baselines import HindiReadabilityBaseline, SinhaBaseline, StructuralFormulaBaseline
 from indicread.dashboard import render_dashboard_html
-from indicread.dataset import audit_corpus, load_corpus
+from indicread.dataset import DEFAULT_CORPUS_PATHS, audit_corpus_files, load_corpus
 from indicread.eval import (
     evaluate_cross_lingual_parallel,
     evaluate_scorer,
+    extract_fixed_windows,
     find_disagreements,
     pairwise_concordance,
     quadratic_weighted_kappa,
@@ -115,12 +116,36 @@ def cmd_features(args: argparse.Namespace) -> int:
 
 
 def cmd_audit(args: argparse.Namespace) -> int:
-    records = load_corpus(args.corpus)
-    report = audit_corpus(records, min_words=args.min_words, min_purity=args.min_purity)
+    try:
+        report = audit_corpus_files(
+            args.corpus,
+            min_words=args.min_words,
+            min_purity=args.min_purity,
+            release=bool(getattr(args, "release", False)),
+        )
+    except FileNotFoundError as exc:
+        print(
+            f"Corpus error: data not bundled ({exc}); download the split dataset files "
+            "(data/storyweaver.jsonl [CC BY 4.0] and data/wikipedia.jsonl [CC BY-SA 4.0]) "
+            "from https://github.com/Dewolf1/LipiGrade and pass `--corpus <path>...`.",
+            file=sys.stderr,
+        )
+        return 1
     print(f"Total records : {report.total_records}")
     print(f"By language   : {report.languages}")
     print(f"By split      : {report.splits}")
+    if report.licenses:
+        print(f"By license    : {report.licenses}")
     print(f"Tiers/lang    : {report.tiers_by_language}")
+    if report.wikipedia_audit and report.wikipedia_audit.get("total_wikipedia_records", 0) > 0:
+        wa = report.wikipedia_audit
+        print(
+            f"Wikipedia attr: total={wa['total_wikipedia_records']}, "
+            f"missing_title={len(wa['missing_title'])}, missing_url={len(wa['missing_url'])}, "
+            f"missing_revision_id={len(wa['missing_revision_id'])}, "
+            f"missing_page_history_url={len(wa['missing_page_history_url'])}, "
+            f"missing_retrieved_at={len(wa['missing_retrieved_at'])}"
+        )
     print(f"Errors ({len(report.errors)}), Warnings ({len(report.warnings)})")
     for err in report.errors[:20]:
         print(f"  ERROR: {err}")
@@ -135,9 +160,10 @@ def cmd_train(args: argparse.Namespace) -> int:
     if not train_recs:
         raise SystemExit("No training records found in corpus.")
     scorer = IndicReadScorer.fit_corpus(train_recs, dev_records=dev_recs)
+    corpus_meta = ", ".join(str(p) for p in args.corpus) if isinstance(args.corpus, (list, tuple)) else str(args.corpus)
     saved_path = scorer.save(
         args.out,
-        metadata={"corpus": str(args.corpus), "train_records": len(train_recs), "dev_records": len(dev_recs)},
+        metadata={"corpus": corpus_meta, "train_records": len(train_recs), "dev_records": len(dev_recs)},
     )
     print(f"Saved calibrated models for {sorted(scorer.models)} to {saved_path}")
     for lang, params in sorted(scorer.models.items()):
@@ -154,7 +180,7 @@ def cmd_eval(args: argparse.Namespace) -> int:
         ("indicread_calibrated", lambda t, l: scorer.score(t, l).predicted_score, True),
         ("hindi_readability_hgl", lambda t, l: HindiReadabilityBaseline().score(t, l).difficulty_score, False),
         ("sinha_structural", lambda t, l: SinhaBaseline().score(t, l).difficulty_score, False),
-        ("length_only", lambda t, l: LengthOnlyBaseline().score(t, l).difficulty_score, False),
+        ("structural_formula", lambda t, l: StructuralFormulaBaseline().score(t, l).difficulty_score, False),
     ]
 
     langs = [args.lang] if args.lang else sorted({r.language for r in records})
@@ -163,6 +189,14 @@ def cmd_eval(args: argparse.Namespace) -> int:
         print(f"\n=== Language: {lang} (split={args.split}) ===")
         print(f"{'Scorer':24s} {'N':>5s} {'Docs':>5s} {'Spearman':>9s} {'95% CI':>17s} {'Conc.':>7s} {'MAE':>6s} {'QWK':>6s}")
         for name, fn, tier_err in baselines:
+            if name == "hindi_readability_hgl" and lang != "hi":
+                all_results.append({
+                    "scorer_name": name,
+                    "language": lang,
+                    "status": "not applicable",
+                })
+                print(f"{name:24s} {'not applicable':>5s}")
+                continue
             metrics = evaluate_scorer(records, fn, scorer_name=name, language=lang, compute_tier_errors=tier_err)
             all_results.append(metrics.to_dict())
             ci_str = f"[{metrics.spearman_ci95[0]:.3f}, {metrics.spearman_ci95[1]:.3f}]"
@@ -298,43 +332,99 @@ def cmd_report(args: argparse.Namespace) -> int:
         ("indicread_calibrated", lambda t, l: scorer.score(t, l).predicted_score, True),
         ("hindi_readability_hgl", lambda t, l: HindiReadabilityBaseline().score(t, l).difficulty_score, False),
         ("sinha_structural", lambda t, l: SinhaBaseline().score(t, l).difficulty_score, False),
-        ("length_only", lambda t, l: LengthOnlyBaseline().score(t, l).difficulty_score, False),
+        ("structural_formula", lambda t, l: StructuralFormulaBaseline().score(t, l).difficulty_score, False),
+    ]
+    win_baselines = [
+        ("word_count_only", lambda t, l: extract_features(t, language=l)["word_count"]),
+        ("mean_sentence_length", lambda t, l: extract_features(t, language=l)["avg_sentence_len_words"]),
+        ("structural_formula", lambda t, l: StructuralFormulaBaseline().score(t, l).difficulty_score),
+        ("sinha_structural", lambda t, l: SinhaBaseline().score(t, l).difficulty_score),
+        ("indicread_calibrated", lambda t, l: scorer.score(t, l).predicted_score),
     ]
 
     lines: list[str] = [
         "# IndicRead Benchmark Evaluation Report",
         "",
-        f"Total audited passages: **{len(all_recs)}** (`test` split: **{len(test_recs)}**).",
+        f"Total audited passages: **{len(all_recs)}** (`test` split: **{len(test_recs)}**). All languages are **`unvalidated`** against human ratings.",
         "",
-        "## Corpus Breakdown",
+        "## Corpus & Full-Passage Word Count Confound",
         "",
-        "| Language | Code | Passages | Docs | Tiers Present |",
-        "| --- | --- | ---: | ---: | --- |",
+        "| Language | Code | Passages (Docs) | Tiers Present | Full T1–4 `rho(word_count, tier)` | Test T1–4 `rho(word_count, tier)` | Unwindowed T1–4 Tag |",
+        "| --- | --- | ---: | --- | ---: | ---: | --- |",
     ]
     for lang in sorted({r.language for r in all_recs}):
         sub = [r for r in all_recs if r.language == lang]
         docs = len({r.source_doc_id for r in sub})
         tiers = sorted({r.difficulty_tier for r in sub})
-        lines.append(f"| {LANGUAGE_NAMES.get(lang, lang)} | `{lang}` | {len(sub)} | {docs} | {', '.join(map(str, tiers))} |")
+        full_t14 = [r for r in sub if r.difficulty_tier <= 4]
+        test_t14 = [r for r in test_recs if r.language == lang and r.difficulty_tier <= 4]
+        full_wc_rho = (
+            f"{spearman_rho(np.array([r.difficulty_tier for r in full_t14], float), np.array([r.word_count for r in full_t14], float)):.3f}"
+            if len(full_t14) >= 20 and len({r.difficulty_tier for r in full_t14}) >= 3
+            else "insufficient data"
+        )
+        test_wc_rho = (
+            f"{spearman_rho(np.array([r.difficulty_tier for r in test_t14], float), np.array([r.word_count for r in test_t14], float)):.3f}"
+            if len(test_t14) >= 20 and len({r.difficulty_tier for r in test_t14}) >= 3
+            else "insufficient data"
+        )
+        lines.append(
+            f"| {LANGUAGE_NAMES.get(lang, lang)} | `{lang}` | {len(sub)} ({docs}) | {', '.join(map(str, tiers))} | {full_wc_rho} | {test_wc_rho} | length-confounded |"
+        )
 
     lines.extend([
         "",
-        "## Held-Out Test Split Performance",
+        "## Primary Table: Length-Controlled Fixed-Window Evaluation (Tiers 1–4 Only, ~60w)",
         "",
-        "| Language | N (Docs) | Scorer | Spearman rho (95% CI) | Concordance | MAE | QWK |",
-        "| --- | ---: | --- | --- | ---: | ---: | ---: |",
+        "| Language | Windows (Docs) | Scorer | Spearman rho (95% CI) | Concordance |",
+        "| --- | ---: | --- | --- | ---: |",
     ])
     for lang in sorted({r.language for r in test_recs}):
-        for idx, (name, fn, tier_err) in enumerate(baselines):
-            m = evaluate_scorer(test_recs, fn, scorer_name=name, language=lang, compute_tier_errors=tier_err)
-            ci = f"[{m.spearman_ci95[0]:.3f}, {m.spearman_ci95[1]:.3f}]"
-            mae = f"{m.mae:.3f}" if m.mae is not None else "—"
-            qwk = f"{m.qwk:.3f}" if m.qwk is not None else "—"
+        win_recs = [w for r in test_recs if r.language == lang and r.difficulty_tier <= 4 for w in extract_fixed_windows(r)]
+        n_docs_w = len({(r.language, r.source_doc_id) for r in win_recs})
+        if len(win_recs) < 20 or len({r.difficulty_tier for r in win_recs}) < 3:
+            lines.append(f"| **{LANGUAGE_NAMES.get(lang, lang)} (`{lang}`)** | {len(win_recs)} ({n_docs_w}) | `all` | insufficient data | — |")
+            continue
+        for idx, (name, fn) in enumerate(win_baselines):
             lang_cell = f"**{LANGUAGE_NAMES.get(lang, lang)} (`{lang}`)**" if idx == 0 else ""
-            n_cell = f"{m.n_passages} ({m.n_documents})" if idx == 0 else ""
+            n_cell = f"{len(win_recs)} ({n_docs_w})" if idx == 0 else ""
+            m = evaluate_scorer(win_recs, fn, scorer_name=name, language=lang, compute_tier_errors=False)
+            ci = f"[{m.spearman_ci95[0]:.3f}, {m.spearman_ci95[1]:.3f}]"
+            lines.append(f"| {lang_cell} | {n_cell} | `{name}` | {m.spearman_rho:.3f} {ci} | {m.pairwise_concordance:.3f} |")
+
+    lines.extend([
+        "",
+        "## Secondary (Unwindowed) Test Split: All Tiers & Tiers 1–4 Only (length-confounded)",
+        "",
+        "| Language | N (Docs) | Scorer | All Tiers rho (95% CI) | T1–4 Only (length-confounded) rho (95% CI) | QWK |",
+        "| --- | ---: | --- | --- | --- | ---: |",
+    ])
+    for lang in sorted({r.language for r in test_recs}):
+        sub_lang = [r for r in test_recs if r.language == lang]
+        n_docs_lang = len({(r.language, r.source_doc_id) for r in sub_lang})
+        n_tiers_lang = len({r.difficulty_tier for r in sub_lang})
+        if len(sub_lang) < 20 or n_tiers_lang < 3:
             lines.append(
-                f"| {lang_cell} | {n_cell} | `{name}` | {m.spearman_rho:.3f} {ci} | {m.pairwise_concordance:.3f} | {mae} | {qwk} |"
+                f"| **{LANGUAGE_NAMES.get(lang, lang)} (`{lang}`)** | {len(sub_lang)} ({n_docs_lang}) | `all` | insufficient data | insufficient data | — |"
             )
+            continue
+        sub_t14 = [r for r in sub_lang if r.difficulty_tier <= 4]
+        t14_ok = len(sub_t14) >= 20 and len({r.difficulty_tier for r in sub_t14}) >= 3
+        for idx, (name, fn, tier_err) in enumerate(baselines):
+            lang_cell = f"**{LANGUAGE_NAMES.get(lang, lang)} (`{lang}`)**" if idx == 0 else ""
+            if name == "hindi_readability_hgl" and lang != "hi":
+                lines.append(f"| {lang_cell} |  | `{name}` | not applicable | not applicable | — |")
+                continue
+            m = evaluate_scorer(sub_lang, fn, scorer_name=name, language=lang, compute_tier_errors=tier_err)
+            ci = f"[{m.spearman_ci95[0]:.3f}, {m.spearman_ci95[1]:.3f}]"
+            if t14_ok:
+                m14 = evaluate_scorer(sub_t14, fn, scorer_name=name, language=lang, compute_tier_errors=False)
+                t14_cell = f"{m14.spearman_rho:.3f} [{m14.spearman_ci95[0]:.3f}, {m14.spearman_ci95[1]:.3f}]"
+            else:
+                t14_cell = "insufficient data"
+            qwk = f"{m.qwk:.3f}" if m.qwk is not None else "—"
+            n_cell = f"{m.n_passages} ({m.n_documents})" if idx == 0 else ""
+            lines.append(f"| {lang_cell} | {n_cell} | `{name}` | {m.spearman_rho:.3f} {ci} | {t14_cell} | {qwk} |")
 
     out_path = Path(args.out)
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -442,19 +532,21 @@ def build_parser() -> argparse.ArgumentParser:
     p_feats.add_argument("--file", default=None)
     p_feats.set_defaults(func=cmd_features)
 
+    default_corpora = [str(p) for p in DEFAULT_CORPUS_PATHS]
     p_audit = sub.add_parser("audit", help="Audit corpus schema, licensing, and split leakage")
-    p_audit.add_argument("--corpus", default="data/benchmark.jsonl")
+    p_audit.add_argument("--corpus", nargs="+", default=default_corpora)
     p_audit.add_argument("--min-words", type=int, default=12)
     p_audit.add_argument("--min-purity", type=float, default=0.80)
+    p_audit.add_argument("--release", action="store_true", help="Strict release gate: missing attribution/revision metadata fails as errors")
     p_audit.set_defaults(func=cmd_audit)
 
     p_train = sub.add_parser("train", help="Fit calibrated per-language ridge models on train/dev splits")
-    p_train.add_argument("--corpus", default="data/benchmark.jsonl")
+    p_train.add_argument("--corpus", nargs="+", default=default_corpora)
     p_train.add_argument("--out", default=None)
     p_train.set_defaults(func=cmd_train)
 
     p_eval = sub.add_parser("eval", help="Evaluate calibrated scorer and baselines on a split")
-    p_eval.add_argument("--corpus", default="data/benchmark.jsonl")
+    p_eval.add_argument("--corpus", nargs="+", default=default_corpora)
     p_eval.add_argument("--split", default="test")
     p_eval.add_argument("--lang", default=None, choices=sorted(SUPPORTED_LANGUAGES))
     p_eval.add_argument("--weights", default=None)
@@ -462,7 +554,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_eval.set_defaults(func=cmd_eval)
 
     p_err = sub.add_parser("inspect-errors", help="Inspect largest proxy-vs-prediction disagreements")
-    p_err.add_argument("--corpus", default="data/benchmark.jsonl")
+    p_err.add_argument("--corpus", nargs="+", default=default_corpora)
     p_err.add_argument("--lang", required=True, choices=sorted(SUPPORTED_LANGUAGES))
     p_err.add_argument("--split", default="test")
     p_err.add_argument("--weights", default=None)
@@ -470,7 +562,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_err.set_defaults(func=cmd_inspect_errors)
 
     p_blind = sub.add_parser("export-blind-sheet", help="Export stratified blind CSV for human verification")
-    p_blind.add_argument("--corpus", default="data/benchmark.jsonl")
+    p_blind.add_argument("--corpus", nargs="+", default=default_corpora)
     p_blind.add_argument("--lang", required=True, choices=sorted(SUPPORTED_LANGUAGES))
     p_blind.add_argument("--split", default="test")
     p_blind.add_argument("--limit", type=int, default=40)
@@ -479,13 +571,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_blind.set_defaults(func=cmd_export_blind_sheet)
 
     p_human = sub.add_parser("audit-human-sheet", help="Score a completed human-rating CSV against proxy labels")
-    p_human.add_argument("--corpus", default="data/benchmark.jsonl")
+    p_human.add_argument("--corpus", nargs="+", default=default_corpora)
     p_human.add_argument("--sheet", required=True)
     p_human.add_argument("--weights", default=None)
     p_human.set_defaults(func=cmd_audit_human_sheet)
 
     p_report = sub.add_parser("report", help="Write a Markdown benchmark evaluation report")
-    p_report.add_argument("--corpus", default="data/benchmark.jsonl")
+    p_report.add_argument("--corpus", nargs="+", default=default_corpora)
     p_report.add_argument("--weights", default=None)
     p_report.add_argument("--out", default="BENCHMARK_REPORT.md")
     p_report.set_defaults(func=cmd_report)
@@ -508,13 +600,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_batch.set_defaults(func=cmd_batch)
 
     p_xl = sub.add_parser("cross-lingual", help="Evaluate parallel cross-lingual score consistency")
-    p_xl.add_argument("--corpus", default="data/benchmark.jsonl")
+    p_xl.add_argument("--corpus", nargs="+", default=default_corpora)
     p_xl.add_argument("--weights", default=None)
     p_xl.add_argument("--min-langs", type=int, default=3)
     p_xl.set_defaults(func=cmd_cross_lingual)
 
     p_dash = sub.add_parser("dashboard", help="Build standalone interactive HTML dashboard")
-    p_dash.add_argument("--corpus", default="data/benchmark.jsonl")
+    p_dash.add_argument("--corpus", nargs="+", default=default_corpora)
     p_dash.add_argument("--report-json", default="data/calibration_report.json")
     p_dash.add_argument("--out", default="BENCHMARK_DASHBOARD.html")
     p_dash.set_defaults(func=cmd_dashboard)

@@ -118,10 +118,15 @@ class SinhaBaseline:
         )
 
 
-class LengthOnlyBaseline:
-    """Ablation baseline using only average sentence length and average word character length."""
+class StructuralFormulaBaseline:
+    """Fixed linear baseline combining average sentence length and average word character length.
 
-    name = "length_only"
+    Computes:
+      difficulty = 0.10 * avg_sentence_len_words + 0.45 * avg_word_len_chars
+    (Notice: uses sentence length and word length, not total passage word count.)
+    """
+
+    name = "structural_formula"
 
     def score(self, text: str, language: str = "hi") -> BaselineScore:
         feats = extract_features(text, language=language)

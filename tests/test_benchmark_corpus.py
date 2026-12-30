@@ -1,7 +1,7 @@
 from pathlib import Path
 import unittest
 
-from indicread.dataset import audit_corpus, load_corpus
+from indicread.dataset import audit_corpus_files, load_corpus
 from indicread.scorer import IndicReadScorer
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -10,15 +10,33 @@ ALL_TEN_LANGUAGES = {"bn", "gu", "hi", "kn", "ml", "mr", "or", "pa", "ta", "te"}
 
 class TestShippedBenchmarkCorpus(unittest.TestCase):
     def test_shipped_corpus_passes_full_audit(self):
-        corpus_path = ROOT / "data" / "benchmark.jsonl"
-        self.assertTrue(corpus_path.exists(), "data/benchmark.jsonl must exist")
-        records = load_corpus(corpus_path)
+        sw_path = ROOT / "data" / "storyweaver.jsonl"
+        wp_path = ROOT / "data" / "wikipedia.jsonl"
+        self.assertTrue(sw_path.exists(), "data/storyweaver.jsonl must exist")
+        self.assertTrue(wp_path.exists(), "data/wikipedia.jsonl must exist")
+        self.assertFalse((ROOT / "data" / "benchmark.jsonl").exists(), "mixed benchmark.jsonl must remain split")
+
+        sw_records = load_corpus(sw_path)
+        wp_records = load_corpus(wp_path)
+        self.assertEqual({r.license for r in sw_records}, {"CC BY 4.0"})
+        self.assertEqual({r.license for r in wp_records}, {"CC BY-SA 4.0"})
+
+        records = load_corpus([sw_path, wp_path])
+        self.assertEqual(len(records), len(sw_records) + len(wp_records))
         self.assertGreaterEqual(len(records), 2000)
 
-        report = audit_corpus(records, min_words=12, min_purity=0.80)
+        report = audit_corpus_files([sw_path, wp_path], min_words=12, min_purity=0.80, release=True)
         self.assertTrue(report.passed, msg=f"Corpus audit errors: {report.errors[:5]}")
+        self.assertEqual(report.warnings, [])
         self.assertEqual(set(report.languages), ALL_TEN_LANGUAGES)
         self.assertEqual(set(report.splits), {"dev", "test", "train"})
+        self.assertIsNotNone(report.wikipedia_audit)
+        self.assertEqual(report.wikipedia_audit["total_wikipedia_records"], len(wp_records))
+        self.assertEqual(report.wikipedia_audit["missing_title"], [])
+        self.assertEqual(report.wikipedia_audit["missing_url"], [])
+        self.assertEqual(report.wikipedia_audit["missing_revision_id"], [])
+        self.assertEqual(report.wikipedia_audit["missing_page_history_url"], [])
+        self.assertEqual(report.wikipedia_audit["missing_retrieved_at"], [])
 
         for rec in records:
             self.assertNotIn("()", rec.text)

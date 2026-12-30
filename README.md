@@ -1,114 +1,43 @@
-# IndicRead
+# LipiGrade (`indicread`)
 
-**A validated multi-language readability benchmark and script-aware scorer for 10 Indian languages across 8 Brahmi-derived scripts (`hi`, `mr`, `bn`, `gu`, `pa`, `or`, `ta`, `te`, `kn`, `ml`).**
-
-IndicRead addresses two gaps in Indian-language readability tooling:
-1. **Scale & pan-Indian coverage:** Existing Hindi heuristics rely on a 49-sentence validation sample and lack calibrated equivalents across Indo-Aryan and Dravidian scripts. IndicRead ships a **2,474-passage** document-grouped benchmark corpus (`data/benchmark.jsonl`, including `206` multi-language parallel groups) with zero train/dev/test source leakage.
-2. **Licensing clarity:** Indian school textbooks (NCERT, ePathshala, Balbharati, state SCERTs) are copyright-restricted (`CC BY-NC-ND` or all rights reserved) and cannot be freely redistributed. Every passage in `data/benchmark.jsonl` is strictly **`CC BY 4.0`** (Pratham Books StoryWeaver via `global-asp/pb-source`) or **`CC BY-SA 4.0`** (Wikipedia encyclopedic prose), with per-passage attribution and an explicit copyright audit in [LICENSING.md](LICENSING.md).
-
-> **Note on grade/level proxies:** StoryWeaver reading levels (1–4) and Wikipedia encyclopedic articles (Tier 5) are *proxies* for reading difficulty, not ground-truth psychometric comprehension scores. IndicRead reports both **Full (`1–5`)** and **Within-StoryWeaver (`1–4` only)** evaluations alongside blind native-speaker audit tools (`export-blind-sheet` / `audit-human-sheet`) and sentence/word diagnostics (`--explain`).
+**An open-licensed, license-separated readability benchmark resource, blind human-rating protocol, and baseline suite across 10 Indian languages (`hi`, `mr`, `bn`, `gu`, `pa`, `or`, `ta`, `te`, `kn`, `ml`) and 8 Brahmi-derived scripts (`https://github.com/Dewolf1/LipiGrade`).**
 
 ---
 
-## Held-Out Test Split Results (`test`, N = 617 across 299 documents)
-
-Evaluated using `python3 scripts/run_benchmark.py` (document-grouped 60/15/25 splits; per-language ridge models + `family` / `universal` cross-lingual fallbacks trained strictly on `train` with grouped CV + `dev` regularization tuning). See [BENCHMARK_REPORT.md](BENCHMARK_REPORT.md), [BENCHMARK_DASHBOARD.html](BENCHMARK_DASHBOARD.html), and [calibration_report.json](data/calibration_report.json):
-
-| Language | N (Docs) | `indicread` $\rho$ (QWK / MAE) | `hindi_readability_hgl` $\rho$ | `sinha` $\rho$ | `length_only` $\rho$ | Within `T1–4` $\rho$ | LOLO Zero-Shot $\rho$ |
-| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| **Gujarati (`gu`)** | 45 (21) | **0.932** (`0.863` / `0.434`) | 0.966 | 0.930 | 0.863 | 0.838 | 0.900 |
-| **Bengali (`bn`)** | 42 (23) | **0.893** (`0.918` / `0.365`) | 0.902 | 0.877 | 0.878 | 0.629 | 0.895 |
-| **Tamil (`ta`)** | 48 (25) | **0.819** (`0.741` / `0.628`) | 0.000 | 0.738 | 0.761 | 0.444 | 0.707 |
-| **Hindi (`hi`)** | 102 (45) | **0.816** (`0.853` / `0.470`) | 0.790 | 0.786 | 0.782 | 0.667 | 0.802 |
-| **Odia (`or`)** | 48 (23) | **0.811** (`0.823` / `0.532`) | 0.761 | 0.668 | 0.669 | 0.356 | 0.703 |
-| **Punjabi (`pa`)** | 35 (20) | **0.805** (`0.851` / `0.619`) | 0.863 | 0.831 | 0.807 | -0.144 *(N=17)* | 0.789 |
-| **Marathi (`mr`)** | 94 (42) | **0.794** (`0.805` / `0.548`) | 0.683 | 0.793 | 0.777 | 0.580 | 0.773 |
-| **Malayalam (`ml`)** | 32 (21) | **0.779** (`0.695` / `0.803`) | 0.276 | 0.811 | 0.784 | -0.009 *(N=13)* | 0.868 |
-| **Telugu (`te`)** | 82 (41) | **0.779** (`0.736` / `0.634`) | 0.444 | 0.685 | 0.701 | 0.593 | 0.737 |
-| **Kannada (`kn`)** | 89 (40) | **0.760** (`0.820` / `0.576`) | 0.159 | 0.736 | 0.741 | 0.467 | 0.748 |
-
-### Key Empirical Findings
-1. **Hindi formulas collapse on Dravidian scripts:** Hardcoded Hindi constants (`hindi_readability_hgl`) saturate on longer agglutinative words (`ta`: `0.000`, `kn`: `0.159`, `ml`: `0.276`, `te`: `0.444`). Script-native *akshara*/*pulli*/*chillu* parsing plus per-language ridge calibration brings all 4 Dravidian languages to $\rho \in [0.760, 0.819]$ and QWK $\in [0.695, 0.820]$.
-2. **Cross-lingual consistency on parallel documents:** Across `206` parallel stories/articles (`133` StoryWeaver + `73` Wikipedia) spanning 3+ languages, `indicread` achieves a mean cross-language score standard deviation of **`0.307`** (`0.278` on StoryWeaver, `0.360` on Wikipedia) and a mean pairwise cross-lingual rank correlation of **`0.806`** across 45 language pairs.
-3. **Transparent within-domain evaluation:** Evaluating strictly inside StoryWeaver children's fiction (`Tiers 1–4`, excluding Wikipedia Tier 5) confirms genuine within-domain ordering in well-populated languages (`gu`: `0.838`, `hi`: `0.667`, `bn`: `0.629`, `te`: `0.593`, `mr`: `0.580`), while honestly exposing small-sample limits in `ml` (`N=13`) and `pa` (`N=17`).
-4. **Strong zero-shot cross-lingual transfer (LOLO):** Holding out an entire language during training retains $\rho \in [0.703, 0.900]$ via learned `family` and `universal` fallback models.
+## 1. Split Distribution & Licensing
+Code (`src/`, `scripts/`, `tests/`) is **MIT** licensed ([LICENSE](LICENSE)); dataset text files are split strictly by upstream open license:
+- **[data/storyweaver.jsonl](data/storyweaver.jsonl)** (`1,729` passages; `100%` **`CC BY 4.0`**): Pratham Books StoryWeaver Tiers `1–4` (`train/dev/test`).
+- **[data/wikipedia.jsonl](data/wikipedia.jsonl)** (`745` passages; `100%` **`CC BY-SA 4.0`**): Wikipedia encyclopedic Tier `5` (`train/dev/test`).
+- **[data/fresh_holdout_storyweaver.jsonl](data/fresh_holdout_storyweaver.jsonl)** (`40` passages; `100%` **`CC BY 4.0`**) and **[data/fresh_holdout_wikipedia.jsonl](data/fresh_holdout_wikipedia.jsonl)** (`272` passages; `100%` **`CC BY-SA 4.0`**): Spent, disjoint holdout (`0` doc overlap with main benchmark; frozen, never tuned on).
+- **`v0.1-dev` model weights preserved:** [default_weights.json](src/indicread/models/default_weights.json) is unchanged.
+- **DIKSHA (`diksha.gov.in`) `REJECTED`:** `0/60` clean Unicode extraction (`gu`+`kn` pilot) and `20/29` explicit copyright mismatches on API-`CC BY 4.0` `kn` PDFs; zero DIKSHA ingestion paths exist ([LICENSES.md](LICENSES.md)).
 
 ---
 
-## Quickstart
+## 2. Limitations
 
-### Install locally
-```bash
-pip install -e .
-```
-Or run directly from the repository with `PYTHONPATH=src`.
-
-### Score, Explain & Compare
-```bash
-# Score with sentence-by-sentence breakdown & hardest words
-PYTHONPATH=src python3 -m indicread.cli score --lang ml --explain \
-  --text "കുട്ടികൾ സ്കൂളിൽ പോയി. ജനാധിപത്യ ഭരണഘടനാ സംവിധാനത്തിൽ സ്ഥാപനപരമായ സുതാര്യത അത്യന്താപേക്ഷിതമാണ്."
-
-# Side-by-side readability comparison between two passages
-PYTHONPATH=src python3 -m indicread.cli compare --lang hi \
-  --text-a "राम घर गया। उसने आम खाया।" \
-  --text-b "संवैधानिक लोकतंत्र में संस्थागत उत्तरदायित्व एवं प्रशासनिक पारदर्शिता अत्यंत आवश्यक है।"
-
-# Batch-score a JSONL or UTF-8 line-delimited text file
-PYTHONPATH=src python3 -m indicread.cli batch --lang ta --input texts.jsonl --out scored.jsonl
-```
-
-### Python API
-```python
-from indicread import IndicReadScorer, extract_features
-
-scorer = IndicReadScorer.load()
-explained = scorer.explain("বসন্ত হলো শীত আর গ্রীষ্মের মধ্যের ঋতু।", language="bn")
-print(explained.overall.predicted_tier, explained.overall.ease_score)
-print(explained.sentences, explained.hardest_words)
-
-feats = extract_features("मी शाळेत गेलो.", language="mr")
-```
-
-### Audit, Evaluate, Dashboard & Local Textbooks
-```bash
-# Audit corpus licensing, script purity, and split leakage
-PYTHONPATH=src python3 -m indicread.cli audit --corpus data/benchmark.jsonl
-
-# Cross-lingual parallel consistency audit
-PYTHONPATH=src python3 -m indicread.cli cross-lingual --corpus data/benchmark.jsonl
-
-# Generate Markdown report & standalone interactive HTML dashboard
-PYTHONPATH=src python3 -m indicread.cli report --corpus data/benchmark.jsonl --out BENCHMARK_REPORT.md
-PYTHONPATH=src python3 -m indicread.cli dashboard --corpus data/benchmark.jsonl --out BENCHMARK_DASHBOARD.html
-
-# Inspect largest proxy-vs-prediction disagreements or export blind human review CSV
-PYTHONPATH=src python3 -m indicread.cli inspect-errors --lang mr --limit 10
-PYTHONPATH=src python3 -m indicread.cli export-blind-sheet --lang hi --limit 40 --out review_hi.csv
-PYTHONPATH=src python3 -m indicread.cli audit-human-sheet --sheet review_hi.csv
-
-# Private non-redistributed validation against local class-labeled .txt textbooks (e.g. NCERT)
-python3 scripts/eval_local_textbooks.py --dir /path/to/local/textbooks_txt --lang hi
-```
-
-### Rebuild Corpus & Run Tests
-```bash
-python3 scripts/build_corpus.py
-python3 scripts/run_benchmark.py
-PYTHONPATH=src python3 -m unittest discover -s tests -v
-```
+1. **Proxy labels (not school class grades):** Tiers `1–4` come from Pratham Books StoryWeaver editorial reading levels and Tier `5` comes from Wikipedia lead sections; they are coarse difficulty proxies rather than NCERT/CBSE/state-board grades (`Class 1–12`) or psychometric comprehension scores.
+2. **Unvalidated languages (`0` human ratings):** All 10 languages currently have `0` filled human ratings in [annotations/blind_sheets/](annotations/blind_sheets) and [annotations/overlap_sheets/](annotations/overlap_sheets) and must be treated as **`unvalidated`**.
+3. **Underpowered fixed-length windows:** After grouping by `(language, source_doc_id)` and isolating `test`, StoryWeaver `Tiers 1–4` yield only `6–34` unique documents per language (`ml=6` and `pa=8` report `insufficient data`; `gu=10`, `bn=11`, `ta=12`, `or=13`), resulting in wide CIs and **no detectable difference at this sample size** between `indicread_calibrated` and simple baselines ([FINDINGS.md](FINDINGS.md)).
+4. **Passage-length and genre artifacts:** Within StoryWeaver `Tiers 1–4`, full-passage `word_count` tracks editorial tier strongly (`rho = 0.437–0.714`), so unwindowed T1–4 numbers are marked **`length-confounded`**, while pooling `Tier 5` Wikipedia alongside `Tiers 1–4` creates a domain confound (`genre_only = 0.687–0.964` on `test`).
+5. **Unreviewed script segmenters:** Per-script akshara/syllable segmenter vectors ([script_segmentation_vectors.csv](annotations/script_segmentation_vectors.csv), `51` words) await native-speaker verification. (Wikipedia attribution metadata—`source_title`, `source_url`, pinned `revision_id`, `page_history_url`, and `retrieved_at`—is complete and verified across all `1,017` Wikipedia records via `indicread audit --release`; see [wikipedia_attribution_audit.json](data/wikipedia_attribution_audit.json).)
 
 ---
 
-## Repository Layout
-- `src/indicread/scripts.py` — Unicode *akshara*, syllable, conjunct, *pulli*/*halant*, and Malayalam *chillu* analyzers (`hi`, `mr`, `bn`, `gu`, `pa`, `or`, `ta`, `te`, `kn`, `ml`)
-- `src/indicread/features.py` — Script-native syntactic, lexical (`unique_word_len_chars`, `MATTR-20`), and orthographic features
-- `src/indicread/baselines.py` — Reference implementations of `hindi-readability` (HRS/HGL/HCI), Sinha structural features, and length-only ablation
-- `src/indicread/scorer.py` — Ridge-calibrated per-language + family/universal fallback scorers, feature attributions, and `explain()`
-- `src/indicread/dataset.py` — Benchmark schema (`parallel_group_id`), anti-leakage document-grouped splitter, and corpus audit
-- `src/indicread/eval.py` — Spearman $\rho$, Pearson $r$, pairwise concordance, QWK, bootstrap CIs, disagreement & cross-lingual parallel evaluators
-- `src/indicread/dashboard.py` — Zero-dependency standalone HTML benchmark explorer generator
-- `src/indicread/cli.py` — CLI (`score [--explain]`, `compare`, `batch`, `features`, `audit`, `train`, `eval`, `cross-lingual`, `report`, `dashboard`, `inspect-errors`, `export-blind-sheet`, `audit-human-sheet`)
-- `scripts/eval_local_textbooks.py` — Private non-redistributive local textbook validation utility
-- `data/benchmark.jsonl` — Audited 2,474-passage benchmark dataset (`CC BY 4.0` + `CC BY-SA 4.0`)
-- `BENCHMARK_DASHBOARD.html`, `BENCHMARK_REPORT.md`, `DATA_CARD.md`, & `LICENSING.md`
+## 3. Human Rating Protocol & Baselines
+- **Protocol & Agreement Tooling:** [annotations/RATING_PROTOCOL.md](annotations/RATING_PROTOCOL.md), `30`-passage stratified overlap sets (`R >= 2` raters), and [scripts/score_human_agreement.py](scripts/score_human_agreement.py) (`QWK`, `LWK`, Ordinal Krippendorff's $\alpha$, Spearman $\rho$).
+- **Baselines (`data/validity_report.json`):** `word_count_only` (`word_count`), `mean_sentence_length` (`avg_sentence_len_words`), `structural_formula` (`0.10 * asl + 0.45 * awl`), `sinha_structural`, `genre_only`, `hindi_readability_hgl` (`not applicable` outside `hi`), and `indicread_calibrated`. See [FINDINGS.md](FINDINGS.md), [BENCHMARK_REPORT.md](BENCHMARK_REPORT.md), and [DATA_CARD.md](DATA_CARD.md).
+
+---
+
+## 4. Quickstart & Clean-Venv Install
+
+```bash
+python3 -m pip wheel --no-build-isolation --no-deps . -w dist
+python3 -m venv /tmp/indicread_clean_venv
+/tmp/indicread_clean_venv/bin/pip install dist/indicread-0.1.0-py3-none-any.whl
+indicread audit --release --corpus data/storyweaver.jsonl data/wikipedia.jsonl
+indicread score --lang hi --text "संविधान की प्रस्तावना में भारत को एक संप्रभु गणराज्य घोषित किया गया है।"
+```
+
+Offline validation tooling for future official StoryWeaver bulk exports lives in [scripts/ingest_storyweaver_export.py](scripts/ingest_storyweaver_export.py) ([tests/test_storyweaver_export.py](tests/test_storyweaver_export.py)).

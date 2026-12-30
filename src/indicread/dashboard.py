@@ -19,6 +19,8 @@ def render_dashboard_html(
     totals = report.get("corpus_totals", {})
     test_results = report.get("test_results", {})
     within_sw = report.get("within_storyweaver_t1_4", {})
+    fixed_win = report.get("fixed_window_t1_4", {})
+    full_wc_rho = report.get("full_t1_4_word_count_rho", {})
     lolo = report.get("lolo_zero_shot", {})
     cross = report.get("cross_lingual_parallel", {})
     disagreements = report.get("sample_disagreements", {})
@@ -53,12 +55,37 @@ def render_dashboard_html(
         ir = rows.get("indicread_calibrated", {})
         hrs = rows.get("hindi_readability_hgl", {})
         sinha = rows.get("sinha_structural", {})
-        ln = rows.get("length_only", {})
+        sf = rows.get("structural_formula", {})
         sw = within_sw.get(lang, {})
+        fw = fixed_win.get(lang, {})
         ll = lolo.get(lang, {})
         lang_label = html.escape(f"{LANGUAGE_NAMES.get(lang, lang)} ({lang})")
         ir_rho = ir.get("spearman_rho", 0.0)
         bar_w = int(round(max(0.0, min(1.0, ir_rho)) * 100))
+        hrs_cell = (
+            f"{hrs['spearman_rho']:.3f}"
+            if lang == "hi" and isinstance(hrs.get("spearman_rho"), (int, float))
+            else "not applicable"
+        )
+        sw_cell = (
+            f"{sw['spearman_rho']:.3f}"
+            if isinstance(sw.get("spearman_rho"), (int, float))
+            else str(sw.get("status", "insufficient data"))
+        )
+        fw_cal = fw.get("calibrated", {}) if isinstance(fw, dict) else {}
+        fw_sf = fw.get("structural_formula", {}) if isinstance(fw, dict) else {}
+        fw_cell = (
+            f"{fw_cal['spearman_rho']:.3f} vs {fw_sf['spearman_rho']:.3f}"
+            if isinstance(fw_cal.get("spearman_rho"), (int, float)) and isinstance(fw_sf.get("spearman_rho"), (int, float))
+            else str(fw.get("status", "insufficient data") if isinstance(fw, dict) else "insufficient data")
+        )
+        wc_r = full_wc_rho.get(lang)
+        wc_cell = f"{wc_r:.3f}" if isinstance(wc_r, (int, float)) else "insufficient data"
+        ll_cell = (
+            f"{ll['spearman_rho']:.3f}"
+            if isinstance(ll.get("spearman_rho"), (int, float))
+            else str(ll.get("status", "insufficient data"))
+        )
         summary_rows_html.append(
             f"<tr>"
             f"<td><strong>{lang_label}</strong></td>"
@@ -67,11 +94,13 @@ def render_dashboard_html(
             f"<td><div class='bar-wrap'><div class='bar-fill' style='width:{bar_w}%'></div><span>{ir_rho:.3f}</span></div></td>"
             f"<td>{ir.get('qwk', 0.0):.3f}</td>"
             f"<td>{ir.get('mae', 0.0):.3f}</td>"
-            f"<td>{hrs.get('spearman_rho', 0.0):.3f}</td>"
+            f"<td>{hrs_cell}</td>"
             f"<td>{sinha.get('spearman_rho', 0.0):.3f}</td>"
-            f"<td>{ln.get('spearman_rho', 0.0):.3f}</td>"
-            f"<td>{sw.get('spearman_rho', 0.0):.3f}</td>"
-            f"<td>{ll.get('spearman_rho', 0.0):.3f}</td>"
+            f"<td>{sf.get('spearman_rho', 0.0):.3f}</td>"
+            f"<td>{fw_cell}</td>"
+            f"<td>{wc_cell}</td>"
+            f"<td>{sw_cell}</td>"
+            f"<td>{ll_cell}</td>"
             f"</tr>"
         )
 
@@ -120,7 +149,7 @@ def render_dashboard_html(
 <body>
 <div class="wrap">
   <h1>IndicRead Benchmark Dashboard</h1>
-  <div class="sub">Validated readability benchmark across 10 Indian languages &amp; 8 Brahmi scripts (CC BY 4.0 + CC BY-SA 4.0).</div>
+  <div class="sub">Unvalidated difficulty-proxy benchmark across 10 Indian languages &amp; 8 Brahmi scripts (CC BY 4.0 + CC BY-SA 4.0). Unwindowed Tiers 1–4 are length-confounded; fixed-window T1–4 is the primary length-controlled evaluation.</div>
 
   <div class="kpis">
     <div class="kpi"><div class="label">Audited Passages</div><div class="val">{totals.get('all', len(records))}</div></div>
@@ -137,8 +166,9 @@ def render_dashboard_html(
         <tr>
           <th>Language</th><th>Total</th><th>Test (Docs)</th>
           <th>IndicRead Spearman</th><th>QWK</th><th>MAE</th>
-          <th>HRS/HGL rho</th><th>Sinha rho</th><th>Length rho</th>
-          <th>Tiers 1-4 Only rho</th><th>LOLO Zero-Shot rho</th>
+          <th>HRS/HGL rho</th><th>Sinha rho</th><th>Structural Formula rho</th>
+          <th>Fixed-Win T1–4 (Cal vs SF)</th><th>Full T1–4 rho(wc,tier)</th>
+          <th>T1–4 Only (length-confounded)</th><th>LOLO Zero-Shot rho</th>
         </tr>
       </thead>
       <tbody>

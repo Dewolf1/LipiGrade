@@ -1,0 +1,106 @@
+{
+  "total_passages": 312,
+  "languages": {
+    "bn": 31,
+    "gu": 29,
+    "hi": 43,
+    "kn": 30,
+    "ml": 30,
+    "mr": 30,
+    "or": 21,
+    "pa": 30,
+    "ta": 33,
+    "te": 35
+  },
+  "tiers_by_language": {
+    "bn": {
+      "1": 1,
+      "5": 30
+    },
+    "gu": {
+      "1": 2,
+      "2": 6,
+      "5": 21
+    },
+    "hi": {
+      "1": 4,
+      "2": 3,
+      "4": 6,
+      "5": 30
+    },
+    "kn": {
+      "5": 30
+    },
+    "ml": {
+      "5": 30
+    },
+    "mr": {
+      "5": 30
+    },
+    "or": {
+      "2": 5,
+      "5": 16
+    },
+    "pa": {
+      "5": 30
+    },
+    "ta": {
+      "2": 3,
+      "5": 30
+    },
+    "te": {
+      "2": 4,
+      "3": 6,
+      "5": 25
+    }
+  },
+  "storyweaver_fresh_by_tier": {
+    "hi": {
+      "1": 4,
+      "2": 3,
+      "4": 6
+    },
+    "mr": {},
+    "bn": {
+      "1": 1
+    },
+    "gu": {
+      "1": 2,
+      "2": 6
+    },
+    "pa": {},
+    "or": {
+      "2": 5
+    },
+    "ta": {
+      "2": 3
+    },
+    "te": {
+      "2": 4,
+      "3": 6
+    },
+    "kn": {},
+    "ml": {}
+  },
+  "wikipedia_fresh_tier5": {
+    "hi": 30,
+    "mr": 30,
+    "bn": 30,
+    "gu": 21,
+    "pa": 30,
+    "or": 16,
+    "ta": 30,
+    "te": 25,
+    "kn": 30,
+    "ml": 30
+  },
+  "excluded_non_ccby": [
+    "ta/0004_chuskit-pallikku-chelgiraal.md: [Public Domain]",
+    "kn/0004_chuskit-shalege-hoguthale.md: [Public Domain]"
+  ],
+  "licenses": {
+    "CC BY 4.0": 40,
+    "CC BY-SA 4.0": 272
+  },
+  "overlap_with_benchmark_docs": 0
+}

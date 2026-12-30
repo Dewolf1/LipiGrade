@@ -6,6 +6,1209 @@
     "dev": 372,
     "test": 617
   },
+  "full_t1_4_word_count_rho": {
+    "bn": 0.4403,
+    "gu": 0.6367,
+    "hi": 0.4902,
+    "kn": 0.5264,
+    "ml": 0.1186,
+    "mr": 0.6486,
+    "or": 0.4373,
+    "pa": 0.1202,
+    "ta": 0.7143,
+    "te": 0.5814
+  },
+  "fixed_window_t1_4": {
+    "bn": {
+      "status": "ok",
+      "n_windows": 31,
+      "n_documents": 11,
+      "window_word_range": [
+        45,
+        68
+      ],
+      "window_word_median": 59.0,
+      "rho_window_wc_vs_tier": -0.0526,
+      "tiers": {
+        "1": 4,
+        "2": 17,
+        "3": 10
+      },
+      "word_count_only": {
+        "scorer_name": "word_count_only",
+        "language": "bn",
+        "n_passages": 31,
+        "n_documents": 11,
+        "spearman_rho": -0.0526,
+        "spearman_ci95": [
+          -0.3735,
+          0.2902
+        ],
+        "pearson_r": -0.0963,
+        "pairwise_concordance": 0.4748,
+        "concordance_ci95": [
+          0.3004,
+          0.6494
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 59.5,
+          "2": 58.5882,
+          "3": 57.9
+        }
+      },
+      "mean_sentence_length": {
+        "scorer_name": "mean_sentence_length",
+        "language": "bn",
+        "n_passages": 31,
+        "n_documents": 11,
+        "spearman_rho": 0.6261,
+        "spearman_ci95": [
+          0.3579,
+          0.8079
+        ],
+        "pearson_r": 0.5244,
+        "pairwise_concordance": 0.8381,
+        "concordance_ci95": [
+          0.7043,
+          0.9451
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 5.5286,
+          "2": 8.1365,
+          "3": 13.0963
+        }
+      },
+      "structural_formula": {
+        "scorer_name": "structural_formula",
+        "language": "bn",
+        "n_passages": 31,
+        "n_documents": 11,
+        "spearman_rho": 0.7302,
+        "spearman_ci95": [
+          0.5051,
+          0.8719
+        ],
+        "pearson_r": 0.6326,
+        "pairwise_concordance": 0.9029,
+        "concordance_ci95": [
+          0.792,
+          0.9783
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 2.3456,
+          "2": 2.7932,
+          "3": 3.3425
+        }
+      },
+      "sinha_structural": {
+        "scorer_name": "sinha_structural",
+        "language": "bn",
+        "n_passages": 31,
+        "n_documents": 11,
+        "spearman_rho": 0.6633,
+        "spearman_ci95": [
+          0.3545,
+          0.8605
+        ],
+        "pearson_r": 0.6562,
+        "pairwise_concordance": 0.8633,
+        "concordance_ci95": [
+          0.697,
+          0.9747
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 2.613,
+          "2": 3.3081,
+          "3": 3.7478
+        }
+      },
+      "calibrated": {
+        "scorer_name": "calibrated",
+        "language": "bn",
+        "n_passages": 31,
+        "n_documents": 11,
+        "spearman_rho": 0.6722,
+        "spearman_ci95": [
+          0.4149,
+          0.8677
+        ],
+        "pearson_r": 0.7065,
+        "pairwise_concordance": 0.8669,
+        "concordance_ci95": [
+          0.7396,
+          0.9713
+        ],
+        "mae": 0.4383,
+        "rmse": 0.5426,
+        "qwk": 0.5703,
+        "tier_means": {
+          "1": 1.2797,
+          "2": 2.3013,
+          "3": 2.9095
+        }
+      }
+    },
+    "gu": {
+      "status": "ok",
+      "n_windows": 37,
+      "n_documents": 10,
+      "window_word_range": [
+        47,
+        68
+      ],
+      "window_word_median": 59.0,
+      "rho_window_wc_vs_tier": -0.0123,
+      "tiers": {
+        "1": 3,
+        "2": 12,
+        "3": 14,
+        "4": 8
+      },
+      "word_count_only": {
+        "scorer_name": "word_count_only",
+        "language": "gu",
+        "n_passages": 37,
+        "n_documents": 10,
+        "spearman_rho": -0.0123,
+        "spearman_ci95": [
+          -0.3614,
+          0.314
+        ],
+        "pearson_r": 0.005,
+        "pairwise_concordance": 0.4979,
+        "concordance_ci95": [
+          0.3416,
+          0.648
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 56.0,
+          "2": 59.1667,
+          "3": 59.8571,
+          "4": 57.375
+        }
+      },
+      "mean_sentence_length": {
+        "scorer_name": "mean_sentence_length",
+        "language": "gu",
+        "n_passages": 37,
+        "n_documents": 10,
+        "spearman_rho": 0.6964,
+        "spearman_ci95": [
+          0.4971,
+          0.8268
+        ],
+        "pearson_r": 0.6372,
+        "pairwise_concordance": 0.8201,
+        "concordance_ci95": [
+          0.7241,
+          0.9035
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 5.5169,
+          "2": 7.1322,
+          "3": 12.0514,
+          "4": 12.3604
+        }
+      },
+      "structural_formula": {
+        "scorer_name": "structural_formula",
+        "language": "gu",
+        "n_passages": 37,
+        "n_documents": 10,
+        "spearman_rho": 0.6967,
+        "spearman_ci95": [
+          0.4409,
+          0.851
+        ],
+        "pearson_r": 0.6668,
+        "pairwise_concordance": 0.8305,
+        "concordance_ci95": [
+          0.7161,
+          0.9197
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 2.2786,
+          "2": 2.6563,
+          "3": 3.1876,
+          "4": 3.2531
+        }
+      },
+      "sinha_structural": {
+        "scorer_name": "sinha_structural",
+        "language": "gu",
+        "n_passages": 37,
+        "n_documents": 10,
+        "spearman_rho": 0.743,
+        "spearman_ci95": [
+          0.5038,
+          0.8724
+        ],
+        "pearson_r": 0.7463,
+        "pairwise_concordance": 0.8619,
+        "concordance_ci95": [
+          0.7522,
+          0.9409
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 2.5014,
+          "2": 2.9156,
+          "3": 3.4745,
+          "4": 3.6693
+        }
+      },
+      "calibrated": {
+        "scorer_name": "calibrated",
+        "language": "gu",
+        "n_passages": 37,
+        "n_documents": 10,
+        "spearman_rho": 0.5646,
+        "spearman_ci95": [
+          0.2974,
+          0.7834
+        ],
+        "pearson_r": 0.5718,
+        "pairwise_concordance": 0.7657,
+        "concordance_ci95": [
+          0.6372,
+          0.8813
+        ],
+        "mae": 0.6105,
+        "rmse": 0.7307,
+        "qwk": 0.4727,
+        "tier_means": {
+          "1": 1.7011,
+          "2": 2.5031,
+          "3": 3.0639,
+          "4": 2.8857
+        }
+      }
+    },
+    "hi": {
+      "status": "ok",
+      "n_windows": 116,
+      "n_documents": 34,
+      "window_word_range": [
+        45,
+        72
+      ],
+      "window_word_median": 60.0,
+      "rho_window_wc_vs_tier": 0.0461,
+      "tiers": {
+        "1": 18,
+        "2": 44,
+        "3": 36,
+        "4": 18
+      },
+      "word_count_only": {
+        "scorer_name": "word_count_only",
+        "language": "hi",
+        "n_passages": 116,
+        "n_documents": 34,
+        "spearman_rho": 0.0461,
+        "spearman_ci95": [
+          -0.1533,
+          0.2216
+        ],
+        "pearson_r": 0.0535,
+        "pairwise_concordance": 0.5205,
+        "concordance_ci95": [
+          0.4334,
+          0.599
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 57.8333,
+          "2": 59.2955,
+          "3": 58.5833,
+          "4": 59.5
+        }
+      },
+      "mean_sentence_length": {
+        "scorer_name": "mean_sentence_length",
+        "language": "hi",
+        "n_passages": 116,
+        "n_documents": 34,
+        "spearman_rho": 0.538,
+        "spearman_ci95": [
+          0.4097,
+          0.6473
+        ],
+        "pearson_r": 0.3699,
+        "pairwise_concordance": 0.7359,
+        "concordance_ci95": [
+          0.6803,
+          0.7899
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 7.2292,
+          "2": 8.6243,
+          "3": 15.9437,
+          "4": 11.0599
+        }
+      },
+      "structural_formula": {
+        "scorer_name": "structural_formula",
+        "language": "hi",
+        "n_passages": 116,
+        "n_documents": 34,
+        "spearman_rho": 0.5802,
+        "spearman_ci95": [
+          0.4758,
+          0.6702
+        ],
+        "pearson_r": 0.3883,
+        "pairwise_concordance": 0.7544,
+        "concordance_ci95": [
+          0.7043,
+          0.8078
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 2.3436,
+          "2": 2.4885,
+          "3": 3.2267,
+          "4": 2.7772
+        }
+      },
+      "sinha_structural": {
+        "scorer_name": "sinha_structural",
+        "language": "hi",
+        "n_passages": 116,
+        "n_documents": 34,
+        "spearman_rho": 0.6177,
+        "spearman_ci95": [
+          0.5162,
+          0.7031
+        ],
+        "pearson_r": 0.457,
+        "pairwise_concordance": 0.7694,
+        "concordance_ci95": [
+          0.7185,
+          0.8186
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 2.4163,
+          "2": 2.5562,
+          "3": 3.2836,
+          "4": 2.9294
+        }
+      },
+      "calibrated": {
+        "scorer_name": "calibrated",
+        "language": "hi",
+        "n_passages": 116,
+        "n_documents": 34,
+        "spearman_rho": 0.6428,
+        "spearman_ci95": [
+          0.536,
+          0.7259
+        ],
+        "pearson_r": 0.5961,
+        "pairwise_concordance": 0.7838,
+        "concordance_ci95": [
+          0.7318,
+          0.838
+        ],
+        "mae": 0.5865,
+        "rmse": 0.7604,
+        "qwk": 0.5457,
+        "tier_means": {
+          "1": 1.7975,
+          "2": 2.0407,
+          "3": 2.9164,
+          "4": 2.7395
+        }
+      }
+    },
+    "kn": {
+      "status": "ok",
+      "n_windows": 96,
+      "n_documents": 28,
+      "window_word_range": [
+        45,
+        71
+      ],
+      "window_word_median": 59.0,
+      "rho_window_wc_vs_tier": 0.0072,
+      "tiers": {
+        "1": 15,
+        "2": 32,
+        "3": 33,
+        "4": 16
+      },
+      "word_count_only": {
+        "scorer_name": "word_count_only",
+        "language": "kn",
+        "n_passages": 96,
+        "n_documents": 28,
+        "spearman_rho": 0.0072,
+        "spearman_ci95": [
+          -0.2136,
+          0.2313
+        ],
+        "pearson_r": 0.0454,
+        "pairwise_concordance": 0.5024,
+        "concordance_ci95": [
+          0.4056,
+          0.601
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 59.6,
+          "2": 58.1875,
+          "3": 58.5758,
+          "4": 60.0
+        }
+      },
+      "mean_sentence_length": {
+        "scorer_name": "mean_sentence_length",
+        "language": "kn",
+        "n_passages": 96,
+        "n_documents": 28,
+        "spearman_rho": 0.3254,
+        "spearman_ci95": [
+          0.1334,
+          0.4882
+        ],
+        "pearson_r": 0.3146,
+        "pairwise_concordance": 0.6438,
+        "concordance_ci95": [
+          0.5577,
+          0.722
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 5.5619,
+          "2": 6.4038,
+          "3": 7.7917,
+          "4": 8.0902
+        }
+      },
+      "structural_formula": {
+        "scorer_name": "structural_formula",
+        "language": "kn",
+        "n_passages": 96,
+        "n_documents": 28,
+        "spearman_rho": 0.4603,
+        "spearman_ci95": [
+          0.2958,
+          0.6012
+        ],
+        "pearson_r": 0.4521,
+        "pairwise_concordance": 0.7049,
+        "concordance_ci95": [
+          0.6326,
+          0.7701
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 3.2996,
+          "2": 3.4734,
+          "3": 3.7542,
+          "4": 3.9269
+        }
+      },
+      "sinha_structural": {
+        "scorer_name": "sinha_structural",
+        "language": "kn",
+        "n_passages": 96,
+        "n_documents": 28,
+        "spearman_rho": 0.4609,
+        "spearman_ci95": [
+          0.2937,
+          0.6056
+        ],
+        "pearson_r": 0.4701,
+        "pairwise_concordance": 0.7073,
+        "concordance_ci95": [
+          0.631,
+          0.7778
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 4.3606,
+          "2": 4.6025,
+          "3": 4.9136,
+          "4": 5.2444
+        }
+      },
+      "calibrated": {
+        "scorer_name": "calibrated",
+        "language": "kn",
+        "n_passages": 96,
+        "n_documents": 28,
+        "spearman_rho": 0.5284,
+        "spearman_ci95": [
+          0.3753,
+          0.6487
+        ],
+        "pearson_r": 0.5226,
+        "pairwise_concordance": 0.7392,
+        "concordance_ci95": [
+          0.6695,
+          0.8013
+        ],
+        "mae": 0.6982,
+        "rmse": 0.8604,
+        "qwk": 0.4816,
+        "tier_means": {
+          "1": 1.9979,
+          "2": 2.1708,
+          "3": 2.6445,
+          "4": 3.2764
+        }
+      }
+    },
+    "ml": {
+      "status": "insufficient data",
+      "n_windows": 13,
+      "n_documents": 6,
+      "tiers": {
+        "1": 6,
+        "2": 4,
+        "3": 3
+      }
+    },
+    "mr": {
+      "status": "ok",
+      "n_windows": 118,
+      "n_documents": 31,
+      "window_word_range": [
+        45,
+        81
+      ],
+      "window_word_median": 59.0,
+      "rho_window_wc_vs_tier": -0.0274,
+      "tiers": {
+        "1": 16,
+        "2": 42,
+        "3": 33,
+        "4": 27
+      },
+      "word_count_only": {
+        "scorer_name": "word_count_only",
+        "language": "mr",
+        "n_passages": 118,
+        "n_documents": 31,
+        "spearman_rho": -0.0274,
+        "spearman_ci95": [
+          -0.2267,
+          0.1478
+        ],
+        "pearson_r": 0.0515,
+        "pairwise_concordance": 0.4868,
+        "concordance_ci95": [
+          0.4047,
+          0.5617
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 57.625,
+          "2": 58.4524,
+          "3": 57.8485,
+          "4": 58.8519
+        }
+      },
+      "mean_sentence_length": {
+        "scorer_name": "mean_sentence_length",
+        "language": "mr",
+        "n_passages": 118,
+        "n_documents": 31,
+        "spearman_rho": 0.272,
+        "spearman_ci95": [
+          0.0955,
+          0.4505
+        ],
+        "pearson_r": 0.2148,
+        "pairwise_concordance": 0.618,
+        "concordance_ci95": [
+          0.5404,
+          0.699
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 5.6856,
+          "2": 6.7637,
+          "3": 9.6548,
+          "4": 7.2516
+        }
+      },
+      "structural_formula": {
+        "scorer_name": "structural_formula",
+        "language": "mr",
+        "n_passages": 118,
+        "n_documents": 31,
+        "spearman_rho": 0.2974,
+        "spearman_ci95": [
+          0.0903,
+          0.497
+        ],
+        "pearson_r": 0.2806,
+        "pairwise_concordance": 0.6378,
+        "concordance_ci95": [
+          0.5447,
+          0.7374
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 2.5146,
+          "2": 2.8619,
+          "3": 3.261,
+          "4": 2.88
+        }
+      },
+      "sinha_structural": {
+        "scorer_name": "sinha_structural",
+        "language": "mr",
+        "n_passages": 118,
+        "n_documents": 31,
+        "spearman_rho": 0.3114,
+        "spearman_ci95": [
+          0.1005,
+          0.4871
+        ],
+        "pearson_r": 0.3042,
+        "pairwise_concordance": 0.6441,
+        "concordance_ci95": [
+          0.5455,
+          0.7277
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 3.0521,
+          "2": 3.5417,
+          "3": 3.994,
+          "4": 3.5883
+        }
+      },
+      "calibrated": {
+        "scorer_name": "calibrated",
+        "language": "mr",
+        "n_passages": 118,
+        "n_documents": 31,
+        "spearman_rho": 0.3495,
+        "spearman_ci95": [
+          0.1481,
+          0.528
+        ],
+        "pearson_r": 0.348,
+        "pairwise_concordance": 0.6589,
+        "concordance_ci95": [
+          0.5634,
+          0.7429
+        ],
+        "mae": 0.7778,
+        "rmse": 1.0405,
+        "qwk": 0.2947,
+        "tier_means": {
+          "1": 1.5883,
+          "2": 2.2159,
+          "3": 2.8354,
+          "4": 2.373
+        }
+      }
+    },
+    "or": {
+      "status": "ok",
+      "n_windows": 48,
+      "n_documents": 13,
+      "window_word_range": [
+        45,
+        100
+      ],
+      "window_word_median": 59.0,
+      "rho_window_wc_vs_tier": 0.0015,
+      "tiers": {
+        "1": 8,
+        "2": 18,
+        "3": 11,
+        "4": 11
+      },
+      "word_count_only": {
+        "scorer_name": "word_count_only",
+        "language": "or",
+        "n_passages": 48,
+        "n_documents": 13,
+        "spearman_rho": 0.0015,
+        "spearman_ci95": [
+          -0.3011,
+          0.2844
+        ],
+        "pearson_r": -0.1265,
+        "pairwise_concordance": 0.5012,
+        "concordance_ci95": [
+          0.3674,
+          0.6199
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 60.875,
+          "2": 61.1667,
+          "3": 58.1818,
+          "4": 58.0909
+        }
+      },
+      "mean_sentence_length": {
+        "scorer_name": "mean_sentence_length",
+        "language": "or",
+        "n_passages": 48,
+        "n_documents": 13,
+        "spearman_rho": 0.2652,
+        "spearman_ci95": [
+          -0.0761,
+          0.5423
+        ],
+        "pearson_r": -0.1717,
+        "pairwise_concordance": 0.6123,
+        "concordance_ci95": [
+          0.4546,
+          0.7404
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 17.3003,
+          "2": 14.3269,
+          "3": 10.017,
+          "4": 8.1012
+        }
+      },
+      "structural_formula": {
+        "scorer_name": "structural_formula",
+        "language": "or",
+        "n_passages": 48,
+        "n_documents": 13,
+        "spearman_rho": 0.3402,
+        "spearman_ci95": [
+          -0.0482,
+          0.6367
+        ],
+        "pearson_r": -0.1403,
+        "pairwise_concordance": 0.6559,
+        "concordance_ci95": [
+          0.4866,
+          0.7941
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 3.6807,
+          "2": 3.5577,
+          "3": 3.0276,
+          "4": 3.0159
+        }
+      },
+      "sinha_structural": {
+        "scorer_name": "sinha_structural",
+        "language": "or",
+        "n_passages": 48,
+        "n_documents": 13,
+        "spearman_rho": 0.2876,
+        "spearman_ci95": [
+          -0.0326,
+          0.5463
+        ],
+        "pearson_r": -0.0969,
+        "pairwise_concordance": 0.6308,
+        "concordance_ci95": [
+          0.4874,
+          0.7599
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 3.9315,
+          "2": 3.9237,
+          "3": 3.4963,
+          "4": 3.6153
+        }
+      },
+      "calibrated": {
+        "scorer_name": "calibrated",
+        "language": "or",
+        "n_passages": 48,
+        "n_documents": 13,
+        "spearman_rho": 0.2922,
+        "spearman_ci95": [
+          -0.0207,
+          0.5432
+        ],
+        "pearson_r": 0.1955,
+        "pairwise_concordance": 0.6296,
+        "concordance_ci95": [
+          0.4879,
+          0.7416
+        ],
+        "mae": 0.8724,
+        "rmse": 1.1392,
+        "qwk": 0.1957,
+        "tier_means": {
+          "1": 1.9445,
+          "2": 2.2958,
+          "3": 2.4126,
+          "4": 2.4023
+        }
+      }
+    },
+    "pa": {
+      "status": "insufficient data",
+      "n_windows": 19,
+      "n_documents": 8,
+      "tiers": {
+        "1": 9,
+        "2": 10
+      }
+    },
+    "ta": {
+      "status": "ok",
+      "n_windows": 42,
+      "n_documents": 12,
+      "window_word_range": [
+        45,
+        64
+      ],
+      "window_word_median": 60.0,
+      "rho_window_wc_vs_tier": -0.2021,
+      "tiers": {
+        "1": 4,
+        "2": 11,
+        "3": 21,
+        "4": 6
+      },
+      "word_count_only": {
+        "scorer_name": "word_count_only",
+        "language": "ta",
+        "n_passages": 42,
+        "n_documents": 12,
+        "spearman_rho": -0.2021,
+        "spearman_ci95": [
+          -0.4844,
+          0.1241
+        ],
+        "pearson_r": -0.0362,
+        "pairwise_concordance": 0.4026,
+        "concordance_ci95": [
+          0.2606,
+          0.5612
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 56.5,
+          "2": 60.8182,
+          "3": 58.1905,
+          "4": 58.6667
+        }
+      },
+      "mean_sentence_length": {
+        "scorer_name": "mean_sentence_length",
+        "language": "ta",
+        "n_passages": 42,
+        "n_documents": 12,
+        "spearman_rho": 0.1387,
+        "spearman_ci95": [
+          -0.145,
+          0.4126
+        ],
+        "pearson_r": 0.1387,
+        "pairwise_concordance": 0.5635,
+        "concordance_ci95": [
+          0.4284,
+          0.6952
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 6.0483,
+          "2": 6.3614,
+          "3": 6.0894,
+          "4": 7.1658
+        }
+      },
+      "structural_formula": {
+        "scorer_name": "structural_formula",
+        "language": "ta",
+        "n_passages": 42,
+        "n_documents": 12,
+        "spearman_rho": 0.3394,
+        "spearman_ci95": [
+          0.0492,
+          0.5569
+        ],
+        "pearson_r": 0.3077,
+        "pairwise_concordance": 0.6574,
+        "concordance_ci95": [
+          0.517,
+          0.7678
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 3.9127,
+          "2": 3.9597,
+          "3": 4.0884,
+          "4": 4.3371
+        }
+      },
+      "sinha_structural": {
+        "scorer_name": "sinha_structural",
+        "language": "ta",
+        "n_passages": 42,
+        "n_documents": 12,
+        "spearman_rho": 0.3589,
+        "spearman_ci95": [
+          0.059,
+          0.5828
+        ],
+        "pearson_r": 0.3354,
+        "pairwise_concordance": 0.6748,
+        "concordance_ci95": [
+          0.5384,
+          0.7972
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 5.2071,
+          "2": 5.1749,
+          "3": 5.4668,
+          "4": 5.7956
+        }
+      },
+      "calibrated": {
+        "scorer_name": "calibrated",
+        "language": "ta",
+        "n_passages": 42,
+        "n_documents": 12,
+        "spearman_rho": 0.2943,
+        "spearman_ci95": [
+          -0.0032,
+          0.5073
+        ],
+        "pearson_r": 0.2558,
+        "pairwise_concordance": 0.633,
+        "concordance_ci95": [
+          0.4957,
+          0.7367
+        ],
+        "mae": 0.7435,
+        "rmse": 0.9049,
+        "qwk": 0.2222,
+        "tier_means": {
+          "1": 2.5244,
+          "2": 2.4066,
+          "3": 2.8853,
+          "4": 2.8261
+        }
+      }
+    },
+    "te": {
+      "status": "ok",
+      "n_windows": 95,
+      "n_documents": 28,
+      "window_word_range": [
+        46,
+        82
+      ],
+      "window_word_median": 60.0,
+      "rho_window_wc_vs_tier": 0.0288,
+      "tiers": {
+        "1": 12,
+        "2": 33,
+        "3": 29,
+        "4": 21
+      },
+      "word_count_only": {
+        "scorer_name": "word_count_only",
+        "language": "te",
+        "n_passages": 95,
+        "n_documents": 28,
+        "spearman_rho": 0.0288,
+        "spearman_ci95": [
+          -0.1925,
+          0.2582
+        ],
+        "pearson_r": 0.0965,
+        "pairwise_concordance": 0.5112,
+        "concordance_ci95": [
+          0.4095,
+          0.6144
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 58.6667,
+          "2": 58.5152,
+          "3": 59.7586,
+          "4": 59.5238
+        }
+      },
+      "mean_sentence_length": {
+        "scorer_name": "mean_sentence_length",
+        "language": "te",
+        "n_passages": 95,
+        "n_documents": 28,
+        "spearman_rho": 0.4201,
+        "spearman_ci95": [
+          0.2402,
+          0.5749
+        ],
+        "pearson_r": 0.3403,
+        "pairwise_concordance": 0.6829,
+        "concordance_ci95": [
+          0.6023,
+          0.754
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 4.9773,
+          "2": 6.0339,
+          "3": 7.5539,
+          "4": 7.4123
+        }
+      },
+      "structural_formula": {
+        "scorer_name": "structural_formula",
+        "language": "te",
+        "n_passages": 95,
+        "n_documents": 28,
+        "spearman_rho": 0.563,
+        "spearman_ci95": [
+          0.4,
+          0.672
+        ],
+        "pearson_r": 0.5183,
+        "pairwise_concordance": 0.7519,
+        "concordance_ci95": [
+          0.6774,
+          0.8103
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 3.0551,
+          "2": 3.3191,
+          "3": 3.6334,
+          "4": 3.6858
+        }
+      },
+      "sinha_structural": {
+        "scorer_name": "sinha_structural",
+        "language": "te",
+        "n_passages": 95,
+        "n_documents": 28,
+        "spearman_rho": 0.568,
+        "spearman_ci95": [
+          0.3944,
+          0.6859
+        ],
+        "pearson_r": 0.5333,
+        "pairwise_concordance": 0.7625,
+        "concordance_ci95": [
+          0.6761,
+          0.8225
+        ],
+        "mae": null,
+        "rmse": null,
+        "qwk": null,
+        "tier_means": {
+          "1": 3.8515,
+          "2": 4.2362,
+          "3": 4.5863,
+          "4": 4.739
+        }
+      },
+      "calibrated": {
+        "scorer_name": "calibrated",
+        "language": "te",
+        "n_passages": 95,
+        "n_documents": 28,
+        "spearman_rho": 0.6417,
+        "spearman_ci95": [
+          0.5309,
+          0.7411
+        ],
+        "pearson_r": 0.6302,
+        "pairwise_concordance": 0.7945,
+        "concordance_ci95": [
+          0.7361,
+          0.8514
+        ],
+        "mae": 0.6491,
+        "rmse": 0.8067,
+        "qwk": 0.5984,
+        "tier_means": {
+          "1": 1.5427,
+          "2": 2.0204,
+          "3": 2.6993,
+          "4": 3.0432
+        }
+      }
+    }
+  },
   "test_results": {
     "bn": [
       {
@@ -24,41 +1227,20 @@
           0.8971,
           0.9917
         ],
-        "mae": 0.3652,
-        "rmse": 0.4886,
+        "mae": 0.3605,
+        "rmse": 0.4872,
         "qwk": 0.9182,
         "tier_means": {
           "1": 1.31,
           "2": 2.2842,
           "3": 2.7421,
-          "5": 4.7265
+          "5": 4.7381
         }
       },
       {
         "scorer_name": "hindi_readability_hgl",
         "language": "bn",
-        "n_passages": 42,
-        "n_documents": 23,
-        "spearman_rho": 0.9021,
-        "spearman_ci95": [
-          0.7818,
-          0.9679
-        ],
-        "pearson_r": 0.8276,
-        "pairwise_concordance": 0.9324,
-        "concordance_ci95": [
-          0.867,
-          0.9863
-        ],
-        "mae": null,
-        "rmse": null,
-        "qwk": null,
-        "tier_means": {
-          "1": 4.9667,
-          "2": 7.701,
-          "3": 8.2611,
-          "5": 10.083
-        }
+        "status": "not applicable"
       },
       {
         "scorer_name": "sinha_structural",
@@ -70,7 +1252,7 @@
           0.7571,
           0.9279
         ],
-        "pearson_r": 0.8955,
+        "pearson_r": 0.8956,
         "pairwise_concordance": 0.9416,
         "concordance_ci95": [
           0.8681,
@@ -83,11 +1265,11 @@
           "1": 2.5915,
           "2": 3.3113,
           "3": 3.5569,
-          "5": 5.4133
+          "5": 5.4074
         }
       },
       {
-        "scorer_name": "length_only",
+        "scorer_name": "structural_formula",
         "language": "bn",
         "n_passages": 42,
         "n_documents": 23,
@@ -96,7 +1278,7 @@
           0.7679,
           0.9287
         ],
-        "pearson_r": 0.857,
+        "pearson_r": 0.8578,
         "pairwise_concordance": 0.9432,
         "concordance_ci95": [
           0.8756,
@@ -109,7 +1291,7 @@
           "1": 2.3235,
           "2": 2.8178,
           "3": 3.1044,
-          "5": 4.318
+          "5": 4.3019
         }
       }
     ],
@@ -144,29 +1326,7 @@
       {
         "scorer_name": "hindi_readability_hgl",
         "language": "gu",
-        "n_passages": 45,
-        "n_documents": 21,
-        "spearman_rho": 0.9659,
-        "spearman_ci95": [
-          0.9312,
-          0.9836
-        ],
-        "pearson_r": 0.9511,
-        "pairwise_concordance": 0.9863,
-        "concordance_ci95": [
-          0.9617,
-          1.0
-        ],
-        "mae": null,
-        "rmse": null,
-        "qwk": null,
-        "tier_means": {
-          "1": 4.6384,
-          "2": 5.6467,
-          "3": 8.0073,
-          "4": 8.8164,
-          "5": 10.0425
-        }
+        "status": "not applicable"
       },
       {
         "scorer_name": "sinha_structural",
@@ -196,7 +1356,7 @@
         }
       },
       {
-        "scorer_name": "length_only",
+        "scorer_name": "structural_formula",
         "language": "gu",
         "n_passages": 45,
         "n_documents": 21,
@@ -306,7 +1466,7 @@
         }
       },
       {
-        "scorer_name": "length_only",
+        "scorer_name": "structural_formula",
         "language": "hi",
         "n_passages": 102,
         "n_documents": 45,
@@ -364,29 +1524,7 @@
       {
         "scorer_name": "hindi_readability_hgl",
         "language": "kn",
-        "n_passages": 89,
-        "n_documents": 40,
-        "spearman_rho": 0.1594,
-        "spearman_ci95": [
-          0.0,
-          0.2854
-        ],
-        "pearson_r": 0.1372,
-        "pairwise_concordance": 0.5125,
-        "concordance_ci95": [
-          0.5,
-          0.5398
-        ],
-        "mae": null,
-        "rmse": null,
-        "qwk": null,
-        "tier_means": {
-          "1": 9.8594,
-          "2": 10.083,
-          "3": 10.083,
-          "4": 10.083,
-          "5": 10.083
-        }
+        "status": "not applicable"
       },
       {
         "scorer_name": "sinha_structural",
@@ -416,7 +1554,7 @@
         }
       },
       {
-        "scorer_name": "length_only",
+        "scorer_name": "structural_formula",
         "language": "kn",
         "n_passages": 89,
         "n_documents": 40,
@@ -473,28 +1611,7 @@
       {
         "scorer_name": "hindi_readability_hgl",
         "language": "ml",
-        "n_passages": 32,
-        "n_documents": 21,
-        "spearman_rho": 0.2755,
-        "spearman_ci95": [
-          0.0,
-          0.5383
-        ],
-        "pearson_r": 0.2729,
-        "pairwise_concordance": 0.5421,
-        "concordance_ci95": [
-          0.5,
-          0.6486
-        ],
-        "mae": null,
-        "rmse": null,
-        "qwk": null,
-        "tier_means": {
-          "1": 10.0798,
-          "2": 10.083,
-          "3": 10.083,
-          "5": 10.083
-        }
+        "status": "not applicable"
       },
       {
         "scorer_name": "sinha_structural",
@@ -523,7 +1640,7 @@
         }
       },
       {
-        "scorer_name": "length_only",
+        "scorer_name": "structural_formula",
         "language": "ml",
         "n_passages": 32,
         "n_documents": 21,
@@ -560,49 +1677,27 @@
           0.6795,
           0.8735
         ],
-        "pearson_r": 0.851,
+        "pearson_r": 0.8509,
         "pairwise_concordance": 0.8783,
         "concordance_ci95": [
           0.8199,
           0.9273
         ],
-        "mae": 0.5481,
-        "rmse": 0.7255,
+        "mae": 0.5484,
+        "rmse": 0.7257,
         "qwk": 0.8047,
         "tier_means": {
           "1": 1.5803,
           "2": 2.2446,
           "3": 2.8581,
           "4": 2.6015,
-          "5": 4.4951
+          "5": 4.4941
         }
       },
       {
         "scorer_name": "hindi_readability_hgl",
         "language": "mr",
-        "n_passages": 94,
-        "n_documents": 42,
-        "spearman_rho": 0.6827,
-        "spearman_ci95": [
-          0.5544,
-          0.7868
-        ],
-        "pearson_r": 0.5878,
-        "pairwise_concordance": 0.795,
-        "concordance_ci95": [
-          0.7351,
-          0.8473
-        ],
-        "mae": null,
-        "rmse": null,
-        "qwk": null,
-        "tier_means": {
-          "1": 7.1579,
-          "2": 8.9083,
-          "3": 9.7432,
-          "4": 9.4432,
-          "5": 10.083
-        }
+        "status": "not applicable"
       },
       {
         "scorer_name": "sinha_structural",
@@ -628,24 +1723,24 @@
           "2": 3.5512,
           "3": 3.9936,
           "4": 3.7031,
-          "5": 5.3534
+          "5": 5.3536
         }
       },
       {
-        "scorer_name": "length_only",
+        "scorer_name": "structural_formula",
         "language": "mr",
         "n_passages": 94,
         "n_documents": 42,
-        "spearman_rho": 0.7769,
+        "spearman_rho": 0.7765,
         "spearman_ci95": [
           0.6553,
           0.8619
         ],
-        "pearson_r": 0.805,
-        "pairwise_concordance": 0.8686,
+        "pearson_r": 0.8044,
+        "pairwise_concordance": 0.8683,
         "concordance_ci95": [
-          0.8072,
-          0.9236
+          0.8069,
+          0.9232
         ],
         "mae": null,
         "rmse": null,
@@ -655,7 +1750,7 @@
           "2": 2.8578,
           "3": 3.2479,
           "4": 2.958,
-          "5": 4.2026
+          "5": 4.2002
         }
       }
     ],
@@ -690,29 +1785,7 @@
       {
         "scorer_name": "hindi_readability_hgl",
         "language": "or",
-        "n_passages": 48,
-        "n_documents": 23,
-        "spearman_rho": 0.7612,
-        "spearman_ci95": [
-          0.547,
-          0.9077
-        ],
-        "pearson_r": 0.7117,
-        "pairwise_concordance": 0.854,
-        "concordance_ci95": [
-          0.7575,
-          0.9409
-        ],
-        "mae": null,
-        "rmse": null,
-        "qwk": null,
-        "tier_means": {
-          "1": 6.2794,
-          "2": 7.865,
-          "3": 8.3141,
-          "4": 8.744,
-          "5": 10.083
-        }
+        "status": "not applicable"
       },
       {
         "scorer_name": "sinha_structural",
@@ -742,7 +1815,7 @@
         }
       },
       {
-        "scorer_name": "length_only",
+        "scorer_name": "structural_formula",
         "language": "or",
         "n_passages": 48,
         "n_documents": 23,
@@ -780,45 +1853,25 @@
           0.671,
           0.8527
         ],
-        "pearson_r": 0.9304,
+        "pearson_r": 0.9308,
         "pairwise_concordance": 0.8889,
         "concordance_ci95": [
           0.8005,
           0.9679
         ],
-        "mae": 0.6187,
-        "rmse": 0.7824,
+        "mae": 0.6171,
+        "rmse": 0.7807,
         "qwk": 0.8511,
         "tier_means": {
           "1": 2.1369,
           "2": 2.0288,
-          "5": 4.4772
+          "5": 4.4802
         }
       },
       {
         "scorer_name": "hindi_readability_hgl",
         "language": "pa",
-        "n_passages": 35,
-        "n_documents": 20,
-        "spearman_rho": 0.8633,
-        "spearman_ci95": [
-          0.7785,
-          0.9083
-        ],
-        "pearson_r": 0.9401,
-        "pairwise_concordance": 0.9471,
-        "concordance_ci95": [
-          0.8737,
-          1.0
-        ],
-        "mae": null,
-        "rmse": null,
-        "qwk": null,
-        "tier_means": {
-          "1": 3.4164,
-          "2": 4.0271,
-          "5": 8.9938
-        }
+        "status": "not applicable"
       },
       {
         "scorer_name": "sinha_structural",
@@ -830,7 +1883,7 @@
           0.7215,
           0.8766
         ],
-        "pearson_r": 0.8823,
+        "pearson_r": 0.8795,
         "pairwise_concordance": 0.9153,
         "concordance_ci95": [
           0.8324,
@@ -842,11 +1895,11 @@
         "tier_means": {
           "1": 2.3642,
           "2": 2.4017,
-          "5": 4.1157
+          "5": 4.1343
         }
       },
       {
-        "scorer_name": "length_only",
+        "scorer_name": "structural_formula",
         "language": "pa",
         "n_passages": 35,
         "n_documents": 20,
@@ -855,7 +1908,7 @@
           0.6791,
           0.8545
         ],
-        "pearson_r": 0.8467,
+        "pearson_r": 0.8426,
         "pairwise_concordance": 0.8915,
         "concordance_ci95": [
           0.8019,
@@ -867,7 +1920,7 @@
         "tier_means": {
           "1": 2.3422,
           "2": 2.3189,
-          "5": 4.0464
+          "5": 4.0681
         }
       }
     ],
@@ -902,29 +1955,7 @@
       {
         "scorer_name": "hindi_readability_hgl",
         "language": "ta",
-        "n_passages": 48,
-        "n_documents": 25,
-        "spearman_rho": 0.0,
-        "spearman_ci95": [
-          0.0,
-          0.0
-        ],
-        "pearson_r": 0.0,
-        "pairwise_concordance": 0.5,
-        "concordance_ci95": [
-          0.5,
-          0.5
-        ],
-        "mae": null,
-        "rmse": null,
-        "qwk": null,
-        "tier_means": {
-          "1": 10.083,
-          "2": 10.083,
-          "3": 10.083,
-          "4": 10.083,
-          "5": 10.083
-        }
+        "status": "not applicable"
       },
       {
         "scorer_name": "sinha_structural",
@@ -954,7 +1985,7 @@
         }
       },
       {
-        "scorer_name": "length_only",
+        "scorer_name": "structural_formula",
         "language": "ta",
         "n_passages": 48,
         "n_documents": 25,
@@ -1012,29 +2043,7 @@
       {
         "scorer_name": "hindi_readability_hgl",
         "language": "te",
-        "n_passages": 82,
-        "n_documents": 41,
-        "spearman_rho": 0.4439,
-        "spearman_ci95": [
-          0.2606,
-          0.5913
-        ],
-        "pearson_r": 0.2655,
-        "pairwise_concordance": 0.6207,
-        "concordance_ci95": [
-          0.5568,
-          0.6834
-        ],
-        "mae": null,
-        "rmse": null,
-        "qwk": null,
-        "tier_means": {
-          "1": 9.4636,
-          "2": 9.9419,
-          "3": 9.9306,
-          "4": 10.083,
-          "5": 10.083
-        }
+        "status": "not applicable"
       },
       {
         "scorer_name": "sinha_structural",
@@ -1064,7 +2073,7 @@
         }
       },
       {
-        "scorer_name": "length_only",
+        "scorer_name": "structural_formula",
         "language": "te",
         "n_passages": 82,
         "n_documents": 41,
@@ -1199,27 +2208,9 @@
     "ml": {
       "scorer_name": "indicread_within_t1_4",
       "language": "ml",
+      "status": "insufficient data",
       "n_passages": 13,
-      "n_documents": 7,
-      "spearman_rho": -0.0091,
-      "spearman_ci95": [
-        -0.5697,
-        0.5236
-      ],
-      "pearson_r": -0.1241,
-      "pairwise_concordance": 0.48,
-      "concordance_ci95": [
-        0.1999,
-        0.8
-      ],
-      "mae": 1.272,
-      "rmse": 1.4874,
-      "qwk": -0.1529,
-      "tier_means": {
-        "1": 2.5171,
-        "2": 2.9475,
-        "3": 1.9369
-      }
+      "n_documents": 7
     },
     "mr": {
       "scorer_name": "indicread_within_t1_4",
@@ -1276,26 +2267,9 @@
     "pa": {
       "scorer_name": "indicread_within_t1_4",
       "language": "pa",
+      "status": "insufficient data",
       "n_passages": 17,
-      "n_documents": 8,
-      "spearman_rho": -0.1443,
-      "spearman_ci95": [
-        -0.6144,
-        0.3858
-      ],
-      "pearson_r": -0.1547,
-      "pairwise_concordance": 0.4167,
-      "concordance_ci95": [
-        0.1286,
-        0.7274
-      ],
-      "mae": 0.7201,
-      "rmse": 0.8962,
-      "qwk": -0.0721,
-      "tier_means": {
-        "1": 2.1369,
-        "2": 2.0288
-      }
+      "n_documents": 8
     },
     "ta": {
       "scorer_name": "indicread_within_t1_4",
@@ -1352,269 +2326,2603 @@
   },
   "lolo_zero_shot": {
     "bn": {
-      "scorer_name": "lolo_zero_shot_transfer",
+      "scorer_name": "calibrated",
       "language": "bn",
-      "n_passages": 42,
-      "n_documents": 23,
-      "spearman_rho": 0.8946,
+      "n_passages": 52,
+      "n_documents": 25,
+      "spearman_rho": 0.8387,
       "spearman_ci95": [
-        0.7986,
-        0.9357
+        0.6768,
+        0.9132
       ],
-      "pearson_r": 0.9369,
-      "pairwise_concordance": 0.9466,
+      "pearson_r": 0.9399,
+      "pairwise_concordance": 0.9169,
       "concordance_ci95": [
-        0.8968,
-        0.9853
+        0.8433,
+        0.9658
       ],
-      "mae": 0.3824,
-      "rmse": 0.542,
-      "qwk": 0.9264,
+      "mae": 0.3279,
+      "rmse": 0.4856,
+      "qwk": 0.9049,
       "tier_means": {
-        "1": 1.3578,
-        "2": 2.3551,
-        "3": 3.0562,
-        "5": 4.8537
+        "1": 1.6223,
+        "2": 2.3914,
+        "3": 2.7216,
+        "5": 4.8939
+      },
+      "parallel_overlap_count": 0,
+      "all_tiers": {
+        "status": "ok",
+        "n_passages": 52,
+        "n_documents": 25,
+        "tiers": {
+          "1": 4,
+          "2": 21,
+          "3": 12,
+          "5": 15
+        },
+        "word_count_only": {
+          "scorer_name": "word_count_only",
+          "language": "bn",
+          "n_passages": 52,
+          "n_documents": 25,
+          "spearman_rho": -0.0309,
+          "spearman_ci95": [
+            -0.3403,
+            0.2963
+          ],
+          "pearson_r": -0.0511,
+          "pairwise_concordance": 0.5037,
+          "concordance_ci95": [
+            0.3561,
+            0.6602
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 92.5,
+            "2": 85.5714,
+            "3": 114.6667,
+            "5": 84.2
+          }
+        },
+        "mean_sentence_length": {
+          "scorer_name": "mean_sentence_length",
+          "language": "bn",
+          "n_passages": 52,
+          "n_documents": 25,
+          "spearman_rho": 0.8542,
+          "spearman_ci95": [
+            0.7331,
+            0.9121
+          ],
+          "pearson_r": 0.8469,
+          "pairwise_concordance": 0.9324,
+          "concordance_ci95": [
+            0.871,
+            0.9735
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 5.5952,
+            "2": 7.8158,
+            "3": 9.892,
+            "5": 17.194
+          }
+        },
+        "structural_formula": {
+          "scorer_name": "structural_formula",
+          "language": "bn",
+          "n_passages": 52,
+          "n_documents": 25,
+          "spearman_rho": 0.8541,
+          "spearman_ci95": [
+            0.719,
+            0.9164
+          ],
+          "pearson_r": 0.8764,
+          "pairwise_concordance": 0.9318,
+          "concordance_ci95": [
+            0.8623,
+            0.9744
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 2.5097,
+            "2": 2.7948,
+            "3": 2.9304,
+            "5": 4.4691
+          }
+        },
+        "genre_only": {
+          "scorer_name": "genre_only",
+          "language": "bn",
+          "status": "ok",
+          "n_passages": 52,
+          "n_documents": 25,
+          "spearman_rho": 0.8283,
+          "spearman_ci95": [
+            0.6662,
+            0.9107
+          ],
+          "pairwise_concordance": 0.7955,
+          "concordance_ci95": [
+            0.6923,
+            0.8665
+          ]
+        },
+        "calibrated": {
+          "scorer_name": "calibrated",
+          "language": "bn",
+          "n_passages": 52,
+          "n_documents": 25,
+          "spearman_rho": 0.8387,
+          "spearman_ci95": [
+            0.6768,
+            0.9132
+          ],
+          "pearson_r": 0.9399,
+          "pairwise_concordance": 0.9169,
+          "concordance_ci95": [
+            0.8433,
+            0.9658
+          ],
+          "mae": 0.3279,
+          "rmse": 0.4856,
+          "qwk": 0.9049,
+          "tier_means": {
+            "1": 1.6223,
+            "2": 2.3914,
+            "3": 2.7216,
+            "5": 4.8939
+          }
+        }
+      },
+      "tiers_1_to_4_only": {
+        "status": "ok",
+        "length_confounded": true,
+        "confound_tag": "length-confounded",
+        "n_passages": 37,
+        "n_documents": 15,
+        "tiers": {
+          "1": 4,
+          "2": 21,
+          "3": 12
+        },
+        "word_count_only": {
+          "scorer_name": "word_count_only",
+          "language": "bn",
+          "n_passages": 37,
+          "n_documents": 15,
+          "spearman_rho": 0.4901,
+          "spearman_ci95": [
+            0.1435,
+            0.7636
+          ],
+          "pearson_r": 0.4404,
+          "pairwise_concordance": 0.7539,
+          "concordance_ci95": [
+            0.5806,
+            0.9269
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 92.5,
+            "2": 85.5714,
+            "3": 114.6667
+          }
+        },
+        "mean_sentence_length": {
+          "scorer_name": "mean_sentence_length",
+          "language": "bn",
+          "n_passages": 37,
+          "n_documents": 15,
+          "spearman_rho": 0.6339,
+          "spearman_ci95": [
+            0.4173,
+            0.7974
+          ],
+          "pearson_r": 0.6148,
+          "pairwise_concordance": 0.8477,
+          "concordance_ci95": [
+            0.7302,
+            0.9419
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 5.5952,
+            "2": 7.8158,
+            "3": 9.892
+          }
+        },
+        "structural_formula": {
+          "scorer_name": "structural_formula",
+          "language": "bn",
+          "n_passages": 37,
+          "n_documents": 15,
+          "spearman_rho": 0.6068,
+          "spearman_ci95": [
+            0.3632,
+            0.795
+          ],
+          "pearson_r": 0.5817,
+          "pairwise_concordance": 0.8333,
+          "concordance_ci95": [
+            0.7113,
+            0.9388
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 2.5097,
+            "2": 2.7948,
+            "3": 2.9304
+          }
+        },
+        "genre_only": {
+          "scorer_name": "genre_only",
+          "language": "bn",
+          "status": "n/a (single domain)"
+        },
+        "calibrated": {
+          "scorer_name": "calibrated",
+          "language": "bn",
+          "n_passages": 37,
+          "n_documents": 15,
+          "spearman_rho": 0.5492,
+          "spearman_ci95": [
+            0.2582,
+            0.75
+          ],
+          "pearson_r": 0.5882,
+          "pairwise_concordance": 0.7969,
+          "concordance_ci95": [
+            0.6403,
+            0.9105
+          ],
+          "mae": 0.4178,
+          "rmse": 0.5584,
+          "qwk": 0.3833,
+          "tier_means": {
+            "1": 1.6223,
+            "2": 2.3914,
+            "3": 2.7216
+          }
+        }
       }
     },
     "gu": {
-      "scorer_name": "lolo_zero_shot_transfer",
+      "scorer_name": "calibrated",
       "language": "gu",
-      "n_passages": 45,
-      "n_documents": 21,
-      "spearman_rho": 0.9003,
+      "n_passages": 61,
+      "n_documents": 25,
+      "spearman_rho": 0.7038,
       "spearman_ci95": [
-        0.8022,
-        0.9454
+        0.5021,
+        0.8158
       ],
-      "pearson_r": 0.9032,
-      "pairwise_concordance": 0.952,
+      "pearson_r": 0.7736,
+      "pairwise_concordance": 0.8128,
       "concordance_ci95": [
-        0.8953,
-        0.9904
+        0.7154,
+        0.8822
       ],
-      "mae": 0.5057,
-      "rmse": 0.7337,
-      "qwk": 0.8681,
+      "mae": 0.7684,
+      "rmse": 0.9268,
+      "qwk": 0.6919,
       "tier_means": {
-        "1": 1.2431,
-        "2": 1.8716,
-        "3": 2.9477,
-        "4": 2.9909,
-        "5": 4.2303
+        "1": 1.9381,
+        "2": 2.2244,
+        "3": 2.6864,
+        "4": 2.2525,
+        "5": 4.1685
+      },
+      "parallel_overlap_count": 0,
+      "all_tiers": {
+        "status": "ok",
+        "n_passages": 61,
+        "n_documents": 25,
+        "tiers": {
+          "1": 5,
+          "2": 24,
+          "3": 9,
+          "4": 6,
+          "5": 17
+        },
+        "word_count_only": {
+          "scorer_name": "word_count_only",
+          "language": "gu",
+          "n_passages": 61,
+          "n_documents": 25,
+          "spearman_rho": 0.0302,
+          "spearman_ci95": [
+            -0.2411,
+            0.3174
+          ],
+          "pearson_r": 0.0676,
+          "pairwise_concordance": 0.5335,
+          "concordance_ci95": [
+            0.4199,
+            0.659
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 79.2,
+            "2": 91.625,
+            "3": 124.8889,
+            "4": 114.0,
+            "5": 90.0588
+          }
+        },
+        "mean_sentence_length": {
+          "scorer_name": "mean_sentence_length",
+          "language": "gu",
+          "n_passages": 61,
+          "n_documents": 25,
+          "spearman_rho": 0.6017,
+          "spearman_ci95": [
+            0.407,
+            0.7496
+          ],
+          "pearson_r": 0.6016,
+          "pairwise_concordance": 0.7704,
+          "concordance_ci95": [
+            0.676,
+            0.8514
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 7.72,
+            "2": 8.5016,
+            "3": 10.0505,
+            "4": 8.5922,
+            "5": 16.3599
+          }
+        },
+        "structural_formula": {
+          "scorer_name": "structural_formula",
+          "language": "gu",
+          "n_passages": 61,
+          "n_documents": 25,
+          "spearman_rho": 0.7484,
+          "spearman_ci95": [
+            0.5923,
+            0.8488
+          ],
+          "pearson_r": 0.7368,
+          "pairwise_concordance": 0.8445,
+          "concordance_ci95": [
+            0.7621,
+            0.9071
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 2.4694,
+            "2": 2.7331,
+            "3": 2.9218,
+            "4": 2.6742,
+            "5": 3.9643
+          }
+        },
+        "genre_only": {
+          "scorer_name": "genre_only",
+          "language": "gu",
+          "status": "ok",
+          "n_passages": 61,
+          "n_documents": 25,
+          "spearman_rho": 0.8128,
+          "spearman_ci95": [
+            0.6911,
+            0.8943
+          ],
+          "pairwise_concordance": 0.7756,
+          "concordance_ci95": [
+            0.6987,
+            0.8409
+          ]
+        },
+        "calibrated": {
+          "scorer_name": "calibrated",
+          "language": "gu",
+          "n_passages": 61,
+          "n_documents": 25,
+          "spearman_rho": 0.7038,
+          "spearman_ci95": [
+            0.5021,
+            0.8158
+          ],
+          "pearson_r": 0.7736,
+          "pairwise_concordance": 0.8128,
+          "concordance_ci95": [
+            0.7154,
+            0.8822
+          ],
+          "mae": 0.7684,
+          "rmse": 0.9268,
+          "qwk": 0.6919,
+          "tier_means": {
+            "1": 1.9381,
+            "2": 2.2244,
+            "3": 2.6864,
+            "4": 2.2525,
+            "5": 4.1685
+          }
+        }
+      },
+      "tiers_1_to_4_only": {
+        "status": "ok",
+        "length_confounded": true,
+        "confound_tag": "length-confounded",
+        "n_passages": 44,
+        "n_documents": 16,
+        "tiers": {
+          "1": 5,
+          "2": 24,
+          "3": 9,
+          "4": 6
+        },
+        "word_count_only": {
+          "scorer_name": "word_count_only",
+          "language": "gu",
+          "n_passages": 44,
+          "n_documents": 16,
+          "spearman_rho": 0.547,
+          "spearman_ci95": [
+            0.2311,
+            0.7452
+          ],
+          "pearson_r": 0.5048,
+          "pairwise_concordance": 0.7685,
+          "concordance_ci95": [
+            0.616,
+            0.8787
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 79.2,
+            "2": 91.625,
+            "3": 124.8889,
+            "4": 114.0
+          }
+        },
+        "mean_sentence_length": {
+          "scorer_name": "mean_sentence_length",
+          "language": "gu",
+          "n_passages": 44,
+          "n_documents": 16,
+          "spearman_rho": 0.258,
+          "spearman_ci95": [
+            -0.0121,
+            0.4753
+          ],
+          "pearson_r": 0.1455,
+          "pairwise_concordance": 0.6141,
+          "concordance_ci95": [
+            0.4837,
+            0.7316
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 7.72,
+            "2": 8.5016,
+            "3": 10.0505,
+            "4": 8.5922
+          }
+        },
+        "structural_formula": {
+          "scorer_name": "structural_formula",
+          "language": "gu",
+          "n_passages": 44,
+          "n_documents": 16,
+          "spearman_rho": 0.3811,
+          "spearman_ci95": [
+            0.1286,
+            0.587
+          ],
+          "pearson_r": 0.1964,
+          "pairwise_concordance": 0.6716,
+          "concordance_ci95": [
+            0.5582,
+            0.7786
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 2.4694,
+            "2": 2.7331,
+            "3": 2.9218,
+            "4": 2.6742
+          }
+        },
+        "genre_only": {
+          "scorer_name": "genre_only",
+          "language": "gu",
+          "status": "n/a (single domain)"
+        },
+        "calibrated": {
+          "scorer_name": "calibrated",
+          "language": "gu",
+          "n_passages": 44,
+          "n_documents": 16,
+          "spearman_rho": 0.221,
+          "spearman_ci95": [
+            -0.0485,
+            0.4577
+          ],
+          "pearson_r": 0.2314,
+          "pairwise_concordance": 0.5928,
+          "concordance_ci95": [
+            0.4616,
+            0.7282
+          ],
+          "mae": 0.744,
+          "rmse": 0.9103,
+          "qwk": 0.1655,
+          "tier_means": {
+            "1": 1.9381,
+            "2": 2.2244,
+            "3": 2.6864,
+            "4": 2.2525
+          }
+        }
       }
     },
     "hi": {
-      "scorer_name": "lolo_zero_shot_transfer",
+      "scorer_name": "calibrated",
       "language": "hi",
-      "n_passages": 102,
-      "n_documents": 45,
-      "spearman_rho": 0.802,
+      "n_passages": 89,
+      "n_documents": 40,
+      "spearman_rho": 0.7261,
       "spearman_ci95": [
-        0.7139,
-        0.8533
+        0.5967,
+        0.8328
       ],
-      "pearson_r": 0.8392,
-      "pairwise_concordance": 0.8747,
+      "pearson_r": 0.825,
+      "pairwise_concordance": 0.843,
       "concordance_ci95": [
-        0.8256,
-        0.9135
+        0.7764,
+        0.9021
       ],
-      "mae": 0.5754,
-      "rmse": 0.7299,
-      "qwk": 0.8043,
+      "mae": 0.5993,
+      "rmse": 0.7394,
+      "qwk": 0.7146,
       "tier_means": {
-        "1": 1.8956,
-        "2": 2.1468,
-        "3": 3.1781,
-        "4": 3.0045,
-        "5": 4.3825
+        "1": 1.6864,
+        "2": 2.0838,
+        "3": 2.5024,
+        "4": 2.627,
+        "5": 4.3632
+      },
+      "parallel_overlap_count": 0,
+      "all_tiers": {
+        "status": "ok",
+        "n_passages": 89,
+        "n_documents": 40,
+        "tiers": {
+          "1": 17,
+          "2": 35,
+          "3": 18,
+          "4": 6,
+          "5": 13
+        },
+        "word_count_only": {
+          "scorer_name": "word_count_only",
+          "language": "hi",
+          "n_passages": 89,
+          "n_documents": 40,
+          "spearman_rho": 0.204,
+          "spearman_ci95": [
+            0.0183,
+            0.4041
+          ],
+          "pearson_r": 0.1188,
+          "pairwise_concordance": 0.5903,
+          "concordance_ci95": [
+            0.5128,
+            0.6772
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 92.0588,
+            "2": 93.1143,
+            "3": 144.1667,
+            "4": 129.6667,
+            "5": 84.8462
+          }
+        },
+        "mean_sentence_length": {
+          "scorer_name": "mean_sentence_length",
+          "language": "hi",
+          "n_passages": 89,
+          "n_documents": 40,
+          "spearman_rho": 0.7728,
+          "spearman_ci95": [
+            0.661,
+            0.8525
+          ],
+          "pearson_r": 0.8031,
+          "pairwise_concordance": 0.8666,
+          "concordance_ci95": [
+            0.8109,
+            0.9176
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 6.5494,
+            "2": 8.6304,
+            "3": 11.3304,
+            "4": 11.3836,
+            "5": 19.9647
+          }
+        },
+        "structural_formula": {
+          "scorer_name": "structural_formula",
+          "language": "hi",
+          "n_passages": 89,
+          "n_documents": 40,
+          "spearman_rho": 0.7284,
+          "spearman_ci95": [
+            0.6141,
+            0.8191
+          ],
+          "pearson_r": 0.8145,
+          "pairwise_concordance": 0.8397,
+          "concordance_ci95": [
+            0.7833,
+            0.892
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 2.2757,
+            "2": 2.5012,
+            "3": 2.713,
+            "4": 2.6886,
+            "5": 4.0624
+          }
+        },
+        "genre_only": {
+          "scorer_name": "genre_only",
+          "language": "hi",
+          "status": "ok",
+          "n_passages": 89,
+          "n_documents": 40,
+          "spearman_rho": 0.6376,
+          "spearman_ci95": [
+            0.4869,
+            0.7473
+          ],
+          "pairwise_concordance": 0.6681,
+          "concordance_ci95": [
+            0.5984,
+            0.7333
+          ]
+        },
+        "calibrated": {
+          "scorer_name": "calibrated",
+          "language": "hi",
+          "n_passages": 89,
+          "n_documents": 40,
+          "spearman_rho": 0.7261,
+          "spearman_ci95": [
+            0.5967,
+            0.8328
+          ],
+          "pearson_r": 0.825,
+          "pairwise_concordance": 0.843,
+          "concordance_ci95": [
+            0.7764,
+            0.9021
+          ],
+          "mae": 0.5993,
+          "rmse": 0.7394,
+          "qwk": 0.7146,
+          "tier_means": {
+            "1": 1.6864,
+            "2": 2.0838,
+            "3": 2.5024,
+            "4": 2.627,
+            "5": 4.3632
+          }
+        }
+      },
+      "tiers_1_to_4_only": {
+        "status": "ok",
+        "length_confounded": true,
+        "confound_tag": "length-confounded",
+        "n_passages": 76,
+        "n_documents": 32,
+        "tiers": {
+          "1": 17,
+          "2": 35,
+          "3": 18,
+          "4": 6
+        },
+        "word_count_only": {
+          "scorer_name": "word_count_only",
+          "language": "hi",
+          "n_passages": 76,
+          "n_documents": 32,
+          "spearman_rho": 0.5292,
+          "spearman_ci95": [
+            0.3298,
+            0.6811
+          ],
+          "pearson_r": 0.5274,
+          "pairwise_concordance": 0.7419,
+          "concordance_ci95": [
+            0.6502,
+            0.8243
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 92.0588,
+            "2": 93.1143,
+            "3": 144.1667,
+            "4": 129.6667
+          }
+        },
+        "mean_sentence_length": {
+          "scorer_name": "mean_sentence_length",
+          "language": "hi",
+          "n_passages": 76,
+          "n_documents": 32,
+          "spearman_rho": 0.6381,
+          "spearman_ci95": [
+            0.5119,
+            0.7415
+          ],
+          "pearson_r": 0.5826,
+          "pairwise_concordance": 0.8045,
+          "concordance_ci95": [
+            0.742,
+            0.8653
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 6.5494,
+            "2": 8.6304,
+            "3": 11.3304,
+            "4": 11.3836
+          }
+        },
+        "structural_formula": {
+          "scorer_name": "structural_formula",
+          "language": "hi",
+          "n_passages": 76,
+          "n_documents": 32,
+          "spearman_rho": 0.5565,
+          "spearman_ci95": [
+            0.3939,
+            0.6688
+          ],
+          "pearson_r": 0.5089,
+          "pairwise_concordance": 0.7586,
+          "concordance_ci95": [
+            0.6881,
+            0.8178
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 2.2757,
+            "2": 2.5012,
+            "3": 2.713,
+            "4": 2.6886
+          }
+        },
+        "genre_only": {
+          "scorer_name": "genre_only",
+          "language": "hi",
+          "status": "n/a (single domain)"
+        },
+        "calibrated": {
+          "scorer_name": "calibrated",
+          "language": "hi",
+          "n_passages": 76,
+          "n_documents": 32,
+          "spearman_rho": 0.5528,
+          "spearman_ci95": [
+            0.3724,
+            0.695
+          ],
+          "pearson_r": 0.5372,
+          "pairwise_concordance": 0.7635,
+          "concordance_ci95": [
+            0.6769,
+            0.8349
+          ],
+          "mae": 0.5928,
+          "rmse": 0.7374,
+          "qwk": 0.321,
+          "tier_means": {
+            "1": 1.6864,
+            "2": 2.0838,
+            "3": 2.5024,
+            "4": 2.627
+          }
+        }
       }
     },
     "kn": {
-      "scorer_name": "lolo_zero_shot_transfer",
+      "scorer_name": "calibrated",
       "language": "kn",
-      "n_passages": 89,
-      "n_documents": 40,
-      "spearman_rho": 0.7476,
+      "n_passages": 88,
+      "n_documents": 41,
+      "spearman_rho": 0.7007,
       "spearman_ci95": [
-        0.6077,
-        0.8384
+        0.5376,
+        0.8086
       ],
-      "pearson_r": 0.7997,
-      "pairwise_concordance": 0.8484,
+      "pearson_r": 0.7663,
+      "pairwise_concordance": 0.8127,
       "concordance_ci95": [
-        0.7833,
-        0.9002
+        0.7378,
+        0.8715
       ],
-      "mae": 0.8244,
-      "rmse": 1.0742,
-      "qwk": 0.6312,
+      "mae": 0.8156,
+      "rmse": 1.0776,
+      "qwk": 0.6195,
       "tier_means": {
-        "1": 2.622,
-        "2": 2.9476,
-        "3": 3.3727,
-        "4": 4.2148,
-        "5": 4.8243
+        "1": 2.5935,
+        "2": 2.9656,
+        "3": 3.1497,
+        "4": 3.3603,
+        "5": 4.9034
+      },
+      "parallel_overlap_count": 0,
+      "all_tiers": {
+        "status": "ok",
+        "n_passages": 88,
+        "n_documents": 41,
+        "tiers": {
+          "1": 16,
+          "2": 28,
+          "3": 17,
+          "4": 6,
+          "5": 21
+        },
+        "word_count_only": {
+          "scorer_name": "word_count_only",
+          "language": "kn",
+          "n_passages": 88,
+          "n_documents": 41,
+          "spearman_rho": -0.0635,
+          "spearman_ci95": [
+            -0.2965,
+            0.2016
+          ],
+          "pearson_r": -0.0814,
+          "pairwise_concordance": 0.4793,
+          "concordance_ci95": [
+            0.3789,
+            0.5929
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 84.75,
+            "2": 92.75,
+            "3": 111.8824,
+            "4": 92.5,
+            "5": 80.2857
+          }
+        },
+        "mean_sentence_length": {
+          "scorer_name": "mean_sentence_length",
+          "language": "kn",
+          "n_passages": 88,
+          "n_documents": 41,
+          "spearman_rho": 0.7176,
+          "spearman_ci95": [
+            0.585,
+            0.8265
+          ],
+          "pearson_r": 0.6789,
+          "pairwise_concordance": 0.8267,
+          "concordance_ci95": [
+            0.7621,
+            0.8876
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 4.8044,
+            "2": 6.7931,
+            "3": 6.7957,
+            "4": 7.7179,
+            "5": 14.6572
+          }
+        },
+        "structural_formula": {
+          "scorer_name": "structural_formula",
+          "language": "kn",
+          "n_passages": 88,
+          "n_documents": 41,
+          "spearman_rho": 0.7318,
+          "spearman_ci95": [
+            0.5746,
+            0.8292
+          ],
+          "pearson_r": 0.7619,
+          "pairwise_concordance": 0.8323,
+          "concordance_ci95": [
+            0.7606,
+            0.8934
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 3.2791,
+            "2": 3.5893,
+            "3": 3.6545,
+            "4": 3.7868,
+            "5": 4.988
+          }
+        },
+        "genre_only": {
+          "scorer_name": "genre_only",
+          "language": "kn",
+          "status": "ok",
+          "n_passages": 88,
+          "n_documents": 41,
+          "spearman_rho": 0.7612,
+          "spearman_ci95": [
+            0.6432,
+            0.8423
+          ],
+          "pairwise_concordance": 0.7369,
+          "concordance_ci95": [
+            0.6724,
+            0.7932
+          ]
+        },
+        "calibrated": {
+          "scorer_name": "calibrated",
+          "language": "kn",
+          "n_passages": 88,
+          "n_documents": 41,
+          "spearman_rho": 0.7007,
+          "spearman_ci95": [
+            0.5376,
+            0.8086
+          ],
+          "pearson_r": 0.7663,
+          "pairwise_concordance": 0.8127,
+          "concordance_ci95": [
+            0.7378,
+            0.8715
+          ],
+          "mae": 0.8156,
+          "rmse": 1.0776,
+          "qwk": 0.6195,
+          "tier_means": {
+            "1": 2.5935,
+            "2": 2.9656,
+            "3": 3.1497,
+            "4": 3.3603,
+            "5": 4.9034
+          }
+        }
+      },
+      "tiers_1_to_4_only": {
+        "status": "ok",
+        "length_confounded": true,
+        "confound_tag": "length-confounded",
+        "n_passages": 67,
+        "n_documents": 29,
+        "tiers": {
+          "1": 16,
+          "2": 28,
+          "3": 17,
+          "4": 6
+        },
+        "word_count_only": {
+          "scorer_name": "word_count_only",
+          "language": "kn",
+          "n_passages": 67,
+          "n_documents": 29,
+          "spearman_rho": 0.2862,
+          "spearman_ci95": [
+            0.0378,
+            0.5392
+          ],
+          "pearson_r": 0.2979,
+          "pairwise_concordance": 0.6332,
+          "concordance_ci95": [
+            0.5162,
+            0.7506
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 84.75,
+            "2": 92.75,
+            "3": 111.8824,
+            "4": 92.5
+          }
+        },
+        "mean_sentence_length": {
+          "scorer_name": "mean_sentence_length",
+          "language": "kn",
+          "n_passages": 67,
+          "n_documents": 29,
+          "spearman_rho": 0.4756,
+          "spearman_ci95": [
+            0.2422,
+            0.6472
+          ],
+          "pearson_r": 0.3717,
+          "pairwise_concordance": 0.7186,
+          "concordance_ci95": [
+            0.6114,
+            0.8062
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 4.8044,
+            "2": 6.7931,
+            "3": 6.7957,
+            "4": 7.7179
+          }
+        },
+        "structural_formula": {
+          "scorer_name": "structural_formula",
+          "language": "kn",
+          "n_passages": 67,
+          "n_documents": 29,
+          "spearman_rho": 0.4227,
+          "spearman_ci95": [
+            0.2045,
+            0.6142
+          ],
+          "pearson_r": 0.4278,
+          "pairwise_concordance": 0.6946,
+          "concordance_ci95": [
+            0.5935,
+            0.7858
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 3.2791,
+            "2": 3.5893,
+            "3": 3.6545,
+            "4": 3.7868
+          }
+        },
+        "genre_only": {
+          "scorer_name": "genre_only",
+          "language": "kn",
+          "status": "n/a (single domain)"
+        },
+        "calibrated": {
+          "scorer_name": "calibrated",
+          "language": "kn",
+          "n_passages": 67,
+          "n_documents": 29,
+          "spearman_rho": 0.3231,
+          "spearman_ci95": [
+            0.1209,
+            0.5136
+          ],
+          "pearson_r": 0.319,
+          "pairwise_concordance": 0.646,
+          "concordance_ci95": [
+            0.5596,
+            0.7402
+          ],
+          "mae": 1.041,
+          "rmse": 1.2262,
+          "qwk": 0.1866,
+          "tier_means": {
+            "1": 2.5935,
+            "2": 2.9656,
+            "3": 3.1497,
+            "4": 3.3603
+          }
+        }
       }
     },
     "ml": {
-      "scorer_name": "lolo_zero_shot_transfer",
+      "scorer_name": "calibrated",
       "language": "ml",
-      "n_passages": 32,
-      "n_documents": 21,
-      "spearman_rho": 0.8684,
+      "n_passages": 22,
+      "n_documents": 16,
+      "spearman_rho": 0.8315,
       "spearman_ci95": [
-        0.7595,
-        0.9326
+        0.6231,
+        0.945
       ],
-      "pearson_r": 0.8494,
-      "pairwise_concordance": 0.9192,
+      "pearson_r": 0.8596,
+      "pairwise_concordance": 0.9573,
       "concordance_ci95": [
-        0.8365,
-        0.9863
+        0.874,
+        1.0
       ],
-      "mae": 0.619,
-      "rmse": 1.016,
-      "qwk": 0.7741,
+      "mae": 0.5053,
+      "rmse": 0.9217,
+      "qwk": 0.7761,
       "tier_means": {
-        "1": 2.4814,
-        "2": 3.3354,
-        "3": 2.3577,
-        "5": 4.8521
+        "1": 2.2665,
+        "2": 3.0232,
+        "5": 4.8013
+      },
+      "parallel_overlap_count": 0,
+      "all_tiers": {
+        "status": "ok",
+        "n_passages": 22,
+        "n_documents": 16,
+        "tiers": {
+          "1": 4,
+          "2": 3,
+          "5": 15
+        },
+        "word_count_only": {
+          "scorer_name": "word_count_only",
+          "language": "ml",
+          "n_passages": 22,
+          "n_documents": 16,
+          "spearman_rho": -0.23,
+          "spearman_ci95": [
+            -0.6942,
+            0.3511
+          ],
+          "pearson_r": -0.1479,
+          "pairwise_concordance": 0.3632,
+          "concordance_ci95": [
+            0.0443,
+            0.6934
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 73.5,
+            "2": 62.3333,
+            "5": 63.4667
+          }
+        },
+        "mean_sentence_length": {
+          "scorer_name": "mean_sentence_length",
+          "language": "ml",
+          "n_passages": 22,
+          "n_documents": 16,
+          "spearman_rho": 0.7612,
+          "spearman_ci95": [
+            0.5074,
+            0.8776
+          ],
+          "pearson_r": 0.6087,
+          "pairwise_concordance": 0.9487,
+          "concordance_ci95": [
+            0.8461,
+            1.0
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 4.8207,
+            "2": 5.884,
+            "5": 9.8815
+          }
+        },
+        "structural_formula": {
+          "scorer_name": "structural_formula",
+          "language": "ml",
+          "n_passages": 22,
+          "n_documents": 16,
+          "spearman_rho": 0.7734,
+          "spearman_ci95": [
+            0.5558,
+            0.881
+          ],
+          "pearson_r": 0.7859,
+          "pairwise_concordance": 0.9487,
+          "concordance_ci95": [
+            0.8652,
+            1.0
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 3.6574,
+            "2": 3.9798,
+            "5": 5.1799
+          }
+        },
+        "genre_only": {
+          "scorer_name": "genre_only",
+          "language": "ml",
+          "status": "ok",
+          "n_passages": 22,
+          "n_documents": 16,
+          "spearman_rho": 0.9823,
+          "spearman_ci95": [
+            0.9318,
+            1.0
+          ],
+          "pairwise_concordance": 0.9487,
+          "concordance_ci95": [
+            0.8945,
+            1.0
+          ]
+        },
+        "calibrated": {
+          "scorer_name": "calibrated",
+          "language": "ml",
+          "n_passages": 22,
+          "n_documents": 16,
+          "spearman_rho": 0.8315,
+          "spearman_ci95": [
+            0.6231,
+            0.945
+          ],
+          "pearson_r": 0.8596,
+          "pairwise_concordance": 0.9573,
+          "concordance_ci95": [
+            0.874,
+            1.0
+          ],
+          "mae": 0.5053,
+          "rmse": 0.9217,
+          "qwk": 0.7761,
+          "tier_means": {
+            "1": 2.2665,
+            "2": 3.0232,
+            "5": 4.8013
+          }
+        }
+      },
+      "tiers_1_to_4_only": {
+        "status": "insufficient data",
+        "length_confounded": true,
+        "n_passages": 7,
+        "n_documents": 4,
+        "tiers": {
+          "1": 4,
+          "2": 3
+        }
       }
     },
     "mr": {
-      "scorer_name": "lolo_zero_shot_transfer",
+      "scorer_name": "calibrated",
       "language": "mr",
-      "n_passages": 94,
+      "n_passages": 92,
       "n_documents": 42,
-      "spearman_rho": 0.7734,
+      "spearman_rho": 0.6403,
       "spearman_ci95": [
-        0.6621,
-        0.8479
+        0.4911,
+        0.7571
       ],
-      "pearson_r": 0.8391,
-      "pairwise_concordance": 0.861,
+      "pearson_r": 0.7374,
+      "pairwise_concordance": 0.7949,
       "concordance_ci95": [
-        0.8022,
-        0.9074
+        0.7274,
+        0.8556
       ],
-      "mae": 0.6479,
-      "rmse": 0.8561,
-      "qwk": 0.7763,
+      "mae": 0.8146,
+      "rmse": 1.0148,
+      "qwk": 0.5951,
       "tier_means": {
-        "1": 2.185,
-        "2": 2.6669,
-        "3": 3.2839,
-        "4": 3.1282,
-        "5": 4.8299
+        "1": 2.4211,
+        "2": 2.8229,
+        "3": 3.1079,
+        "4": 3.3769,
+        "5": 4.559
+      },
+      "parallel_overlap_count": 0,
+      "all_tiers": {
+        "status": "ok",
+        "n_passages": 92,
+        "n_documents": 42,
+        "tiers": {
+          "1": 19,
+          "2": 33,
+          "3": 23,
+          "4": 3,
+          "5": 14
+        },
+        "word_count_only": {
+          "scorer_name": "word_count_only",
+          "language": "mr",
+          "n_passages": 92,
+          "n_documents": 42,
+          "spearman_rho": 0.2843,
+          "spearman_ci95": [
+            0.0248,
+            0.5245
+          ],
+          "pearson_r": 0.0777,
+          "pairwise_concordance": 0.6476,
+          "concordance_ci95": [
+            0.5353,
+            0.7576
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 78.6842,
+            "2": 95.6364,
+            "3": 119.5217,
+            "4": 113.0,
+            "5": 78.9286
+          }
+        },
+        "mean_sentence_length": {
+          "scorer_name": "mean_sentence_length",
+          "language": "mr",
+          "n_passages": 92,
+          "n_documents": 42,
+          "spearman_rho": 0.5509,
+          "spearman_ci95": [
+            0.4177,
+            0.6709
+          ],
+          "pearson_r": 0.5344,
+          "pairwise_concordance": 0.7401,
+          "concordance_ci95": [
+            0.6856,
+            0.7964
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 5.738,
+            "2": 7.1395,
+            "3": 8.7092,
+            "4": 8.543,
+            "5": 11.503
+          }
+        },
+        "structural_formula": {
+          "scorer_name": "structural_formula",
+          "language": "mr",
+          "n_passages": 92,
+          "n_documents": 42,
+          "spearman_rho": 0.6847,
+          "spearman_ci95": [
+            0.5737,
+            0.7741
+          ],
+          "pearson_r": 0.7354,
+          "pairwise_concordance": 0.8127,
+          "concordance_ci95": [
+            0.7592,
+            0.864
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 2.6569,
+            "2": 2.9051,
+            "3": 3.1657,
+            "4": 3.0028,
+            "5": 3.9708
+          }
+        },
+        "genre_only": {
+          "scorer_name": "genre_only",
+          "language": "mr",
+          "status": "ok",
+          "n_passages": 92,
+          "n_documents": 42,
+          "spearman_rho": 0.6466,
+          "spearman_ci95": [
+            0.522,
+            0.7427
+          ],
+          "pairwise_concordance": 0.6739,
+          "concordance_ci95": [
+            0.6164,
+            0.7312
+          ]
+        },
+        "calibrated": {
+          "scorer_name": "calibrated",
+          "language": "mr",
+          "n_passages": 92,
+          "n_documents": 42,
+          "spearman_rho": 0.6403,
+          "spearman_ci95": [
+            0.4911,
+            0.7571
+          ],
+          "pearson_r": 0.7374,
+          "pairwise_concordance": 0.7949,
+          "concordance_ci95": [
+            0.7274,
+            0.8556
+          ],
+          "mae": 0.8146,
+          "rmse": 1.0148,
+          "qwk": 0.5951,
+          "tier_means": {
+            "1": 2.4211,
+            "2": 2.8229,
+            "3": 3.1079,
+            "4": 3.3769,
+            "5": 4.559
+          }
+        }
+      },
+      "tiers_1_to_4_only": {
+        "status": "ok",
+        "length_confounded": true,
+        "confound_tag": "length-confounded",
+        "n_passages": 78,
+        "n_documents": 33,
+        "tiers": {
+          "1": 19,
+          "2": 33,
+          "3": 23,
+          "4": 3
+        },
+        "word_count_only": {
+          "scorer_name": "word_count_only",
+          "language": "mr",
+          "n_passages": 78,
+          "n_documents": 33,
+          "spearman_rho": 0.6789,
+          "spearman_ci95": [
+            0.5606,
+            0.7612
+          ],
+          "pearson_r": 0.6262,
+          "pairwise_concordance": 0.824,
+          "concordance_ci95": [
+            0.7651,
+            0.875
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 78.6842,
+            "2": 95.6364,
+            "3": 119.5217,
+            "4": 113.0
+          }
+        },
+        "mean_sentence_length": {
+          "scorer_name": "mean_sentence_length",
+          "language": "mr",
+          "n_passages": 78,
+          "n_documents": 33,
+          "spearman_rho": 0.4138,
+          "spearman_ci95": [
+            0.2553,
+            0.5733
+          ],
+          "pearson_r": 0.4013,
+          "pairwise_concordance": 0.6912,
+          "concordance_ci95": [
+            0.6183,
+            0.7677
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 5.738,
+            "2": 7.1395,
+            "3": 8.7092,
+            "4": 8.543
+          }
+        },
+        "structural_formula": {
+          "scorer_name": "structural_formula",
+          "language": "mr",
+          "n_passages": 78,
+          "n_documents": 33,
+          "spearman_rho": 0.5009,
+          "spearman_ci95": [
+            0.3389,
+            0.6324
+          ],
+          "pearson_r": 0.4699,
+          "pairwise_concordance": 0.731,
+          "concordance_ci95": [
+            0.66,
+            0.7965
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 2.6569,
+            "2": 2.9051,
+            "3": 3.1657,
+            "4": 3.0028
+          }
+        },
+        "genre_only": {
+          "scorer_name": "genre_only",
+          "language": "mr",
+          "status": "n/a (single domain)"
+        },
+        "calibrated": {
+          "scorer_name": "calibrated",
+          "language": "mr",
+          "n_passages": 78,
+          "n_documents": 33,
+          "spearman_rho": 0.4168,
+          "spearman_ci95": [
+            0.2387,
+            0.5732
+          ],
+          "pearson_r": 0.4215,
+          "pairwise_concordance": 0.6963,
+          "concordance_ci95": [
+            0.6192,
+            0.7749
+          ],
+          "mae": 0.8817,
+          "rmse": 1.0668,
+          "qwk": 0.2269,
+          "tier_means": {
+            "1": 2.4211,
+            "2": 2.8229,
+            "3": 3.1079,
+            "4": 3.3769
+          }
+        }
       }
     },
     "or": {
-      "scorer_name": "lolo_zero_shot_transfer",
+      "scorer_name": "calibrated",
       "language": "or",
-      "n_passages": 48,
-      "n_documents": 23,
-      "spearman_rho": 0.7031,
+      "n_passages": 47,
+      "n_documents": 22,
+      "spearman_rho": 0.7922,
       "spearman_ci95": [
-        0.4517,
-        0.8768
+        0.623,
+        0.8936
       ],
-      "pearson_r": 0.7447,
-      "pairwise_concordance": 0.8361,
+      "pearson_r": 0.8035,
+      "pairwise_concordance": 0.8798,
       "concordance_ci95": [
-        0.7204,
-        0.9262
+        0.7985,
+        0.9486
       ],
-      "mae": 0.6784,
-      "rmse": 1.0815,
-      "qwk": 0.6967,
+      "mae": 0.8067,
+      "rmse": 1.1119,
+      "qwk": 0.7041,
       "tier_means": {
-        "1": 2.5871,
-        "2": 2.9368,
-        "3": 2.9562,
-        "4": 2.9791,
-        "5": 4.8546
+        "1": 2.1438,
+        "2": 3.3512,
+        "3": 3.6433,
+        "5": 4.7337
+      },
+      "parallel_overlap_count": 0,
+      "all_tiers": {
+        "status": "ok",
+        "n_passages": 47,
+        "n_documents": 22,
+        "tiers": {
+          "1": 9,
+          "2": 12,
+          "3": 9,
+          "5": 17
+        },
+        "word_count_only": {
+          "scorer_name": "word_count_only",
+          "language": "or",
+          "n_passages": 47,
+          "n_documents": 22,
+          "spearman_rho": -0.1931,
+          "spearman_ci95": [
+            -0.4766,
+            0.1473
+          ],
+          "pearson_r": -0.1789,
+          "pairwise_concordance": 0.4294,
+          "concordance_ci95": [
+            0.3039,
+            0.5779
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 88.5556,
+            "2": 95.5833,
+            "3": 114.7778,
+            "5": 80.8235
+          }
+        },
+        "mean_sentence_length": {
+          "scorer_name": "mean_sentence_length",
+          "language": "or",
+          "n_passages": 47,
+          "n_documents": 22,
+          "spearman_rho": 0.6123,
+          "spearman_ci95": [
+            0.3706,
+            0.7846
+          ],
+          "pearson_r": 0.3005,
+          "pairwise_concordance": 0.78,
+          "concordance_ci95": [
+            0.6651,
+            0.8752
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 5.9674,
+            "2": 13.3234,
+            "3": 10.5495,
+            "5": 13.713
+          }
+        },
+        "structural_formula": {
+          "scorer_name": "structural_formula",
+          "language": "or",
+          "n_passages": 47,
+          "n_documents": 22,
+          "spearman_rho": 0.7252,
+          "spearman_ci95": [
+            0.5007,
+            0.862
+          ],
+          "pearson_r": 0.5775,
+          "pairwise_concordance": 0.8463,
+          "concordance_ci95": [
+            0.7362,
+            0.9283
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 2.5604,
+            "2": 3.4579,
+            "3": 3.2246,
+            "5": 4.0198
+          }
+        },
+        "genre_only": {
+          "scorer_name": "genre_only",
+          "language": "or",
+          "status": "ok",
+          "n_passages": 47,
+          "n_documents": 22,
+          "spearman_rho": 0.8667,
+          "spearman_ci95": [
+            0.7378,
+            0.9329
+          ],
+          "pairwise_concordance": 0.816,
+          "concordance_ci95": [
+            0.7287,
+            0.8812
+          ]
+        },
+        "calibrated": {
+          "scorer_name": "calibrated",
+          "language": "or",
+          "n_passages": 47,
+          "n_documents": 22,
+          "spearman_rho": 0.7922,
+          "spearman_ci95": [
+            0.623,
+            0.8936
+          ],
+          "pearson_r": 0.8035,
+          "pairwise_concordance": 0.8798,
+          "concordance_ci95": [
+            0.7985,
+            0.9486
+          ],
+          "mae": 0.8067,
+          "rmse": 1.1119,
+          "qwk": 0.7041,
+          "tier_means": {
+            "1": 2.1438,
+            "2": 3.3512,
+            "3": 3.6433,
+            "5": 4.7337
+          }
+        }
+      },
+      "tiers_1_to_4_only": {
+        "status": "ok",
+        "length_confounded": true,
+        "confound_tag": "length-confounded",
+        "n_passages": 30,
+        "n_documents": 12,
+        "tiers": {
+          "1": 9,
+          "2": 12,
+          "3": 9
+        },
+        "word_count_only": {
+          "scorer_name": "word_count_only",
+          "language": "or",
+          "n_passages": 30,
+          "n_documents": 12,
+          "spearman_rho": 0.4228,
+          "spearman_ci95": [
+            0.0562,
+            0.7137
+          ],
+          "pearson_r": 0.4469,
+          "pairwise_concordance": 0.7071,
+          "concordance_ci95": [
+            0.5278,
+            0.8611
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 88.5556,
+            "2": 95.5833,
+            "3": 114.7778
+          }
+        },
+        "mean_sentence_length": {
+          "scorer_name": "mean_sentence_length",
+          "language": "or",
+          "n_passages": 30,
+          "n_documents": 12,
+          "spearman_rho": 0.5744,
+          "spearman_ci95": [
+            0.3133,
+            0.7539
+          ],
+          "pearson_r": 0.2284,
+          "pairwise_concordance": 0.7694,
+          "concordance_ci95": [
+            0.6341,
+            0.8751
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 5.9674,
+            "2": 13.3234,
+            "3": 10.5495
+          }
+        },
+        "structural_formula": {
+          "scorer_name": "structural_formula",
+          "language": "or",
+          "n_passages": 30,
+          "n_documents": 12,
+          "spearman_rho": 0.5966,
+          "spearman_ci95": [
+            0.3479,
+            0.7646
+          ],
+          "pearson_r": 0.3129,
+          "pairwise_concordance": 0.7811,
+          "concordance_ci95": [
+            0.6583,
+            0.8852
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 2.5604,
+            "2": 3.4579,
+            "3": 3.2246
+          }
+        },
+        "genre_only": {
+          "scorer_name": "genre_only",
+          "language": "or",
+          "status": "n/a (single domain)"
+        },
+        "calibrated": {
+          "scorer_name": "calibrated",
+          "language": "or",
+          "n_passages": 30,
+          "n_documents": 12,
+          "spearman_rho": 0.6264,
+          "spearman_ci95": [
+            0.3823,
+            0.8039
+          ],
+          "pearson_r": 0.5875,
+          "pairwise_concordance": 0.8013,
+          "concordance_ci95": [
+            0.6761,
+            0.9097
+          ],
+          "mae": 1.1129,
+          "rmse": 1.3553,
+          "qwk": 0.3171,
+          "tier_means": {
+            "1": 2.1438,
+            "2": 3.3512,
+            "3": 3.6433
+          }
+        }
       }
     },
     "pa": {
-      "scorer_name": "lolo_zero_shot_transfer",
+      "scorer_name": "calibrated",
       "language": "pa",
-      "n_passages": 35,
-      "n_documents": 20,
-      "spearman_rho": 0.7892,
+      "n_passages": 38,
+      "n_documents": 21,
+      "spearman_rho": 0.7704,
       "spearman_ci95": [
-        0.619,
-        0.847
+        0.5734,
+        0.8792
       ],
-      "pearson_r": 0.8845,
-      "pairwise_concordance": 0.873,
+      "pearson_r": 0.9103,
+      "pairwise_concordance": 0.8826,
       "concordance_ci95": [
-        0.7602,
-        0.9595
+        0.7741,
+        0.9597
       ],
-      "mae": 1.0174,
-      "rmse": 1.1825,
-      "qwk": 0.6694,
+      "mae": 0.7861,
+      "rmse": 0.9697,
+      "qwk": 0.6575,
       "tier_means": {
-        "1": 1.6959,
-        "2": 1.5464,
-        "5": 3.5824
+        "1": 1.5807,
+        "2": 1.8521,
+        "5": 3.5082
+      },
+      "parallel_overlap_count": 0,
+      "all_tiers": {
+        "status": "ok",
+        "n_passages": 38,
+        "n_documents": 21,
+        "tiers": {
+          "1": 11,
+          "2": 15,
+          "5": 12
+        },
+        "word_count_only": {
+          "scorer_name": "word_count_only",
+          "language": "pa",
+          "n_passages": 38,
+          "n_documents": 21,
+          "spearman_rho": -0.072,
+          "spearman_ci95": [
+            -0.4192,
+            0.281
+          ],
+          "pearson_r": -0.0105,
+          "pairwise_concordance": 0.4612,
+          "concordance_ci95": [
+            0.2908,
+            0.637
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 90.0909,
+            "2": 95.3333,
+            "5": 91.25
+          }
+        },
+        "mean_sentence_length": {
+          "scorer_name": "mean_sentence_length",
+          "language": "pa",
+          "n_passages": 38,
+          "n_documents": 21,
+          "spearman_rho": 0.6878,
+          "spearman_ci95": [
+            0.4669,
+            0.8328
+          ],
+          "pearson_r": 0.8183,
+          "pairwise_concordance": 0.8281,
+          "concordance_ci95": [
+            0.7109,
+            0.9208
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 7.5409,
+            "2": 8.5561,
+            "5": 23.3127
+          }
+        },
+        "structural_formula": {
+          "scorer_name": "structural_formula",
+          "language": "pa",
+          "n_passages": 38,
+          "n_documents": 21,
+          "spearman_rho": 0.7489,
+          "spearman_ci95": [
+            0.5342,
+            0.8641
+          ],
+          "pearson_r": 0.8666,
+          "pairwise_concordance": 0.8679,
+          "concordance_ci95": [
+            0.7564,
+            0.9462
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 2.3437,
+            "2": 2.5266,
+            "5": 4.2746
+          }
+        },
+        "genre_only": {
+          "scorer_name": "genre_only",
+          "language": "pa",
+          "status": "ok",
+          "n_passages": 38,
+          "n_documents": 21,
+          "spearman_rho": 0.8569,
+          "spearman_ci95": [
+            0.7293,
+            0.9341
+          ],
+          "pairwise_concordance": 0.827,
+          "concordance_ci95": [
+            0.7405,
+            0.8966
+          ]
+        },
+        "calibrated": {
+          "scorer_name": "calibrated",
+          "language": "pa",
+          "n_passages": 38,
+          "n_documents": 21,
+          "spearman_rho": 0.7704,
+          "spearman_ci95": [
+            0.5734,
+            0.8792
+          ],
+          "pearson_r": 0.9103,
+          "pairwise_concordance": 0.8826,
+          "concordance_ci95": [
+            0.7741,
+            0.9597
+          ],
+          "mae": 0.7861,
+          "rmse": 0.9697,
+          "qwk": 0.6575,
+          "tier_means": {
+            "1": 1.5807,
+            "2": 1.8521,
+            "5": 3.5082
+          }
+        }
+      },
+      "tiers_1_to_4_only": {
+        "status": "insufficient data",
+        "length_confounded": true,
+        "n_passages": 26,
+        "n_documents": 12,
+        "tiers": {
+          "1": 11,
+          "2": 15
+        }
       }
     },
     "ta": {
-      "scorer_name": "lolo_zero_shot_transfer",
+      "scorer_name": "calibrated",
       "language": "ta",
-      "n_passages": 48,
-      "n_documents": 25,
-      "spearman_rho": 0.7072,
+      "n_passages": 43,
+      "n_documents": 20,
+      "spearman_rho": 0.6734,
       "spearman_ci95": [
-        0.5262,
-        0.8176
+        0.4355,
+        0.8355
       ],
-      "pearson_r": 0.705,
-      "pairwise_concordance": 0.8166,
+      "pearson_r": 0.6514,
+      "pairwise_concordance": 0.8109,
       "concordance_ci95": [
-        0.7258,
-        0.894
+        0.7007,
+        0.9029
       ],
-      "mae": 0.8982,
-      "rmse": 1.1649,
-      "qwk": 0.495,
+      "mae": 0.7503,
+      "rmse": 0.9749,
+      "qwk": 0.5767,
       "tier_means": {
-        "1": 3.2416,
-        "2": 3.4354,
-        "3": 3.6568,
-        "4": 3.9061,
-        "5": 4.6048
+        "1": 2.8881,
+        "2": 2.9047,
+        "3": 3.4923,
+        "4": 3.6256,
+        "5": 4.3288
+      },
+      "parallel_overlap_count": 0,
+      "all_tiers": {
+        "status": "ok",
+        "n_passages": 43,
+        "n_documents": 20,
+        "tiers": {
+          "1": 1,
+          "2": 11,
+          "3": 9,
+          "4": 6,
+          "5": 16
+        },
+        "word_count_only": {
+          "scorer_name": "word_count_only",
+          "language": "ta",
+          "n_passages": 43,
+          "n_documents": 20,
+          "spearman_rho": -0.097,
+          "spearman_ci95": [
+            -0.4714,
+            0.2656
+          ],
+          "pearson_r": -0.0438,
+          "pairwise_concordance": 0.4572,
+          "concordance_ci95": [
+            0.3019,
+            0.6058
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 44.0,
+            "2": 74.5455,
+            "3": 122.2222,
+            "4": 123.3333,
+            "5": 73.3125
+          }
+        },
+        "mean_sentence_length": {
+          "scorer_name": "mean_sentence_length",
+          "language": "ta",
+          "n_passages": 43,
+          "n_documents": 20,
+          "spearman_rho": 0.5938,
+          "spearman_ci95": [
+            0.3263,
+            0.8192
+          ],
+          "pearson_r": 0.6511,
+          "pairwise_concordance": 0.771,
+          "concordance_ci95": [
+            0.6562,
+            0.8859
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 5.5,
+            "2": 6.2028,
+            "3": 6.6156,
+            "4": 6.6255,
+            "5": 12.2489
+          }
+        },
+        "structural_formula": {
+          "scorer_name": "structural_formula",
+          "language": "ta",
+          "n_passages": 43,
+          "n_documents": 20,
+          "spearman_rho": 0.7006,
+          "spearman_ci95": [
+            0.4946,
+            0.8572
+          ],
+          "pearson_r": 0.7157,
+          "pairwise_concordance": 0.8242,
+          "concordance_ci95": [
+            0.7201,
+            0.9163
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 3.5773,
+            "2": 3.8664,
+            "3": 4.103,
+            "4": 4.0781,
+            "5": 4.9947
+          }
+        },
+        "genre_only": {
+          "scorer_name": "genre_only",
+          "language": "ta",
+          "status": "ok",
+          "n_passages": 43,
+          "n_documents": 20,
+          "spearman_rho": 0.8729,
+          "spearman_ci95": [
+            0.7547,
+            0.941
+          ],
+          "pairwise_concordance": 0.8191,
+          "concordance_ci95": [
+            0.7344,
+            0.8841
+          ]
+        },
+        "calibrated": {
+          "scorer_name": "calibrated",
+          "language": "ta",
+          "n_passages": 43,
+          "n_documents": 20,
+          "spearman_rho": 0.6734,
+          "spearman_ci95": [
+            0.4355,
+            0.8355
+          ],
+          "pearson_r": 0.6514,
+          "pairwise_concordance": 0.8109,
+          "concordance_ci95": [
+            0.7007,
+            0.9029
+          ],
+          "mae": 0.7503,
+          "rmse": 0.9749,
+          "qwk": 0.5767,
+          "tier_means": {
+            "1": 2.8881,
+            "2": 2.9047,
+            "3": 3.4923,
+            "4": 3.6256,
+            "5": 4.3288
+          }
+        }
+      },
+      "tiers_1_to_4_only": {
+        "status": "ok",
+        "length_confounded": true,
+        "confound_tag": "length-confounded",
+        "n_passages": 27,
+        "n_documents": 10,
+        "tiers": {
+          "1": 1,
+          "2": 11,
+          "3": 9,
+          "4": 6
+        },
+        "word_count_only": {
+          "scorer_name": "word_count_only",
+          "language": "ta",
+          "n_passages": 27,
+          "n_documents": 10,
+          "spearman_rho": 0.7677,
+          "spearman_ci95": [
+            0.5713,
+            0.8714
+          ],
+          "pearson_r": 0.7108,
+          "pairwise_concordance": 0.8673,
+          "concordance_ci95": [
+            0.7639,
+            0.9552
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 44.0,
+            "2": 74.5455,
+            "3": 122.2222,
+            "4": 123.3333
+          }
+        },
+        "mean_sentence_length": {
+          "scorer_name": "mean_sentence_length",
+          "language": "ta",
+          "n_passages": 27,
+          "n_documents": 10,
+          "spearman_rho": 0.1995,
+          "spearman_ci95": [
+            -0.1751,
+            0.5083
+          ],
+          "pearson_r": 0.2274,
+          "pairwise_concordance": 0.5918,
+          "concordance_ci95": [
+            0.4197,
+            0.7376
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 5.5,
+            "2": 6.2028,
+            "3": 6.6156,
+            "4": 6.6255
+          }
+        },
+        "structural_formula": {
+          "scorer_name": "structural_formula",
+          "language": "ta",
+          "n_passages": 27,
+          "n_documents": 10,
+          "spearman_rho": 0.3461,
+          "spearman_ci95": [
+            -0.0422,
+            0.6411
+          ],
+          "pearson_r": 0.326,
+          "pairwise_concordance": 0.6653,
+          "concordance_ci95": [
+            0.4766,
+            0.8202
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 3.5773,
+            "2": 3.8664,
+            "3": 4.103,
+            "4": 4.0781
+          }
+        },
+        "genre_only": {
+          "scorer_name": "genre_only",
+          "language": "ta",
+          "status": "n/a (single domain)"
+        },
+        "calibrated": {
+          "scorer_name": "calibrated",
+          "language": "ta",
+          "n_passages": 27,
+          "n_documents": 10,
+          "spearman_rho": 0.4833,
+          "spearman_ci95": [
+            0.1555,
+            0.6991
+          ],
+          "pearson_r": 0.4663,
+          "pairwise_concordance": 0.7143,
+          "concordance_ci95": [
+            0.5766,
+            0.8318
+          ],
+          "mae": 0.7972,
+          "rmse": 0.9431,
+          "qwk": 0.3276,
+          "tier_means": {
+            "1": 2.8881,
+            "2": 2.9047,
+            "3": 3.4923,
+            "4": 3.6256
+          }
+        }
       }
     },
     "te": {
-      "scorer_name": "lolo_zero_shot_transfer",
+      "scorer_name": "calibrated",
       "language": "te",
-      "n_passages": 82,
-      "n_documents": 41,
-      "spearman_rho": 0.7368,
+      "n_passages": 86,
+      "n_documents": 39,
+      "spearman_rho": 0.6736,
       "spearman_ci95": [
-        0.6151,
-        0.8278
+        0.5351,
+        0.7696
       ],
-      "pearson_r": 0.7396,
-      "pairwise_concordance": 0.8394,
+      "pearson_r": 0.7491,
+      "pairwise_concordance": 0.7913,
       "concordance_ci95": [
-        0.7761,
-        0.893
+        0.7263,
+        0.8461
       ],
-      "mae": 1.1097,
-      "rmse": 1.3921,
-      "qwk": 0.4773,
+      "mae": 1.0316,
+      "rmse": 1.299,
+      "qwk": 0.4799,
       "tier_means": {
-        "1": 1.1242,
-        "2": 1.3781,
-        "3": 1.8418,
-        "4": 1.74,
-        "5": 3.0175
+        "1": 1.1327,
+        "2": 1.3537,
+        "3": 1.8293,
+        "4": 1.5578,
+        "5": 3.3883
+      },
+      "parallel_overlap_count": 0,
+      "all_tiers": {
+        "status": "ok",
+        "n_passages": 86,
+        "n_documents": 39,
+        "tiers": {
+          "1": 15,
+          "2": 28,
+          "3": 21,
+          "4": 9,
+          "5": 13
+        },
+        "word_count_only": {
+          "scorer_name": "word_count_only",
+          "language": "te",
+          "n_passages": 86,
+          "n_documents": 39,
+          "spearman_rho": 0.2575,
+          "spearman_ci95": [
+            0.0447,
+            0.4854
+          ],
+          "pearson_r": 0.1994,
+          "pairwise_concordance": 0.6157,
+          "concordance_ci95": [
+            0.5295,
+            0.7141
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 75.8,
+            "2": 88.8571,
+            "3": 114.6667,
+            "4": 149.1111,
+            "5": 81.2308
+          }
+        },
+        "mean_sentence_length": {
+          "scorer_name": "mean_sentence_length",
+          "language": "te",
+          "n_passages": 86,
+          "n_documents": 39,
+          "spearman_rho": 0.6177,
+          "spearman_ci95": [
+            0.4606,
+            0.7623
+          ],
+          "pearson_r": 0.6511,
+          "pairwise_concordance": 0.7767,
+          "concordance_ci95": [
+            0.7065,
+            0.8492
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 5.441,
+            "2": 6.0554,
+            "3": 7.0583,
+            "4": 6.782,
+            "5": 11.963
+          }
+        },
+        "structural_formula": {
+          "scorer_name": "structural_formula",
+          "language": "te",
+          "n_passages": 86,
+          "n_documents": 39,
+          "spearman_rho": 0.6723,
+          "spearman_ci95": [
+            0.5133,
+            0.7871
+          ],
+          "pearson_r": 0.7405,
+          "pairwise_concordance": 0.7981,
+          "concordance_ci95": [
+            0.7276,
+            0.8577
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 3.2293,
+            "2": 3.3943,
+            "3": 3.6356,
+            "4": 3.509,
+            "5": 4.3755
+          }
+        },
+        "genre_only": {
+          "scorer_name": "genre_only",
+          "language": "te",
+          "status": "ok",
+          "n_passages": 86,
+          "n_documents": 39,
+          "spearman_rho": 0.6396,
+          "spearman_ci95": [
+            0.4965,
+            0.7377
+          ],
+          "pairwise_concordance": 0.6666,
+          "concordance_ci95": [
+            0.6025,
+            0.7199
+          ]
+        },
+        "calibrated": {
+          "scorer_name": "calibrated",
+          "language": "te",
+          "n_passages": 86,
+          "n_documents": 39,
+          "spearman_rho": 0.6736,
+          "spearman_ci95": [
+            0.5351,
+            0.7696
+          ],
+          "pearson_r": 0.7491,
+          "pairwise_concordance": 0.7913,
+          "concordance_ci95": [
+            0.7263,
+            0.8461
+          ],
+          "mae": 1.0316,
+          "rmse": 1.299,
+          "qwk": 0.4799,
+          "tier_means": {
+            "1": 1.1327,
+            "2": 1.3537,
+            "3": 1.8293,
+            "4": 1.5578,
+            "5": 3.3883
+          }
+        }
+      },
+      "tiers_1_to_4_only": {
+        "status": "ok",
+        "length_confounded": true,
+        "confound_tag": "length-confounded",
+        "n_passages": 73,
+        "n_documents": 30,
+        "tiers": {
+          "1": 15,
+          "2": 28,
+          "3": 21,
+          "4": 9
+        },
+        "word_count_only": {
+          "scorer_name": "word_count_only",
+          "language": "te",
+          "n_passages": 73,
+          "n_documents": 30,
+          "spearman_rho": 0.5735,
+          "spearman_ci95": [
+            0.3176,
+            0.7116
+          ],
+          "pearson_r": 0.5008,
+          "pairwise_concordance": 0.7633,
+          "concordance_ci95": [
+            0.6498,
+            0.8391
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 75.8,
+            "2": 88.8571,
+            "3": 114.6667,
+            "4": 149.1111
+          }
+        },
+        "mean_sentence_length": {
+          "scorer_name": "mean_sentence_length",
+          "language": "te",
+          "n_passages": 73,
+          "n_documents": 30,
+          "spearman_rho": 0.404,
+          "spearman_ci95": [
+            0.2033,
+            0.5758
+          ],
+          "pearson_r": 0.2838,
+          "pairwise_concordance": 0.6783,
+          "concordance_ci95": [
+            0.5866,
+            0.7668
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 5.441,
+            "2": 6.0554,
+            "3": 7.0583,
+            "4": 6.782
+          }
+        },
+        "structural_formula": {
+          "scorer_name": "structural_formula",
+          "language": "te",
+          "n_passages": 73,
+          "n_documents": 30,
+          "spearman_rho": 0.464,
+          "spearman_ci95": [
+            0.2971,
+            0.6219
+          ],
+          "pearson_r": 0.4178,
+          "pairwise_concordance": 0.6998,
+          "concordance_ci95": [
+            0.6319,
+            0.7704
+          ],
+          "mae": null,
+          "rmse": null,
+          "qwk": null,
+          "tier_means": {
+            "1": 3.2293,
+            "2": 3.3943,
+            "3": 3.6356,
+            "4": 3.509
+          }
+        },
+        "genre_only": {
+          "scorer_name": "genre_only",
+          "language": "te",
+          "status": "n/a (single domain)"
+        },
+        "calibrated": {
+          "scorer_name": "calibrated",
+          "language": "te",
+          "n_passages": 73,
+          "n_documents": 30,
+          "spearman_rho": 0.461,
+          "spearman_ci95": [
+            0.3076,
+            0.5962
+          ],
+          "pearson_r": 0.4077,
+          "pairwise_concordance": 0.6896,
+          "concordance_ci95": [
+            0.6215,
+            0.7538
+          ],
+          "mae": 0.9283,
+          "rmse": 1.2187,
+          "qwk": 0.1914,
+          "tier_means": {
+            "1": 1.1327,
+            "2": 1.3537,
+            "3": 1.8293,
+            "4": 1.5578
+          }
+        }
       }
     }
   },
@@ -1622,56 +4930,56 @@
     "parallel_groups": 206,
     "pb_parallel_groups": 133,
     "wp_parallel_groups": 73,
-    "mean_cross_lang_std": 0.3072,
+    "mean_cross_lang_std": 0.3073,
     "pb_cross_lang_std": 0.2782,
-    "wp_cross_lang_std": 0.3602,
-    "mean_pairwise_lang_rho": 0.8063,
+    "wp_cross_lang_std": 0.3604,
+    "mean_pairwise_lang_rho": 0.8038,
     "pair_correlations": {
-      "bn-gu": 0.8474,
-      "bn-hi": 0.8326,
-      "bn-kn": 0.8381,
-      "bn-ml": 0.5782,
-      "bn-mr": 0.8543,
-      "bn-or": 0.9048,
-      "bn-pa": 0.7942,
-      "bn-ta": 0.7366,
-      "bn-te": 0.8487,
-      "gu-hi": 0.8786,
+      "bn-gu": 0.8418,
+      "bn-hi": 0.8339,
+      "bn-kn": 0.8355,
+      "bn-ml": 0.6189,
+      "bn-mr": 0.8508,
+      "bn-or": 0.9012,
+      "bn-pa": 0.7905,
+      "bn-ta": 0.7192,
+      "bn-te": 0.8443,
+      "gu-hi": 0.879,
       "gu-kn": 0.8626,
       "gu-ml": 0.342,
       "gu-mr": 0.9036,
-      "gu-or": 0.8624,
+      "gu-or": 0.8551,
       "gu-pa": 0.8136,
-      "gu-ta": 0.7482,
+      "gu-ta": 0.737,
       "gu-te": 0.8529,
-      "hi-kn": 0.8744,
+      "hi-kn": 0.8739,
       "hi-ml": 0.8383,
-      "hi-mr": 0.8926,
+      "hi-mr": 0.8925,
       "hi-or": 0.8325,
-      "hi-pa": 0.816,
-      "hi-ta": 0.8396,
-      "hi-te": 0.8253,
-      "kn-ml": 0.8027,
-      "kn-mr": 0.8838,
-      "kn-or": 0.8064,
-      "kn-pa": 0.8145,
-      "kn-ta": 0.8854,
-      "kn-te": 0.8902,
-      "ml-mr": 0.7461,
-      "ml-or": 0.7858,
+      "hi-pa": 0.8163,
+      "hi-ta": 0.8261,
+      "hi-te": 0.8254,
+      "kn-ml": 0.8031,
+      "kn-mr": 0.8837,
+      "kn-or": 0.8059,
+      "kn-pa": 0.8147,
+      "kn-ta": 0.8811,
+      "kn-te": 0.8912,
+      "ml-mr": 0.7407,
+      "ml-or": 0.8078,
       "ml-pa": 0.579,
-      "ml-ta": 0.7187,
+      "ml-ta": 0.6588,
       "ml-te": 0.7681,
-      "mr-or": 0.8673,
+      "mr-or": 0.8661,
       "mr-pa": 0.8086,
-      "mr-ta": 0.8588,
-      "mr-te": 0.8719,
-      "or-pa": 0.8594,
-      "or-ta": 0.8545,
-      "or-te": 0.8227,
-      "pa-ta": 0.5624,
+      "mr-ta": 0.8578,
+      "mr-te": 0.872,
+      "or-pa": 0.8519,
+      "or-ta": 0.8609,
+      "or-te": 0.8213,
+      "pa-ta": 0.5214,
       "pa-te": 0.8272,
-      "ta-te": 0.8513
+      "ta-te": 0.8644
     }
   },
   "sample_disagreements": {

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use the LipiGrade (IndicRead) code, split corpora, rating protocol, or baseline suite, please cite this repository."
+title: "LipiGrade (IndicRead): Open-Licensed Readability Benchmark Resource, Rating Protocol, and Baseline Suite for 10 Indian Languages"
+version: "0.1.0"
+date-released: "2026-12-30"
+license: MIT
+repository-code: "https://github.com/Dewolf1/LipiGrade"
+authors:
+  - family-names: "Adeeb"
+    given-names: "Mohd"
+    email: "codewithdewolf@gmail.com"
+  - name: "IndicRead Contributors"
+keywords:
+  - readability
+  - indian-languages
+  - indic-nlp
+  - benchmark-dataset
+  - length-confound
+  - genre-confound
+  - human-evaluation-protocol
+abstract: >-
+  LipiGrade (IndicRead) is an open-licensed readability resource, blind human-rating protocol,
+  and baseline suite across 10 Indian languages (bn, gu, hi, kn, ml, mr, or, pa, ta, te)
+  and 8 Brahmi scripts, split strictly by upstream license into CC BY 4.0 StoryWeaver
+  files (1,729 main + 40 holdout) and CC BY-SA 4.0 Wikipedia files (745 main + 272 holdout).
+  MIT applies to code only (src/, scripts/, tests/). All 10 languages are currently
+  unvalidated against human reading judgments, tiers serve strictly as coarse proxies
+  rather than school grades, and length-controlled evaluation shows no detectable
+  difference between calibrated weights and simple structural baselines at current sample size.

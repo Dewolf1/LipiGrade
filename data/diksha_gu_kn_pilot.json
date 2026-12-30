@@ -1,0 +1,1699 @@
+{
+  "note": "Inspection-only 30-item pilot per language (gu, kn). No OCR, no bulk download, no ingestion.",
+  "gu": {
+    "language": "gu",
+    "medium": "Gujarati",
+    "sampled_count": 30,
+    "api_license_counts": {
+      "CC BY 4.0": 30
+    },
+    "pdf_class_counts": {
+      "scanned": 29,
+      "legacy-font": 1
+    },
+    "unicode_extraction_success_rate": 0.0,
+    "any_text_extraction_rate": 0.0333,
+    "mismatch_counts": {
+      "unreadable_scanned": 29,
+      "no_copyright_notice_found_in_sampled_pages": 1
+    },
+    "records": [
+      {
+        "index": 1,
+        "identifier": "do_3131227406251130881805",
+        "name": "જીવનનું જાળું",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 3"
+        ],
+        "subject": [
+          "Environmental Studies"
+        ],
+        "pages": 3,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Gujarat",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_3131227406251130881805/pryaaavrnn-dhornn-3-prkrnn-24-jiivnnun-jaallun.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 2,
+        "identifier": "do_31329683990509158414368",
+        "name": "પ્રકરણ ૭ - આમ પણ હોય?",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 2"
+        ],
+        "subject": [
+          "Gujarati"
+        ],
+        "pages": 12,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Gujarat",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_31329683990509158414368/artifact/do_31329683990509158414368_1623149403035_do_431329683823074508811152_1623149247468_guj-std-2_7.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 3,
+        "identifier": "do_31329671948017664014090",
+        "name": "પ્રકરણ ૩ - તમે કેટલું ઊંચકી શકો?",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 2"
+        ],
+        "subject": [
+          "Mathematics"
+        ],
+        "pages": 6,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Gujarat",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_31329671948017664014090/artifact/do_31329671948017664014090_1623134702446_do_43132960749721763841730_1623056044221_math-std-2_3.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 4,
+        "identifier": "do_31310853467825766414209",
+        "name": "આપણો ખોરાક",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 3"
+        ],
+        "subject": [
+          "Environmental Studies"
+        ],
+        "pages": 4,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Gujarat",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_31310853467825766414209/dhornn-3-prkrnn-14-pryaaavrnn-aapnno-khoraak.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 5,
+        "identifier": "do_313292606570192896139487",
+        "name": "પ્રકરણ ૧ - શાળા તત્પરતા : ૨",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 1"
+        ],
+        "subject": [
+          "Gujarati"
+        ],
+        "pages": 14,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Gujarat",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_313292606570192896139487/artifact/do_313292606570192896139487_1622632639885_do_4313292601789718528117701_1622632074559_std.-1-guj_2.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 6,
+        "identifier": "do_313292606169276416139475",
+        "name": "પ્રકરણ ૩ - સરવાળા",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 1"
+        ],
+        "subject": [
+          "Mathematics"
+        ],
+        "pages": 10,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Gujarat",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_313292606169276416139475/artifact/do_313292606169276416139475_1622632589673_do_4313292604844843008115556_1622632456414_math-std-1_3.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 7,
+        "identifier": "do_3131226019244769281727",
+        "name": "Here We are Dancing",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 4"
+        ],
+        "subject": [
+          "English"
+        ],
+        "pages": 10,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Gujarat",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_3131226019244769281727/english-std.4-chapter-5-here-we-are-dancing.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 8,
+        "identifier": "do_431353099242284646413188",
+        "name": "5. ધોયો અને ખાધો",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 5"
+        ],
+        "subject": [
+          "Gujarati"
+        ],
+        "pages": 21,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "GCERT",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_431353099242284646413188/artifact/std-5_kekarav-gujarati-1-language-l-5-cutted.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 9,
+        "identifier": "do_3131239833434849281102",
+        "name": "खरगोश और हाथी",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 5"
+        ],
+        "subject": [
+          "Hindi"
+        ],
+        "pages": 6,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Gujarat",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_3131239833434849281102/hindii-kkssaa-5-iikaaii-15-khrgosh-aur-haathii.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 10,
+        "identifier": "do_31326718549072281613627",
+        "name": "EVS Std. 3 - pg. 76,77",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 4"
+        ],
+        "subject": [
+          "Mathematics",
+          "Environmental Studies"
+        ],
+        "pages": 2,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "GCERT, 2021",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_31326718549072281613627/artifact/evs-std.-3-pg.-7677.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 11,
+        "identifier": "do_31310857156286873613183",
+        "name": "I am Learning English",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 5"
+        ],
+        "subject": [
+          "English"
+        ],
+        "pages": 12,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Gujarat",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_31310857156286873613183/englis-std.5-unit-4-i-am-learning-english.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 12,
+        "identifier": "do_431353099242289561613193",
+        "name": "10. ડુંગરનો ભેરુ",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 5"
+        ],
+        "subject": [
+          "Gujarati"
+        ],
+        "pages": 14,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "GCERT",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_431353099242289561613193/artifact/std-5_kekarav-gujarati-1-language-l-10-cutted.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 13,
+        "identifier": "do_431385735920318054416915",
+        "name": "7 ગોળાફેંક",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 8"
+        ],
+        "subject": [
+          "Allround Education"
+        ],
+        "pages": 6,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "GCERT 2023",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_431385735920318054416915/artifact/7-gollaaphenk.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 14,
+        "identifier": "do_3131098702350417921276",
+        "name": "In Future...",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 6"
+        ],
+        "subject": [
+          "English"
+        ],
+        "pages": 10,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Gujarat",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_3131098702350417921276/english-std.6-unit-3-in-future....pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 15,
+        "identifier": "do_43137935775295569921169",
+        "name": "4. અંતરીક્ષમાં સંતાકૂકડી",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 6"
+        ],
+        "subject": [
+          "Gujarati"
+        ],
+        "pages": 18,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "GCERT 2023",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_43137935775295569921169/artifact/4.-antriikssmaan-sntaakuukddii.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 16,
+        "identifier": "do_31326718668150374413680",
+        "name": "EVS Std. 5 - pg. 143,144,145",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 6"
+        ],
+        "subject": [
+          "Mathematics",
+          "Science",
+          "Social Science"
+        ],
+        "pages": 3,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "GCERT, 2021",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_31326718668150374413680/artifact/evs-std.-5-pg.-143144145.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 17,
+        "identifier": "do_431385736351515443216919",
+        "name": "14 પ્રાથમિક સારવાર",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 8"
+        ],
+        "subject": [
+          "Allround Education"
+        ],
+        "pages": 3,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "GCERT 2023",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_431385736351515443216919/artifact/14-praathmik-saarvaar.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 18,
+        "identifier": "do_31312407034215628811246",
+        "name": "Let's Read More",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 6"
+        ],
+        "subject": [
+          "English"
+        ],
+        "pages": 2,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Gujarat",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_31312407034215628811246/english-std.6-lets-read-more.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 19,
+        "identifier": "do_431370880435583385619937",
+        "name": "13. ઇન્ટરનેટનો પરિચય",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 9"
+        ],
+        "subject": [
+          "Computer"
+        ],
+        "pages": 24,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "GSEB",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_431370880435583385619937/artifact/13_-.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 20,
+        "identifier": "do_4313708755719659520111144",
+        "name": "1. ચિત્રકલાનાં સાધનોની ઓળખ અને તેનો ઉપયોગ",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 9"
+        ],
+        "subject": [
+          "Drawing"
+        ],
+        "pages": 5,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "GSEB",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_4313708755719659520111144/artifact/1_-.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 21,
+        "identifier": "do_31320754462556979218748",
+        "name": "1. CHEETAHS TEARS",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 9"
+        ],
+        "subject": [
+          "English"
+        ],
+        "pages": 14,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Gujarat",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_31320754462556979218748/artifact/verified_std-9-english-se.-lang-7-20.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 22,
+        "identifier": "do_4313709423851257856110101",
+        "name": "10. પારખું",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 9"
+        ],
+        "subject": [
+          "Gujarati"
+        ],
+        "pages": 9,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "GSEB",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 153,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.824,
+          "latin_alpha_ratio": 0.176
+        },
+        "mismatch_status": "no_copyright_notice_found_in_sampled_pages",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_4313709423851257856110101/artifact/10_-.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 23,
+        "identifier": "do_4313709400781676544110007",
+        "name": "01. प्रभुजी तुम चंदन हम पानी",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 10"
+        ],
+        "subject": [
+          "Hindi"
+        ],
+        "pages": 1,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "GSEB",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_4313709400781676544110007/artifact/01_-.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 24,
+        "identifier": "do_431370878559837388819917",
+        "name": "10. તાલ-ત્રિતાલનું વાદન",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 9"
+        ],
+        "subject": [
+          "Music"
+        ],
+        "pages": 2,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "GSEB",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_431370878559837388819917/artifact/10_-.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 25,
+        "identifier": "do_4313709487861383168110278",
+        "name": "1. મલ્ટિમીડીયાનો પરિચય",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 11"
+        ],
+        "subject": [
+          "Computer"
+        ],
+        "pages": 19,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "GSEB",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_4313709487861383168110278/artifact/1_-.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 26,
+        "identifier": "do_4313712170552213504110693",
+        "name": "10. જાવામાં અપવાદરૂપ પરિસ્થિતિનું વ્યવસ્થાપન",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 12"
+        ],
+        "subject": [
+          "Computer Science"
+        ],
+        "pages": 17,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "GSEB",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_4313712170552213504110693/artifact/10_-.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 27,
+        "identifier": "do_4313709471665152000110432",
+        "name": "1. મધ્યયુગથી અર્વાચીન યુગ સુધીના ચિત્રકલાનો વિકાસ",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 12"
+        ],
+        "subject": [
+          "Drawing"
+        ],
+        "pages": 9,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "GSEB",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_4313709471665152000110432/artifact/1_-.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 28,
+        "identifier": "do_4313710050023006208111491",
+        "name": "10. પવન",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 11"
+        ],
+        "subject": [
+          "Geography"
+        ],
+        "pages": 12,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "GSEB",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_4313710050023006208111491/artifact/10_-.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 29,
+        "identifier": "do_4313709413735153664110199",
+        "name": "1. ક્રોધી સ્વભાવને",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 12"
+        ],
+        "subject": [
+          "Gujarati"
+        ],
+        "pages": 2,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "GSEB",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_4313709413735153664110199/artifact/1_-.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 30,
+        "identifier": "do_4313709419001110528111324",
+        "name": "08. घर",
+        "board": "State (Gujarat)",
+        "gradeLevel": [
+          "Class 12"
+        ],
+        "subject": [
+          "Hindi"
+        ],
+        "pages": 4,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "GSEB",
+        "pdf_class": "scanned",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 0,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0
+        },
+        "mismatch_status": "unreadable_scanned",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_4313709419001110528111324/artifact/08_-.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      }
+    ]
+  },
+  "kn": {
+    "language": "kn",
+    "medium": "Kannada",
+    "sampled_count": 30,
+    "api_license_counts": {
+      "CC BY 4.0": 29,
+      "CC BY-NC-ND 4.0": 1
+    },
+    "pdf_class_counts": {
+      "legacy-font": 30
+    },
+    "unicode_extraction_success_rate": 0.0,
+    "any_text_extraction_rate": 1.0,
+    "mismatch_counts": {
+      "mismatch_restrictive_notice_in_pdf": 13,
+      "unconfirmed_institutional_notice_no_explicit_cc": 16,
+      "no_copyright_notice_found_in_sampled_pages": 1
+    },
+    "records": [
+      {
+        "index": 1,
+        "identifier": "do_3131106381939507201648",
+        "name": "2nd Class English PDF text book",
+        "board": "State (Telangana)",
+        "gradeLevel": [
+          "Class 2"
+        ],
+        "subject": [
+          "English"
+        ],
+        "pages": 114,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Telangana State",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 48548,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0,
+          "latin_alpha_ratio": 0.813
+        },
+        "mismatch_status": "mismatch_restrictive_notice_in_pdf",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_3131106381939507201648/2nd-class-english-2020-21.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 2,
+        "identifier": "do_3131134048678051841132",
+        "name": "3rd Class Environmental Science KM PDF Text Book",
+        "board": "State (Telangana)",
+        "gradeLevel": [
+          "Class 3"
+        ],
+        "subject": [
+          "Environmental Science"
+        ],
+        "pages": 154,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Telangana State",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 161398,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.664,
+          "latin_alpha_ratio": 0.274
+        },
+        "mismatch_status": "mismatch_restrictive_notice_in_pdf",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_3131134048678051841132/iii-evs-km-2020-21.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 3,
+        "identifier": "do_431346177057787084814248",
+        "name": "ಚಿತ್ರ ಗುರುತಿಸಿ",
+        "board": "State (Karnataka)",
+        "gradeLevel": [
+          "Class 1"
+        ],
+        "subject": [
+          "II Language Kannada"
+        ],
+        "pages": 12,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "2022",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 453,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.227,
+          "latin_alpha_ratio": 0.733
+        },
+        "mismatch_status": "unconfirmed_institutional_notice_no_explicit_cc",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_431346177057787084814248/artifact/1.-chita-gurutisi.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 4,
+        "identifier": "do_431354943273971712011948",
+        "name": "ಹೂದೋಟ",
+        "board": "State (Karnataka)",
+        "gradeLevel": [
+          "Class 1"
+        ],
+        "subject": [
+          "Kannada",
+          "I Language Kannada"
+        ],
+        "pages": 4,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "2022",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 1882,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.624,
+          "latin_alpha_ratio": 0.279
+        },
+        "mismatch_status": "unconfirmed_institutional_notice_no_explicit_cc",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_431354943273971712011948/artifact/1st-language-kannada_splitpdf_page28-31.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 5,
+        "identifier": "do_31311343276396544012727",
+        "name": "1st Class Mathematics KM PDF text book",
+        "board": "State (Telangana)",
+        "gradeLevel": [
+          "Class 1"
+        ],
+        "subject": [
+          "Mathematics"
+        ],
+        "pages": 146,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Telangana State",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 58113,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.697,
+          "latin_alpha_ratio": 0.183
+        },
+        "mismatch_status": "mismatch_restrictive_notice_in_pdf",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_31311343276396544012727/1st-maths-km-2020-21.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 6,
+        "identifier": "do_3131106758679920641897",
+        "name": "3rd Class English PDF Text Book",
+        "board": "State (Telangana)",
+        "gradeLevel": [
+          "Class 3"
+        ],
+        "subject": [
+          "English"
+        ],
+        "pages": 122,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Telangana State",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 62629,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0,
+          "latin_alpha_ratio": 0.796
+        },
+        "mismatch_status": "mismatch_restrictive_notice_in_pdf",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_3131106758679920641897/3rd-class-english-2020-21.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 7,
+        "identifier": "do_3131106514643927041805",
+        "name": "4th Class English PDF Text Book",
+        "board": "State (Telangana)",
+        "gradeLevel": [
+          "Class 4"
+        ],
+        "subject": [
+          "English"
+        ],
+        "pages": 130,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Telangana State",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 94623,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0,
+          "latin_alpha_ratio": 0.821
+        },
+        "mismatch_status": "mismatch_restrictive_notice_in_pdf",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_3131106514643927041805/4th-class-english-2020-21.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 8,
+        "identifier": "do_3131163014084771841809",
+        "name": "5th Class Environmental Science KM PDF Textbook",
+        "board": "State (Telangana)",
+        "gradeLevel": [
+          "Class 5"
+        ],
+        "subject": [
+          "Environmental Science"
+        ],
+        "pages": 194,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Telangana State",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 288733,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.783,
+          "latin_alpha_ratio": 0.16
+        },
+        "mismatch_status": "mismatch_restrictive_notice_in_pdf",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_3131163014084771841809/5th-evs-km-2020-21.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 9,
+        "identifier": "do_4313549465482256384115794",
+        "name": "Lesson 3",
+        "board": "State (Karnataka)",
+        "gradeLevel": [
+          "Class 5"
+        ],
+        "subject": [
+          "I Language Kannada"
+        ],
+        "pages": 8,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "2022",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 6118,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.65,
+          "latin_alpha_ratio": 0.261
+        },
+        "mismatch_status": "unconfirmed_institutional_notice_no_explicit_cc",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_4313549465482256384115794/artifact/5th-language-kannada-01_splitpdf_page26-33.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 10,
+        "identifier": "do_43134313016948490241634",
+        "name": "nanna desha nanna jana",
+        "board": "State (Karnataka)",
+        "gradeLevel": [
+          "Class 5"
+        ],
+        "subject": [
+          "II Language Kannada"
+        ],
+        "pages": 8,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "2021",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 6251,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.564,
+          "latin_alpha_ratio": 0.256
+        },
+        "mismatch_status": "unconfirmed_institutional_notice_no_explicit_cc",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_43134313016948490241634/artifact/1.nana-dhesa-nann-jana.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 11,
+        "identifier": "do_31309583489172275211022",
+        "name": "ಅಪವರ್ತನಗಳು ಮತ್ತು ಅಪವತ್ರ್ಯಗಳು",
+        "board": "State (Karnataka)",
+        "gradeLevel": [
+          "Class 5"
+        ],
+        "subject": [
+          "Mathematics"
+        ],
+        "pages": 10,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "DSERT eContent",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 5817,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.549,
+          "latin_alpha_ratio": 0.248
+        },
+        "mismatch_status": "unconfirmed_institutional_notice_no_explicit_cc",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_31309583489172275211022/apvrtngllu-mttu-apvtrygllu.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 12,
+        "identifier": "do_31311058551156736011241",
+        "name": "5th Class English PDF Textbook",
+        "board": "State (Telangana)",
+        "gradeLevel": [
+          "Class 5"
+        ],
+        "subject": [
+          "English"
+        ],
+        "pages": 146,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Telangana State",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 113071,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0,
+          "latin_alpha_ratio": 0.848
+        },
+        "mismatch_status": "mismatch_restrictive_notice_in_pdf",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_31311058551156736011241/5th-class-english-2020-21.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 13,
+        "identifier": "do_3131134392500469761395",
+        "name": "8th Class Biological Science KM PDF Text Book",
+        "board": "State (Telangana)",
+        "gradeLevel": [
+          "Class 8"
+        ],
+        "subject": [
+          "Biological Science"
+        ],
+        "pages": 202,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Telangana State",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 366950,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.8,
+          "latin_alpha_ratio": 0.135
+        },
+        "mismatch_status": "mismatch_restrictive_notice_in_pdf",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_3131134392500469761395/viii-biology-km-2020-21.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 14,
+        "identifier": "do_314181776231112704123310",
+        "name": "Acids, bases and salts",
+        "board": "State (Andhra Pradesh)",
+        "gradeLevel": [
+          "Class 7"
+        ],
+        "subject": [
+          "Biology"
+        ],
+        "pages": 20,
+        "api_license": "CC BY-NC-ND 4.0",
+        "api_copyright": "APEKX",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 29969,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.001,
+          "latin_alpha_ratio": 0.938
+        },
+        "mismatch_status": "no_copyright_notice_found_in_sampled_pages",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_314181776231112704123310/artifact/jesc1021_1731173856359.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 15,
+        "identifier": "do_31310846072997478413911",
+        "name": "7th Class English PDF Text Book",
+        "board": "State (Telangana)",
+        "gradeLevel": [
+          "Class 7"
+        ],
+        "subject": [
+          "English"
+        ],
+        "pages": 162,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Telangana State",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 207990,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0,
+          "latin_alpha_ratio": 0.913
+        },
+        "mismatch_status": "mismatch_restrictive_notice_in_pdf",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_31310846072997478413911/7th-class-english-2020-21.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 16,
+        "identifier": "do_3131134384860446721143",
+        "name": "7th Class General Science KM PDF Text Book",
+        "board": "State (Telangana)",
+        "gradeLevel": [
+          "Class 7"
+        ],
+        "subject": [
+          "General Science"
+        ],
+        "pages": 202,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Telangana State",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 365224,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.68,
+          "latin_alpha_ratio": 0.275
+        },
+        "mismatch_status": "mismatch_restrictive_notice_in_pdf",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_3131134384860446721143/7th-science-km-2020-21.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 17,
+        "identifier": "do_431346244947443712014338",
+        "name": "AIKAYAGANA",
+        "board": "State (Karnataka)",
+        "gradeLevel": [
+          "Class 6"
+        ],
+        "subject": [
+          "II Language Kannada"
+        ],
+        "pages": 6,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "2022",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 5538,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.583,
+          "latin_alpha_ratio": 0.259
+        },
+        "mismatch_status": "unconfirmed_institutional_notice_no_explicit_cc",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_431346244947443712014338/artifact/10.ayikyete-poem.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 18,
+        "identifier": "do_3131325915937013761588",
+        "name": "Jivandhathri varsha",
+        "board": "State (Karnataka)",
+        "gradeLevel": [
+          "Class 8"
+        ],
+        "subject": [
+          "III Language Hindi"
+        ],
+        "pages": 9,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "DSERT eContent",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 1987,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.073,
+          "latin_alpha_ratio": 0.669
+        },
+        "mismatch_status": "unconfirmed_institutional_notice_no_explicit_cc",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_3131325915937013761588/jivandhathri-varsha.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 19,
+        "identifier": "do_31311340150497280012723",
+        "name": "10th Class Biological Science KM PDF Text Book",
+        "board": "State (Telangana)",
+        "gradeLevel": [
+          "Class 10"
+        ],
+        "subject": [
+          "Biological Science"
+        ],
+        "pages": 258,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Telangana State",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 519163,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.796,
+          "latin_alpha_ratio": 0.147
+        },
+        "mismatch_status": "mismatch_restrictive_notice_in_pdf",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_31311340150497280012723/x-biology-km-2020-21.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 20,
+        "identifier": "do_31310916853252096013267",
+        "name": "9th Class English PDF text book",
+        "board": "State (Telangana)",
+        "gradeLevel": [
+          "Class 9"
+        ],
+        "subject": [
+          "English"
+        ],
+        "pages": 194,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Telangana State",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 234163,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.0,
+          "latin_alpha_ratio": 0.922
+        },
+        "mismatch_status": "mismatch_restrictive_notice_in_pdf",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_31310916853252096013267/9th-class-english-2020-21.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 21,
+        "identifier": "do_313113423827476480137",
+        "name": "9th Class Environmental Education KM PDF text book",
+        "board": "State (Telangana)",
+        "gradeLevel": [
+          "Class 9"
+        ],
+        "subject": [
+          "Environmental Education"
+        ],
+        "pages": 90,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "Telangana State",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 133618,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.812,
+          "latin_alpha_ratio": 0.135
+        },
+        "mismatch_status": "mismatch_restrictive_notice_in_pdf",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_313113423827476480137/ix-ee-km-2020-21.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 22,
+        "identifier": "do_31310811861499904014648",
+        "name": "ಉರಿದ ಬದುಕು (Urida Baduku) Text Book",
+        "board": "State (Karnataka)",
+        "gradeLevel": [
+          "Class 9"
+        ],
+        "subject": [
+          "I Language Kannada"
+        ],
+        "pages": 4,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "DSERT eContent",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 1755,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.667,
+          "latin_alpha_ratio": 0.285
+        },
+        "mismatch_status": "unconfirmed_institutional_notice_no_explicit_cc",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_31310811861499904014648/9th-supplementary-4-urida-baduku.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 23,
+        "identifier": "do_313130487263412224128",
+        "name": "Paryavarn bachao",
+        "board": "State (Karnataka)",
+        "gradeLevel": [
+          "Class 9"
+        ],
+        "subject": [
+          "III Language Hindi"
+        ],
+        "pages": 5,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "DSERT eContent",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 2001,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.077,
+          "latin_alpha_ratio": 0.607
+        },
+        "mismatch_status": "unconfirmed_institutional_notice_no_explicit_cc",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_313130487263412224128/paryavarn-bachao.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 24,
+        "identifier": "do_43134268965673533441265",
+        "name": "lakappinalli ondu raatri",
+        "board": "State (Karnataka)",
+        "gradeLevel": [
+          "Class 10"
+        ],
+        "subject": [
+          "Kannada"
+        ],
+        "pages": 9,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "2021",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 11846,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.664,
+          "latin_alpha_ratio": 0.278
+        },
+        "mismatch_status": "unconfirmed_institutional_notice_no_explicit_cc",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_43134268965673533441265/artifact/1.-lakapinali-ondu-ratri.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 25,
+        "identifier": "do_313284995468288000111253",
+        "name": "Small Business and Entrepreneurship",
+        "board": "State (Karnataka)",
+        "gradeLevel": [
+          "Class 11"
+        ],
+        "subject": [
+          "Business Studies"
+        ],
+        "pages": 27,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "DSERT eContent",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 63159,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.683,
+          "latin_alpha_ratio": 0.289
+        },
+        "mismatch_status": "unconfirmed_institutional_notice_no_explicit_cc",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_313284995468288000111253/artifact/do_313284995468288000111253_1621703548575_chapter-9.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 26,
+        "identifier": "do_31329816386620620816122",
+        "name": "CHAPTER 9: USE OF STATISTICAL TOOLS",
+        "board": "State (Karnataka)",
+        "gradeLevel": [
+          "Class 11"
+        ],
+        "subject": [
+          "Economics"
+        ],
+        "pages": 11,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "PUE 2020",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 16232,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.636,
+          "latin_alpha_ratio": 0.271
+        },
+        "mismatch_status": "unconfirmed_institutional_notice_no_explicit_cc",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_31329816386620620816122/artifact/do_31329816386620620816122_1623311019033_9.-statistics-for-economics-09.07.2019-two-colour-pdf-150-160.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 27,
+        "identifier": "do_313286076113117184113581",
+        "name": "E-TEXTBOOK",
+        "board": "State (Karnataka)",
+        "gradeLevel": [
+          "Class 11"
+        ],
+        "subject": [
+          "Education"
+        ],
+        "pages": 14,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "DSERT eContent",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 34441,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.695,
+          "latin_alpha_ratio": 0.272
+        },
+        "mismatch_status": "unconfirmed_institutional_notice_no_explicit_cc",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_313286076113117184113581/artifact/do_313286076113117184113581_1621835463313_23-edn-kan-88-101.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 28,
+        "identifier": "do_313285664455147520112798",
+        "name": "2nd pu km ch9",
+        "board": "State (Karnataka)",
+        "gradeLevel": [
+          "Class 12"
+        ],
+        "subject": [
+          "Geography"
+        ],
+        "pages": 33,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "2021",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 64547,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.005,
+          "latin_alpha_ratio": 0.118
+        },
+        "mismatch_status": "unconfirmed_institutional_notice_no_explicit_cc",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_313285664455147520112798/artifact/do_313285664455147520112798_1621785212018_2nd-pu-km-ch9.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 29,
+        "identifier": "do_31329659987804160013890",
+        "name": "3. ಸಿಂಧೂ ನಾಗರಿಕತೆ",
+        "board": "State (Karnataka)",
+        "gradeLevel": [
+          "Class 12"
+        ],
+        "subject": [
+          "History"
+        ],
+        "pages": 8,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "2021",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 10558,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.674,
+          "latin_alpha_ratio": 0.283
+        },
+        "mismatch_status": "unconfirmed_institutional_notice_no_explicit_cc",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_31329659987804160013890/artifact/do_31329659987804160013890_1623120102739_3.-sindhu.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      },
+      {
+        "index": 30,
+        "identifier": "do_431328057775094169613477",
+        "name": "I PUC Kannada WorkBook",
+        "board": "State (Karnataka)",
+        "gradeLevel": [
+          "Class 11"
+        ],
+        "subject": [
+          "Kannada Work Book"
+        ],
+        "pages": 112,
+        "api_license": "CC BY 4.0",
+        "api_copyright": "DSERT eContent",
+        "pdf_class": "legacy-font",
+        "unicode_extraction_ok": false,
+        "metrics": {
+          "total_chars": 81165,
+          "target_unicode_chars": 0,
+          "target_ratio": 0.0,
+          "garbled_ratio": 0.444,
+          "latin_alpha_ratio": 0.179
+        },
+        "mismatch_status": "unconfirmed_institutional_notice_no_explicit_cc",
+        "artifact_url": "https://obj.diksha.gov.in/ntp-content-production/content/do_431328057775094169613477/artifact/do_431328057775094169613477_1629309042554_02-1-puc-kannada-workbook-ready-to-print.pdf",
+        "error": null,
+        "copyright_evidence": ""
+      }
+    ]
+  }
+}

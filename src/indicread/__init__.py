@@ -1,4 +1,4 @@
-"""IndicRead: Validated readability benchmark and script-aware scorer for Indian languages."""
+"""IndicRead: Open-licensed readability benchmark resource, human-rating protocol, and baseline suite for Indian languages."""
 
 from indicread.baselines import HindiReadabilityBaseline, SinhaBaseline
 from indicread.dashboard import render_dashboard_html

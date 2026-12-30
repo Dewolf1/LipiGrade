@@ -6,4 +6,9 @@ dist/
 build/
 .pytest_cache/
 .venv/
-
+class_*/
+data/local_textbooks/
+annotations/rated_sheets/
+annotations/*rated*.csv
+annotations/**/*rated*.csv
+annotations/**/*completed*.csv

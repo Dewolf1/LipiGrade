@@ -2,7 +2,7 @@ import tempfile
 from pathlib import Path
 import unittest
 
-from indicread.dataset import assign_grouped_splits, audit_corpus, build_record, load_corpus, save_corpus
+from indicread.dataset import assign_grouped_splits, audit_corpus, audit_corpus_files, build_record, load_corpus, save_corpus
 
 
 class TestDataset(unittest.TestCase):
@@ -88,6 +88,63 @@ class TestDataset(unittest.TestCase):
         joined = "\n".join(report.errors)
         self.assertIn("non-open", joined)
         self.assertIn("Document leakage", joined)
+
+    def test_split_file_audit_catches_mixed_license_and_tracks_wikipedia_fields(self):
+        sw_rec = build_record(
+            record_id="hi-sw-1",
+            language="hi",
+            text="यह एक सरल वाक्य है जिसमें बारह से अधिक हिंदी के शब्द उपस्थित हैं।",
+            difficulty_tier=1,
+            raw_source_level="level_1",
+            label_basis="pratham_reading_level",
+            domain="children_fiction",
+            source_name="StoryWeaver",
+            source_doc_id="sw1",
+            source_title="Story",
+            source_url="https://storyweaver.org.in/stories/1",
+            author="Author",
+            license_name="CC BY 4.0",
+            attribution="Author (CC BY 4.0)",
+            split="train",
+        )
+        wp_rec = build_record(
+            record_id="hi-wp-1",
+            language="hi",
+            text="संवैधानिक लोकतंत्र में पारदर्शिता एवं उत्तरदायित्व अत्यंत आवश्यक सिद्धांत माने जाते हैं।",
+            difficulty_tier=5,
+            raw_source_level="wikipedia_encyclopedic",
+            label_basis="wikimedia_encyclopedic_prose",
+            domain="encyclopedic_informational",
+            source_name="Wikipedia",
+            source_doc_id="wp1",
+            source_title="Article",
+            source_url="https://hi.wikipedia.org/wiki/Test",
+            author="Wikipedia contributors",
+            license_name="CC BY-SA 4.0",
+            attribution="Wikipedia contributors",
+            split="test",
+        )
+        with tempfile.TemporaryDirectory() as tmpdir:
+            sw_p = Path(tmpdir) / "storyweaver.jsonl"
+            wp_p = Path(tmpdir) / "wikipedia.jsonl"
+            save_corpus([sw_rec, wp_rec], sw_p)
+            save_corpus([wp_rec], wp_p)
+            bad_report = audit_corpus_files([sw_p], min_words=8)
+            self.assertFalse(bad_report.passed)
+            self.assertTrue(any("expected 'CC BY 4.0'" in e for e in bad_report.errors))
+
+            save_corpus([sw_rec], sw_p)
+            ok_report = audit_corpus_files([sw_p, wp_p], min_words=8)
+            self.assertTrue(ok_report.passed, msg=ok_report.errors)
+            self.assertEqual(ok_report.wikipedia_audit["missing_title"], [])
+            self.assertEqual(ok_report.wikipedia_audit["missing_url"], [])
+            self.assertEqual(ok_report.wikipedia_audit["missing_revision_id"], ["hi-wp-1"])
+            self.assertEqual(ok_report.wikipedia_audit["missing_page_history_url"], ["hi-wp-1"])
+            self.assertEqual(ok_report.wikipedia_audit["missing_retrieved_at"], ["hi-wp-1"])
+
+            strict_fail = audit_corpus_files([sw_p, wp_p], min_words=8, release=True)
+            self.assertFalse(strict_fail.passed)
+            self.assertTrue(any("missing revision_id" in e for e in strict_fail.errors))
 
 
 if __name__ == "__main__":

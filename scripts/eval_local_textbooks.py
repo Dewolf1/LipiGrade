@@ -24,7 +24,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from indicread.baselines import HindiReadabilityBaseline, LengthOnlyBaseline, SinhaBaseline
+from indicread.baselines import HindiReadabilityBaseline, SinhaBaseline, StructuralFormulaBaseline
 from indicread.eval import pairwise_concordance, pearson_r, spearman_rho
 from indicread.scorer import IndicReadScorer
 from indicread.scripts import SUPPORTED_LANGUAGES, analyze_text
@@ -72,13 +72,16 @@ def main() -> int:
         ("indicread_calibrated", lambda t: scorer.score(t, args.lang).predicted_score),
         ("hindi_readability_hgl", lambda t: HindiReadabilityBaseline().score(t, args.lang).difficulty_score),
         ("sinha_structural", lambda t: SinhaBaseline().score(t, args.lang).difficulty_score),
-        ("length_only", lambda t: LengthOnlyBaseline().score(t, args.lang).difficulty_score),
+        ("structural_formula", lambda t: StructuralFormulaBaseline().score(t, args.lang).difficulty_score),
     ]
 
     y_true = np.array([float(x[0]) for x in items], dtype=np.float64)
     print(f"Evaluated {len(items)} local passages across classes {sorted({x[0] for x in items})}:")
     print(f"{'Scorer':24s} {'Spearman':>9s} {'Pearson':>9s} {'Conc.':>8s}")
     for name, fn in baselines:
+        if name == "hindi_readability_hgl" and args.lang != "hi":
+            print(f"{name:24s} {'not applicable':>9s}")
+            continue
         y_pred = np.array([float(fn(txt)) for _, _, txt in items], dtype=np.float64)
         print(
             f"{name:24s} {spearman_rho(y_true, y_pred):9.3f} "
