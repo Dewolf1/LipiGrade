@@ -115,6 +115,17 @@ def cmd_features(args: argparse.Namespace) -> int:
     return 0
 
 
+class _CorpusError(Exception):
+    """A missing corpus input, distinguished from other missing files."""
+
+
+def _load_corpus_or_exit(paths, *, language=None, split=None):
+    try:
+        return load_corpus(paths, language=language, split=split)
+    except FileNotFoundError as exc:
+        raise _CorpusError(str(exc)) from exc
+
+
 def cmd_audit(args: argparse.Namespace) -> int:
     try:
         report = audit_corpus_files(
@@ -124,13 +135,7 @@ def cmd_audit(args: argparse.Namespace) -> int:
             release=bool(getattr(args, "release", False)),
         )
     except FileNotFoundError as exc:
-        print(
-            f"Corpus error: data not bundled ({exc}); download the split dataset files "
-            "(data/storyweaver.jsonl [CC BY 4.0] and data/wikipedia.jsonl [CC BY-SA 4.0]) "
-            "from https://github.com/Dewolf1/LipiGrade and pass `--corpus <path>...`.",
-            file=sys.stderr,
-        )
-        return 1
+        raise _CorpusError(str(exc)) from exc
     print(f"Total records : {report.total_records}")
     print(f"By language   : {report.languages}")
     print(f"By split      : {report.splits}")
@@ -155,8 +160,8 @@ def cmd_audit(args: argparse.Namespace) -> int:
 
 
 def cmd_train(args: argparse.Namespace) -> int:
-    train_recs = load_corpus(args.corpus, split="train")
-    dev_recs = load_corpus(args.corpus, split="dev")
+    train_recs = _load_corpus_or_exit(args.corpus, split="train")
+    dev_recs = _load_corpus_or_exit(args.corpus, split="dev")
     if not train_recs:
         raise SystemExit("No training records found in corpus.")
     scorer = IndicReadScorer.fit_corpus(train_recs, dev_records=dev_recs)
@@ -172,7 +177,7 @@ def cmd_train(args: argparse.Namespace) -> int:
 
 
 def cmd_eval(args: argparse.Namespace) -> int:
-    records = load_corpus(args.corpus, split=args.split)
+    records = _load_corpus_or_exit(args.corpus, split=args.split)
     if not records:
         raise SystemExit(f"No records found for split={args.split!r}")
     scorer = IndicReadScorer.load(args.weights)
@@ -212,7 +217,7 @@ def cmd_eval(args: argparse.Namespace) -> int:
 
 
 def cmd_inspect_errors(args: argparse.Namespace) -> int:
-    records = load_corpus(args.corpus, language=args.lang, split=args.split)
+    records = _load_corpus_or_exit(args.corpus, language=args.lang, split=args.split)
     scorer = IndicReadScorer.load(args.weights)
     rows = find_disagreements(records, lambda t, l: scorer.score(t, l).predicted_score, limit=args.limit)
     for idx, row in enumerate(rows, start=1):
@@ -226,7 +231,7 @@ def cmd_inspect_errors(args: argparse.Namespace) -> int:
 
 def cmd_export_blind_sheet(args: argparse.Namespace) -> int:
     """Export a stratified randomized blind CSV worksheet (hiding proxy tiers) for human verification."""
-    records = load_corpus(args.corpus, language=args.lang, split=args.split)
+    records = _load_corpus_or_exit(args.corpus, language=args.lang, split=args.split)
     if not records:
         raise SystemExit("No matching records to export.")
     rng = random.Random(args.seed)
@@ -265,7 +270,7 @@ def cmd_export_blind_sheet(args: argparse.Namespace) -> int:
 
 def cmd_audit_human_sheet(args: argparse.Namespace) -> int:
     """Evaluate human-assigned ratings in a blind CSV against proxy labels and scorers."""
-    by_id = {r.id: r for r in load_corpus(args.corpus)}
+    by_id = {r.id: r for r in _load_corpus_or_exit(args.corpus)}
     human_vals: list[float] = []
     proxy_vals: list[float] = []
     model_vals: list[float] = []
@@ -325,7 +330,7 @@ def cmd_audit_human_sheet(args: argparse.Namespace) -> int:
 
 def cmd_report(args: argparse.Namespace) -> int:
     """Generate a Markdown benchmark summary report from an audited corpus and calibrated weights."""
-    all_recs = load_corpus(args.corpus)
+    all_recs = _load_corpus_or_exit(args.corpus)
     test_recs = [r for r in all_recs if r.split == "test"]
     scorer = IndicReadScorer.load(args.weights)
     baselines = [
@@ -493,7 +498,7 @@ def cmd_batch(args: argparse.Namespace) -> int:
 
 def cmd_cross_lingual(args: argparse.Namespace) -> int:
     """Evaluate score consistency across parallel stories and Wikipedia topics."""
-    records = load_corpus(args.corpus)
+    records = _load_corpus_or_exit(args.corpus)
     scorer = IndicReadScorer.load(args.weights)
     res = evaluate_cross_lingual_parallel(
         records,
@@ -506,7 +511,7 @@ def cmd_cross_lingual(args: argparse.Namespace) -> int:
 
 def cmd_dashboard(args: argparse.Namespace) -> int:
     """Generate a standalone interactive HTML dashboard from corpus + calibration report."""
-    records = load_corpus(args.corpus)
+    records = _load_corpus_or_exit(args.corpus)
     report = json.loads(Path(args.report_json).read_text(encoding="utf-8"))
     out = render_dashboard_html(report, records, args.out)
     print(f"Wrote interactive HTML dashboard to {out}")
@@ -617,7 +622,16 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    return int(args.func(args))
+    try:
+        return int(args.func(args))
+    except _CorpusError as exc:
+        print(
+            f"Corpus error: data not bundled ({exc}); download the split dataset files "
+            "(data/storyweaver.jsonl [CC BY 4.0] and data/wikipedia.jsonl [CC BY-SA 4.0]) "
+            "from https://github.com/Dewolf1/LipiGrade and pass `--corpus <path>...`.",
+            file=sys.stderr,
+        )
+        return 1
 
 
 if __name__ == "__main__":
