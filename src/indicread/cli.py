@@ -142,6 +142,19 @@ def cmd_audit(args: argparse.Namespace) -> int:
         )
     except FileNotFoundError as exc:
         raise _CorpusError(str(exc)) from exc
+    if args.json:
+        payload = {
+            "total_records": report.total_records,
+            "languages": report.languages,
+            "splits": report.splits,
+            "licenses": report.licenses,
+            "wikipedia_audit": report.wikipedia_audit,
+            "errors": report.errors,
+            "warnings": report.warnings,
+            "passed": report.passed,
+        }
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        return 0 if report.passed else 1
     print(f"Total records : {report.total_records}")
     print(f"By language   : {report.languages}")
     print(f"By split      : {report.splits}")
@@ -452,15 +465,40 @@ def cmd_compare(args: argparse.Namespace) -> int:
     rb = scorer.score(text_b, language=args.lang)
     delta = rb.predicted_score - ra.predicted_score
     ease_delta = rb.ease_score - ra.ease_score
-    print(f"Language : {args.lang}")
-    print(f"Passage A: tier={ra.predicted_tier} ({ra.predicted_score:.2f}), ease={ra.ease_score:.1f}, words={int(ra.features['word_count'])}")
-    print(f"Passage B: tier={rb.predicted_tier} ({rb.predicted_score:.2f}), ease={rb.ease_score:.1f}, words={int(rb.features['word_count'])}")
-    print(f"Delta B-A: score={delta:+.2f}, ease={ease_delta:+.1f}")
     diffs = sorted(
         ((k, rb.contributions[k] - ra.contributions[k]) for k in ra.contributions if k in rb.contributions),
         key=lambda kv: abs(kv[1]),
         reverse=True,
     )[:5]
+    if args.json:
+        def passage(result):
+            return {
+                "predicted_score": result.predicted_score,
+                "predicted_tier": result.predicted_tier,
+                "ease_score": result.ease_score,
+                "word_count": int(result.features["word_count"]),
+            }
+
+        payload = {
+            "passage_a": passage(ra),
+            "passage_b": passage(rb),
+            "delta": {"score": delta, "ease": ease_delta},
+            "top_drivers": [
+                {
+                    "feature": k,
+                    "contribution_delta": dv,
+                    "value_a": ra.features[k],
+                    "value_b": rb.features[k],
+                }
+                for k, dv in diffs
+            ],
+        }
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        return 0
+    print(f"Language : {args.lang}")
+    print(f"Passage A: tier={ra.predicted_tier} ({ra.predicted_score:.2f}), ease={ra.ease_score:.1f}, words={int(ra.features['word_count'])}")
+    print(f"Passage B: tier={rb.predicted_tier} ({rb.predicted_score:.2f}), ease={rb.ease_score:.1f}, words={int(rb.features['word_count'])}")
+    print(f"Delta B-A: score={delta:+.2f}, ease={ease_delta:+.1f}")
     print("Top drivers of difference (B vs A):")
     for k, dv in diffs:
         print(f"  {k:30s} {dv:+.3f} (A={ra.features[k]:.3f} -> B={rb.features[k]:.3f})")
@@ -583,6 +621,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_audit.add_argument("--min-words", type=int, default=12)
     p_audit.add_argument("--min-purity", type=float, default=0.80)
     p_audit.add_argument("--release", action="store_true", help="Strict release gate: missing attribution/revision metadata fails as errors")
+    p_audit.add_argument("--json", action="store_true", help="Print the audit report as JSON")
     p_audit.set_defaults(func=cmd_audit)
 
     p_train = sub.add_parser("train", help="Fit calibrated per-language ridge models on train/dev splits")
@@ -634,6 +673,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_cmp.add_argument("--file-a", default=None)
     p_cmp.add_argument("--file-b", default=None)
     p_cmp.add_argument("--weights", default=None)
+    p_cmp.add_argument("--json", action="store_true", help="Print the passage comparison as JSON")
     p_cmp.set_defaults(func=cmd_compare)
 
     p_batch = sub.add_parser("batch", help="Batch-score a JSONL or UTF-8 line-delimited text file")
