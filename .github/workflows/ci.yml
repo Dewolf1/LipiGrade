@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install test and build dependencies
+        run: python3 -m pip install "numpy>=1.24" "setuptools>=68.0" wheel
+      - name: Run unit tests
+        run: PYTHONPATH=src python3 -m unittest discover -s tests -v
+      - name: Audit release corpora
+        run: PYTHONPATH=src python3 -m indicread.cli audit --release
+      - name: Audit fresh holdout corpora
+        run: PYTHONPATH=src python3 -m indicread.cli audit --release --corpus data/fresh_holdout_storyweaver.jsonl data/fresh_holdout_wikipedia.jsonl
+      - name: Build wheel
+        run: python3 -m pip wheel --no-build-isolation --no-deps . -w dist
+      - name: Smoke-test the installed wheel
+        run: |
+          python3 -m venv "$RUNNER_TEMP/indicread-smoke"
+          smoke="$RUNNER_TEMP/indicread-smoke/bin"
+          "$smoke/python" -m pip install dist/*.whl
+          # Run outside the checkout to prove the packaged entry point and models load.
+          corpus="$PWD/data"
+          cd "$(mktemp -d "$RUNNER_TEMP/indicread-check.XXXXXX")"
+          "$smoke/indicread" score --lang hi --text "बिल्ली घर आई। उसने दूध पिया।"
+          # The default audit resolves data paths relative to the working directory.
+          ln -s "$corpus" data
+          "$smoke/indicread" audit --release
+          "$smoke/indicread" audit --release --corpus "$corpus/fresh_holdout_storyweaver.jsonl" "$corpus/fresh_holdout_wikipedia.jsonl"
