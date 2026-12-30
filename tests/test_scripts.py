@@ -29,6 +29,14 @@ class TestScripts(unittest.TestCase):
         self.assertEqual(res.akshara_count, 2)
         self.assertEqual(res.conjunct_count, 1)
 
+    def test_zwnj_preserves_explicit_halant(self):
+        # ZWNJ blocks a ligature: consonant + virama + ZWNJ + consonant
+        # remains a visible coda instead of becoming a conjunct.
+        for word, lang in (("क्‌ष", "hi"), ("ক্‌ষ", "bn")):
+            res = analyze_word(word, SUPPORTED_LANGUAGES[lang])
+            self.assertGreaterEqual(res.coda_virama_count, 1, msg=lang)
+            self.assertEqual(res.conjunct_count, 0, msg=lang)
+
     def test_bengali_khanda_ta_and_conjunct(self):
         res = analyze_word("হঠাৎ", SUPPORTED_LANGUAGES["bn"])
         self.assertGreaterEqual(res.coda_virama_count, 1)
