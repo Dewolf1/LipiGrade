@@ -1,9 +1,22 @@
 import unittest
 
-from indicread.scripts import analyze_text, analyze_word, split_sentences, SUPPORTED_LANGUAGES
+from indicread.scripts import analyze_text, analyze_word, split_sentences, tokenize_words, SUPPORTED_LANGUAGES
 
 
 class TestScripts(unittest.TestCase):
+    def test_unspaced_sentence_boundaries_count_both_words(self):
+        for text in ("घर।वह", "पूल.नदी", "पानी॥नदी", "क्या!?हाँ", "घर। वह"):
+            with self.subTest(text=text):
+                analysis = analyze_text(text, language="hi")
+                self.assertEqual(analysis.word_count, 2)
+                self.assertEqual(analysis.sentence_word_counts, [1, 1])
+
+    def test_tokenize_words_preserves_nonletter_internal_punctuation(self):
+        self.assertEqual(
+            tokenize_words("कक्षा3.14", SUPPORTED_LANGUAGES["hi"]),
+            ["कक्षा3.14"],
+        )
+
     def test_sentence_splitting_danda_and_latin_punct(self):
         text = "रानी स्कूल गई। वह बहुत खुश थी! क्या उसने नए दोस्त बनाए?"
         sents = split_sentences(text)

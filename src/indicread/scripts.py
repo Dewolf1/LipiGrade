@@ -259,7 +259,18 @@ def tokenize_words(text: str, spec: ScriptSpec) -> list[str]:
     """Extract words containing at least one alphabetic letter from the target script."""
     norm = normalize_text(text)
     tokens: list[str] = []
-    for raw in norm.split():
+    def replace_boundary(match: re.Match[str]) -> str:
+        # Indic vowel signs and other combining marks can end a word.
+        if (
+            match.start() > 0
+            and match.end() < len(norm)
+            and unicodedata.category(norm[match.start() - 1])[0] in "LM"
+            and unicodedata.category(norm[match.end()])[0] in "LM"
+        ):
+            return " "
+        return match.group()
+
+    for raw in _SENTENCE_SPLIT_RE.sub(replace_boundary, norm).split():
         cleaned = raw.strip(".,!?;:\"'`()[]{}«»“”‘’—–-…।\u0964\u0965/")
         if not cleaned:
             continue
