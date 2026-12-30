@@ -1,4 +1,6 @@
+from contextlib import redirect_stderr, redirect_stdout
 import csv
+import io
 import json
 from pathlib import Path
 import tempfile
@@ -9,6 +11,34 @@ from indicread.dataset import assign_grouped_splits, build_record, save_corpus
 
 
 class TestCliWorkflow(unittest.TestCase):
+    def test_missing_corpus_returns_actionable_error_for_all_corpus_commands(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            missing = str(Path(tmp) / "missing.jsonl")
+            output = Path(tmp) / "output"
+            commands = [
+                ["audit"],
+                ["train", "--out", str(output)],
+                ["eval", "--json-out", str(output)],
+                ["inspect-errors", "--lang", "hi"],
+                ["export-blind-sheet", "--lang", "hi", "--out", str(output)],
+                ["audit-human-sheet", "--sheet", str(output)],
+                ["report", "--out", str(output)],
+                ["cross-lingual"],
+                ["dashboard", "--out", str(output)],
+            ]
+            for command in commands:
+                with self.subTest(command=command[0]):
+                    stderr, stdout = io.StringIO(), io.StringIO()
+                    with redirect_stderr(stderr), redirect_stdout(stdout):
+                        code = cli_main([*command, "--corpus", missing])
+                    self.assertEqual(code, 1)
+                    self.assertIn("Corpus error: data not bundled", stderr.getvalue())
+                    self.assertIn("missing.jsonl", stderr.getvalue())
+                    self.assertIn("--corpus", stderr.getvalue())
+                    self.assertNotIn("Traceback", stderr.getvalue())
+                    self.assertEqual(stdout.getvalue(), "")
+                    self.assertFalse(output.exists())
+
     def test_end_to_end_audit_train_eval_and_export(self):
         easy_docs = [
             ("d1", "बिल्ली घर आई। उसने दूध पिया। वह सो गई। शाम हो गई।"),
