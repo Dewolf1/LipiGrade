@@ -9,17 +9,19 @@ from typing import Callable, Iterable
 import numpy as np
 
 from indicread.dataset import BenchmarkRecord
-from indicread.scripts import SUPPORTED_LANGUAGES, normalize_text, tokenize_words
+from indicread.scripts import _SENTENCE_SPLIT_RE, SUPPORTED_LANGUAGES, normalize_text, tokenize_words
 
-_SENT_KEEP_RE = re.compile(r"[^।\u0964\u0965.!?\n]+(?:[।\u0964\u0965.!?]+|$)")
 
 
 def split_sentences_preserve(text: str) -> list[str]:
     """Split text into sentences while retaining trailing sentence delimiters."""
     norm = normalize_text(text)
     out: list[str] = []
-    for match in _SENT_KEEP_RE.finditer(norm):
-        sent = match.group(0).strip()
+    start = 0
+    spans = [m.end() for m in _SENTENCE_SPLIT_RE.finditer(norm)] + [len(norm)]
+    for end in spans:
+        sent = norm[start:end].strip()
+        start = end
         if sent and any(ch.isalpha() for ch in sent):
             out.append(sent)
     return out

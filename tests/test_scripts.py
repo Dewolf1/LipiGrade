@@ -107,6 +107,15 @@ class TestScripts(unittest.TestCase):
         with self.assertRaises(ValueError):
             analyze_text("hello", language="xx")
 
+    def test_sentence_split_protects_decimals_and_abbreviations(self):
+        self.assertEqual(len(split_sentences("Pi is 3.14 today. Dr. Rao came, e.g. late. Done.")), 3)
+        self.assertEqual(len(split_sentences("डॉ. शर्मा आए। मूल्य 2.5% है।")), 2)
+
+    def test_preserve_split_matches(self):
+        from indicread.eval import split_sentences_preserve
+        out = split_sentences_preserve("Pi is 3.14 today. Dr. Rao came!")
+        self.assertEqual(out, ["Pi is 3.14 today.", "Dr. Rao came!"])
+
 
 if __name__ == "__main__":
     unittest.main()
