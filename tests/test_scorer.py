@@ -103,7 +103,17 @@ class TestScorer(unittest.TestCase):
         self.assertGreater(explained.sentences[1].predicted_score, explained.sentences[0].predicted_score)
         self.assertTrue(any(w.word == "प्रस्तावना" for w in explained.hardest_words))
 
+class TestInvalidInput(unittest.TestCase):
+    def test_non_indic_text_flagged(self):
+        r = IndicReadScorer().score("Hello world", language="hi")
+        self.assertFalse(r.valid)
+        self.assertIn("script_purity", r.warning)
+
+    def test_hindi_text_valid(self):
+        r = IndicReadScorer().score("बिल्ली आई। दूध पी गई।", language="hi")
+        self.assertTrue(r.valid)
+        self.assertEqual(r.warning, "")
+
 
 if __name__ == "__main__":
     unittest.main()
-

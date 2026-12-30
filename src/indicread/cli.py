@@ -57,6 +57,8 @@ def cmd_score(args: argparse.Namespace) -> int:
             "approx_grade_band": result.approx_grade_band,
             "calibrated": result.calibrated,
             "model_scope": result.model_scope,
+            "valid": result.valid,
+            "warning": result.warning,
             "top_contributions": dict(
                 sorted(result.contributions.items(), key=lambda kv: abs(kv[1]), reverse=True)[:6]
             ),
@@ -87,6 +89,8 @@ def cmd_score(args: argparse.Namespace) -> int:
         print(json.dumps(payload, indent=2, ensure_ascii=False))
         return 0
 
+    if result.warning:
+        print(f"WARNING: {result.warning}", file=sys.stderr)
     mode = f"calibrated ({result.model_scope})" if result.calibrated else "heuristic-fallback"
     print(f"Language      : {result.language}")
     print(f"Mode          : {mode}")

@@ -200,6 +200,14 @@ class TestCliWorkflow(unittest.TestCase):
             self.assertTrue(dash_html.exists())
             self.assertIn("IndicRead Benchmark Dashboard", dash_html.read_text(encoding="utf-8"))
 
+class TestScoreWarning(unittest.TestCase):
+    def test_score_warns_on_non_indic_text(self):
+        import contextlib, io
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            self.assertEqual(cli_main(["score", "--lang", "hi", "--text", "Hello world", "--json"]), 0)
+        self.assertFalse(json.loads(out.getvalue())["valid"])
+
 
 if __name__ == "__main__":
     unittest.main()
