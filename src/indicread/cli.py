@@ -7,7 +7,9 @@ import csv
 import json
 from pathlib import Path
 import random
+import shutil
 import sys
+import tempfile
 
 import numpy as np
 
@@ -461,30 +463,64 @@ def cmd_batch(args: argparse.Namespace) -> int:
     scorer = IndicReadScorer.load(args.weights)
     in_path = Path(args.input)
     out_path = Path(args.out)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
     scores: list[float] = []
     tiers: dict[int, int] = {}
 
-    with in_path.open("r", encoding="utf-8") as fin, out_path.open("w", encoding="utf-8") as fout:
-        for idx, raw_line in enumerate(fin, start=1):
-            stripped = raw_line.strip()
-            if not stripped:
-                continue
-            if in_path.suffix.lower() == ".jsonl":
-                obj = json.loads(stripped)
-                txt = str(obj[args.text_field])
-                lang = str(obj.get("language") or args.lang)
-            else:
-                obj = {"line": idx, "text": stripped}
-                txt = stripped
-                lang = args.lang
-            res = scorer.score(txt, language=lang)
-            obj["indicread_score"] = res.predicted_score
-            obj["indicread_tier"] = res.predicted_tier
-            obj["indicread_ease"] = res.ease_score
-            fout.write(json.dumps(obj, ensure_ascii=False) + "\n")
-            scores.append(res.predicted_score)
-            tiers[res.predicted_tier] = tiers.get(res.predicted_tier, 0) + 1
+    # Stage results on disk so a bad input row cannot truncate an existing
+    # destination, without keeping the entire batch in memory.
+    with tempfile.TemporaryFile(mode="w+", encoding="utf-8") as staged:
+        try:
+            with in_path.open("r", encoding="utf-8") as fin:
+                for idx, raw_line in enumerate(fin, start=1):
+                    stripped = raw_line.strip()
+                    if not stripped:
+                        continue
+                    if in_path.suffix.lower() == ".jsonl":
+                        try:
+                            obj = json.loads(stripped)
+                        except json.JSONDecodeError as exc:
+                            print(f"Batch input line {idx}: invalid JSON ({exc.msg})", file=sys.stderr)
+                            return 1
+                        if not isinstance(obj, dict):
+                            print(f"Batch input line {idx}: expected a JSON object", file=sys.stderr)
+                            return 1
+                        if args.text_field not in obj:
+                            print(f"Batch input line {idx}: missing text field {args.text_field!r}", file=sys.stderr)
+                            return 1
+                        txt = obj[args.text_field]
+                        if not isinstance(txt, str) or not txt.strip():
+                            print(f"Batch input line {idx}: text field {args.text_field!r} must be a non-empty string",
+                                  file=sys.stderr)
+                            return 1
+                        lang = obj.get("language")
+                        if lang is None or lang == "":
+                            lang = args.lang
+                        if not isinstance(lang, str) or lang not in SUPPORTED_LANGUAGES:
+                            print(f"Batch input line {idx}: unsupported language {lang!r}", file=sys.stderr)
+                            return 1
+                    else:
+                        obj = {"line": idx, "text": stripped}
+                        txt = stripped
+                        lang = args.lang
+                    res = scorer.score(txt, language=lang)
+                    obj["indicread_score"] = res.predicted_score
+                    obj["indicread_tier"] = res.predicted_tier
+                    obj["indicread_ease"] = res.ease_score
+                    staged.write(json.dumps(obj, ensure_ascii=False) + "\n")
+                    scores.append(res.predicted_score)
+                    tiers[res.predicted_tier] = tiers.get(res.predicted_tier, 0) + 1
+        except (OSError, UnicodeError) as exc:
+            print(f"Batch input error: {exc}", file=sys.stderr)
+            return 1
+
+        if not scores:
+            print(f"Batch input {in_path}: no passages found", file=sys.stderr)
+            return 1
+
+        staged.seek(0)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        with out_path.open("w", encoding="utf-8") as fout:
+            shutil.copyfileobj(staged, fout)
 
     mean_s = float(np.mean(scores)) if scores else 0.0
     print(f"Scored {len(scores)} passages -> {out_path} (mean_score={mean_s:.3f}, tiers={dict(sorted(tiers.items()))})")

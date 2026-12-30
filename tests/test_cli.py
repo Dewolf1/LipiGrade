@@ -1,4 +1,6 @@
+from contextlib import redirect_stderr, redirect_stdout
 import csv
+import io
 import json
 from pathlib import Path
 import tempfile
@@ -9,6 +11,75 @@ from indicread.dataset import assign_grouped_splits, build_record, save_corpus
 
 
 class TestCliWorkflow(unittest.TestCase):
+    def test_batch_invalid_input_preserves_output(self):
+        valid = json.dumps({"body": "राम घर गया।", "language": "hi"}, ensure_ascii=False)
+        cases = [
+            ("missing-field", valid + '\n\n{"other":"missing"}', "line 3", "body"),
+            ("invalid-language", valid + '\n{"body":"text","language":"xx"}', "line 2", "language"),
+            ("non-object", valid + '\n[]', "line 2", "object"),
+            ("invalid-json", valid + '\n{', "line 2", "JSON"),
+            ("empty-text", valid + '\n{"body":" "}', "line 2", "text"),
+            ("non-text", valid + '\n{"body":null}', "line 2", "text"),
+            ("empty-input", "\n  \n", "no passages", ""),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, output = root / "input.jsonl", root / "output.jsonl"
+            for name, contents, expected, detail in cases:
+                for existing in (True, False):
+                    with self.subTest(case=name, existing=existing):
+                        source.write_text(contents, encoding="utf-8")
+                        if existing:
+                            output.write_bytes(b"previous output\n")
+                        else:
+                            output.unlink(missing_ok=True)
+                        stderr = io.StringIO()
+                        with redirect_stderr(stderr):
+                            rc = cli_main(["batch", "--input", str(source),
+                                           "--out", str(output), "--text-field", "body"])
+                        self.assertNotEqual(rc, 0)
+                        self.assertIn(expected, stderr.getvalue())
+                        self.assertIn(detail, stderr.getvalue())
+                        if existing:
+                            self.assertEqual(output.read_bytes(), b"previous output\n")
+                        else:
+                            self.assertFalse(output.exists())
+
+    def test_batch_unreadable_or_blank_text_preserves_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source, output = Path(tmp) / "input.txt", Path(tmp) / "output.jsonl"
+            for contents in (None, b"\xff", b"\n \n"):
+                with self.subTest(contents=contents):
+                    if contents is not None:
+                        source.write_bytes(contents)
+                    output.write_bytes(b"previous output\n")
+                    stderr = io.StringIO()
+                    with redirect_stderr(stderr):
+                        self.assertNotEqual(cli_main(["batch", "--input", str(source),
+                                                     "--out", str(output)]), 0)
+                    self.assertIn("Batch input", stderr.getvalue())
+                    self.assertEqual(output.read_bytes(), b"previous output\n")
+
+    def test_batch_valid_jsonl_retains_fields_and_language_fallback(self):
+        rows = [
+            {"body": "राम घर गया।", "id": 1},
+            {"body": "বই পড়ি।", "language": "bn", "id": 2},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "input.jsonl"
+            output = Path(tmp) / "output.jsonl"
+            source.write_text("\n".join(json.dumps(row, ensure_ascii=False) for row in rows),
+                              encoding="utf-8")
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(cli_main(["batch", "--input", str(source),
+                                           "--out", str(output), "--text-field", "body"]), 0)
+            results = [json.loads(line) for line in output.read_text(encoding="utf-8").splitlines()]
+            for row, result in zip(rows, results, strict=True):
+                self.assertEqual({k: result[k] for k in row}, row)
+                self.assertIn("indicread_score", result)
+                self.assertIn("indicread_tier", result)
+                self.assertIn("indicread_ease", result)
+
     def test_end_to_end_audit_train_eval_and_export(self):
         easy_docs = [
             ("d1", "बिल्ली घर आई। उसने दूध पिया। वह सो गई। शाम हो गई।"),
