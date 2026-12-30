@@ -260,7 +260,7 @@ def tokenize_words(text: str, spec: ScriptSpec) -> list[str]:
     norm = normalize_text(text)
     tokens: list[str] = []
     for raw in norm.split():
-        cleaned = raw.strip(".,!?;:\"'`()[]{}«»“”‘’—–-…।\u0964\u0965/")
+        cleaned = raw.strip(".,!?;:\"'`()[]{}«»“”‘’—–-…।\u0964\u0965/•·|*\u200b")
         if not cleaned:
             continue
         if any(spec.in_script(ch) and not unicodedata.category(ch).startswith("N") for ch in cleaned):
