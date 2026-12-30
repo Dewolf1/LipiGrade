@@ -12,6 +12,8 @@
 - **Scripts (8):** Bengali, Devanagari, Gujarati, Gurmukhi, Kannada, Malayalam, Odia, Tamil, Telugu *(Devanagari shared by `hi` & `mr`)*.
 - **Repository:** https://github.com/Dewolf1/LipiGrade (Python CLI/package: `indicread`)
 
+> **AI Origin:** This project was made by AI, and the project idea was suggested by AI. The benchmark resource, scorer, evaluation suite, and documentation were built with AI, alongside open-source community contributions.
+
 ---
 
 ## Key Empirical Findings (`v0.1` Baseline)
