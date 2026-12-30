@@ -229,7 +229,9 @@ LANGUAGE_FAMILIES: dict[str, str] = {
     "ml": "dravidian",
 }
 
-_SENTENCE_SPLIT_RE = re.compile(r"[।\u0964\u0965.!?]+")
+# A '.' is not a sentence end between digits (3.14) or after common abbreviations (Dr., e.g., डॉ.).
+_NOT_ABBREV = r"(?<!\bDr)(?<!\bMr)(?<!\bMrs)(?<!\bMs)(?<!\bProf)(?<!\bSt)(?<!\be\.g)(?<!\bi\.e)(?<!\bE\.g)(?<!\bI\.e)(?<!डॉ)"
+_SENTENCE_SPLIT_RE = re.compile(r"[।\u0964\u0965!?]+|" + _NOT_ABBREV + r"\.+(?!\d)(?![A-Za-z]\.)")
 _CLAUSE_PUNCT_RE = re.compile(r"[,;:\-\u2013\u2014()]")
 _ZWJ_ZWNJ_RE = re.compile(r"[\u200C\u200D]")
 
