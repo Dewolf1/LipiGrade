@@ -1,6 +1,12 @@
 import unittest
 
-from indicread.scripts import analyze_text, analyze_word, split_sentences, SUPPORTED_LANGUAGES
+from indicread.scripts import (
+    SUPPORTED_LANGUAGES,
+    analyze_text,
+    analyze_word,
+    split_sentences,
+    tokenize_words,
+)
 
 
 class TestScripts(unittest.TestCase):
@@ -8,6 +14,15 @@ class TestScripts(unittest.TestCase):
         text = "रानी स्कूल गई। वह बहुत खुश थी! क्या उसने नए दोस्त बनाए?"
         sents = split_sentences(text)
         self.assertEqual(len(sents), 3)
+
+    def test_tokenize_words_strips_formatting_at_both_edges(self):
+        text = "•कमल· |**रानी**| \u200b(स्कूल)\u200b • **"
+        self.assertEqual(tokenize_words(text, SUPPORTED_LANGUAGES["hi"]), ["कमल", "रानी", "स्कूल"])
+
+    def test_tokenize_words_preserves_internal_joiners(self):
+        words = ["क्\u200dष", "क्\u200cष"]
+        text = " ".join(f"**{word}**" for word in words)
+        self.assertEqual(tokenize_words(text, SUPPORTED_LANGUAGES["hi"]), words)
 
     def test_devanagari_conjunct_vs_simple(self):
         simple = analyze_word("कमल", SUPPORTED_LANGUAGES["hi"])
