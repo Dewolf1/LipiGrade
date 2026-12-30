@@ -1,0 +1,31 @@
+name: Human-rating volunteer
+description: Offer to help with the blind human-rating protocol.
+title: "[Rating]: "
+labels:
+  - human-rating
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping validate the benchmark. Please do not post personal contact details or copy passages from restricted textbooks here.
+  - type: input
+    id: languages
+    attributes:
+      label: Languages and scripts you can rate
+      placeholder: Marathi (Devanagari), Hindi (Devanagari)
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: Relevant language or rating experience
+      description: Share enough context for the maintainers to match the protocol. No personal identity details are needed.
+    validations:
+      required: true
+  - type: checkboxes
+    id: protocol
+    attributes:
+      label: Protocol acknowledgement
+      options:
+        - label: I have read annotations/RATING_PROTOCOL.md and will keep ratings blind and anonymized.
+          required: true

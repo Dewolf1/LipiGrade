@@ -1,0 +1,31 @@
+name: Linguistic vector review
+description: Review a script-segmentation vector with native-language evidence.
+title: "[Linguistics]: "
+labels:
+  - linguistic-review
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please review only vectors you can evaluate from native-language knowledge or a cited public source. Do not include copyrighted passages.
+  - type: input
+    id: language
+    attributes:
+      label: Language and script
+      placeholder: Hindi (Devanagari)
+    validations:
+      required: true
+  - type: textarea
+    id: vector
+    attributes:
+      label: Vector or word to review
+      description: Give the file path, row, or word and describe the proposed correction.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and reasoning
+      description: Explain the linguistic reasoning and link to a public reference when available.
+    validations:
+      required: true
