@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 import re
-from typing import Callable, Iterable
+from typing import Callable, Hashable, Iterable, Sequence
 
 import numpy as np
 
@@ -140,16 +140,34 @@ def bootstrap_ci(
     metric_fn: Callable[[np.ndarray, np.ndarray], float],
     n_boot: int = 400,
     seed: int = 42,
+    group_ids: Sequence[Hashable] | None = None,
 ) -> tuple[float, float]:
-    """Compute 95% percentile bootstrap confidence interval."""
+    """Compute a 95% percentile bootstrap confidence interval.
+
+    If group_ids is provided, sample the original number of groups with
+    replacement and retain every observation of each sampled group. Sample
+    sizes may vary when groups have unequal sizes. Otherwise resample rows.
+    """
     n = len(y_true)
+    groups: list[np.ndarray] | None = None
+    if group_ids is not None:
+        if len(group_ids) != n:
+            raise ValueError("group_ids must contain one ID per observation")
+        by_group: dict[Hashable, list[int]] = {}
+        for i, group_id in enumerate(group_ids):
+            by_group.setdefault(group_id, []).append(i)
+        groups = [np.array(indices, dtype=int) for indices in by_group.values()]
     if n < 5:
         val = metric_fn(y_true, y_pred)
         return (val, val)
     rng = np.random.default_rng(seed)
     vals: list[float] = []
     for _ in range(n_boot):
-        idx = rng.integers(0, n, size=n)
+        if groups is None:
+            idx = rng.integers(0, n, size=n)
+        else:
+            sampled = rng.integers(0, len(groups), size=len(groups))
+            idx = np.concatenate([groups[i] for i in sampled])
         vals.append(metric_fn(y_true[idx], y_pred[idx]))
     lo, hi = np.percentile(vals, [2.5, 97.5])
     return (round(float(lo), 4), round(float(hi), 4))
@@ -206,13 +224,14 @@ def evaluate_scorer(
 
     y_true = np.array([float(r.difficulty_tier) for r in rec_list], dtype=np.float64)
     y_pred = np.array([float(score_fn(r.text, r.language)) for r in rec_list], dtype=np.float64)
-    n_docs = len({(r.language, r.source_doc_id) for r in rec_list})
+    group_ids = [(r.language, r.source_doc_id) for r in rec_list]
+    n_docs = len(set(group_ids))
 
     rho = spearman_rho(y_true, y_pred)
-    rho_ci = bootstrap_ci(y_true, y_pred, spearman_rho, n_boot=n_boot)
+    rho_ci = bootstrap_ci(y_true, y_pred, spearman_rho, n_boot=n_boot, group_ids=group_ids)
     r_val = pearson_r(y_true, y_pred)
     conc = pairwise_concordance(y_true, y_pred)
-    conc_ci = bootstrap_ci(y_true, y_pred, pairwise_concordance, n_boot=n_boot)
+    conc_ci = bootstrap_ci(y_true, y_pred, pairwise_concordance, n_boot=n_boot, group_ids=group_ids)
 
     mae = rmse = qwk = None
     if compute_tier_errors:

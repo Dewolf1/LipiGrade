@@ -1,10 +1,12 @@
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
 from indicread.cli import main as cli_main
 from indicread.dataset import build_record
 from indicread.eval import (
+    bootstrap_ci,
     evaluate_cross_lingual_parallel,
     evaluate_scorer,
     find_disagreements,
@@ -16,6 +18,48 @@ from indicread.eval import (
 
 
 class TestEval(unittest.TestCase):
+    def test_cluster_bootstrap_resamples_whole_documents(self):
+        values = np.arange(6, dtype=float)
+        groups = ["a", "b", "a", "c", "b", "c"]
+        clusters = [[0, 2], [1, 4], [3, 5]]
+        samples = []
+
+        def metric(yt, yp):
+            np.testing.assert_array_equal(yp, yt + 10)
+            counts = np.bincount(yt.astype(int), minlength=6)
+            for indices in clusters:
+                self.assertEqual(len(set(counts[indices])), 1)
+            samples.append(tuple(yt))
+            return float(np.mean(yt))
+
+        ci = bootstrap_ci(values, values + 10, metric,
+                          n_boot=50, seed=19, group_ids=groups)
+        rng = np.random.default_rng(19)
+        expected = [
+            tuple(values[np.concatenate([clusters[i] for i in rng.integers(0, 3, size=3)])])
+            for _ in range(50)
+        ]
+        self.assertEqual(samples, expected)
+        self.assertEqual(ci, tuple(round(float(v), 4) for v in
+                                   np.percentile([np.mean(s) for s in expected], [2.5, 97.5])))
+
+    def test_cluster_bootstrap_singletons_and_unequal_sizes(self):
+        values = np.arange(6, dtype=float)
+        metric = lambda yt, yp: float(np.mean(yt))
+        self.assertEqual(
+            bootstrap_ci(values, values, metric, n_boot=50),
+            bootstrap_ci(values, values, metric, n_boot=50, group_ids=list(range(6))),
+        )
+        groups = ["a", "a", "a", "a", "b", "c"]
+        lengths = []
+        def record_length(yt, yp):
+            lengths.append(len(yt))
+            return float(np.mean(yt))
+        bootstrap_ci(values, values, record_length, n_boot=100, group_ids=groups)
+        self.assertGreater(len(set(lengths)), 1)
+        with self.assertRaises(ValueError):
+            bootstrap_ci(values, values, metric, group_ids=["a"])
+
     def test_rank_and_kappa_metrics(self):
         yt = np.array([1, 2, 3, 4, 5], dtype=float)
         yp = np.array([1.1, 2.0, 2.9, 4.2, 4.8], dtype=float)
@@ -54,13 +98,17 @@ class TestEval(unittest.TestCase):
             )
             for i in range(1, 7)
         ]
-        metrics = evaluate_scorer(
-            recs,
-            score_fn=lambda t, l: 1.0 if "बिल्ली" in t else 5.0,
-            scorer_name="perfect_toy",
-            language="hi",
-            n_boot=50,
-        )
+        with patch("indicread.eval.bootstrap_ci", wraps=bootstrap_ci) as bootstrap:
+            metrics = evaluate_scorer(
+                recs,
+                score_fn=lambda t, l: 1.0 if "बिल्ली" in t else 5.0,
+                scorer_name="perfect_toy",
+                language="hi",
+                n_boot=50,
+            )
+        self.assertEqual(bootstrap.call_count, 2)
+        for call in bootstrap.call_args_list:
+            self.assertEqual(call.kwargs["group_ids"], [("hi", f"d{i}") for i in range(1, 7)])
         self.assertAlmostEqual(metrics.spearman_rho, 1.0, places=4)
         self.assertAlmostEqual(metrics.pairwise_concordance, 1.0, places=4)
 
