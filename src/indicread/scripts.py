@@ -371,13 +371,10 @@ def analyze_word(word: str, spec: ScriptSpec) -> WordStats:
                         coda_virama_count += 1
                         i += 1
                         break
-            else:
-                if i < n and clean[i] == spec.virama:
-                    has_coda_virama = True
-                    coda_virama_count += 1
-                    i += 1
-                    if i < n and clean[i] in spec.consonants:
-                        conjunct_count += 1
+            elif i < n and clean[i] == spec.virama:
+                has_coda_virama = True
+                coda_virama_count += 1
+                i += 1
 
             is_heavy = cluster_consonants > 1 or has_coda_virama
             while i < n and clean[i] in spec.matras:
