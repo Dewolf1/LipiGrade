@@ -94,7 +94,16 @@ indicread batch --lang mr --input input.txt --out scored.jsonl
 
 # 6. Fit experimental window-matched weights (preserves the bundled model)
 indicread train --fixed-windows --out experimental_weights.json
+
+# 7. Evaluate the primary length-controlled setting
+indicread eval --tiers-1-to-4 --fixed-windows --json-out results.json
 ```
+
+By default, `eval` uses full passages across all tiers. The two filters work
+independently. With `--fixed-windows`, N counts windows, not source documents.
+The output includes `word_count_only` and `mean_sentence_length`. Languages
+with fewer than 20 samples or fewer than three tiers after filtering report
+`insufficient data` instead of metrics in both the table and JSON.
 
 ```python
 from indicread import IndicReadScorer, extract_features

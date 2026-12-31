@@ -15,7 +15,7 @@ import numpy as np
 
 from indicread.baselines import HindiReadabilityBaseline, SinhaBaseline, StructuralFormulaBaseline
 from indicread.dashboard import render_dashboard_html
-from indicread.dataset import DEFAULT_CORPUS_PATHS, audit_corpus_files, load_corpus
+from indicread.dataset import DEFAULT_CORPUS_PATHS, BenchmarkRecord, audit_corpus_files, load_corpus
 from indicread.eval import (
     evaluate_cross_lingual_parallel,
     evaluate_scorer,
@@ -215,12 +215,23 @@ def cmd_train(args: argparse.Namespace) -> int:
     return 0
 
 
+_LENGTH_BASELINES = [
+    ("word_count_only", lambda t, l: extract_features(t, language=l)["word_count"]),
+    ("mean_sentence_length", lambda t, l: extract_features(t, language=l)["avg_sentence_len_words"]),
+]
+
+
+def _has_evaluation_data(records: list[BenchmarkRecord]) -> bool:
+    return len(records) >= 20 and len({r.difficulty_tier for r in records}) >= 3
+
+
 def cmd_eval(args: argparse.Namespace) -> int:
     records = _load_corpus_or_exit(args.corpus, split=args.split)
     if not records:
         raise SystemExit(f"No records found for split={args.split!r}")
     scorer = IndicReadScorer.load(args.weights)
     baselines = [
+        *((name, fn, False) for name, fn in _LENGTH_BASELINES),
         ("indicread_calibrated", lambda t, l: scorer.score(t, l).predicted_score, True),
         ("hindi_readability_hgl", lambda t, l: HindiReadabilityBaseline().score(t, l).difficulty_score, False),
         ("sinha_structural", lambda t, l: SinhaBaseline().score(t, l).difficulty_score, False),
@@ -230,6 +241,13 @@ def cmd_eval(args: argparse.Namespace) -> int:
     langs = [args.lang] if args.lang else sorted({r.language for r in records})
     all_results: list[dict] = []
     for lang in langs:
+        sample = [r for r in records if r.language == lang]
+        if args.tiers_1_to_4:
+            sample = [r for r in sample if 1 <= r.difficulty_tier <= 4]
+        if args.fixed_windows:
+            sample = [w for r in sample for w in extract_fixed_windows(r)]
+        sufficient = _has_evaluation_data(sample)
+        n_docs = len({r.source_doc_id for r in sample})
         print(f"\n=== Language: {lang} (split={args.split}) ===")
         print(f"{'Scorer':24s} {'N':>5s} {'Docs':>5s} {'Spearman':>9s} {'95% CI':>17s} {'Conc.':>7s} {'MAE':>6s} {'QWK':>6s}")
         for name, fn, tier_err in baselines:
@@ -241,7 +259,17 @@ def cmd_eval(args: argparse.Namespace) -> int:
                 })
                 print(f"{name:24s} {'not applicable':>5s}")
                 continue
-            metrics = evaluate_scorer(records, fn, scorer_name=name, language=lang, compute_tier_errors=tier_err)
+            if not sufficient:
+                all_results.append({
+                    "scorer_name": name,
+                    "language": lang,
+                    "n_passages": len(sample),
+                    "n_documents": n_docs,
+                    "status": "insufficient data",
+                })
+                print(f"{name:24s} {len(sample):5d} {n_docs:5d} insufficient data")
+                continue
+            metrics = evaluate_scorer(sample, fn, scorer_name=name, language=lang, compute_tier_errors=tier_err)
             all_results.append(metrics.to_dict())
             ci_str = f"[{metrics.spearman_ci95[0]:.3f}, {metrics.spearman_ci95[1]:.3f}]"
             mae_str = f"{metrics.mae:.3f}" if metrics.mae is not None else "  n/a"
@@ -385,8 +413,7 @@ def cmd_report(args: argparse.Namespace) -> int:
         ("structural_formula", lambda t, l: StructuralFormulaBaseline().score(t, l).difficulty_score, False),
     ]
     win_baselines = [
-        ("word_count_only", lambda t, l: extract_features(t, language=l)["word_count"]),
-        ("mean_sentence_length", lambda t, l: extract_features(t, language=l)["avg_sentence_len_words"]),
+        *_LENGTH_BASELINES,
         ("structural_formula", lambda t, l: StructuralFormulaBaseline().score(t, l).difficulty_score),
         ("sinha_structural", lambda t, l: SinhaBaseline().score(t, l).difficulty_score),
         ("indicread_calibrated", lambda t, l: scorer.score(t, l).predicted_score),
@@ -432,7 +459,7 @@ def cmd_report(args: argparse.Namespace) -> int:
     for lang in sorted({r.language for r in test_recs}):
         win_recs = [w for r in test_recs if r.language == lang and r.difficulty_tier <= 4 for w in extract_fixed_windows(r)]
         n_docs_w = len({(r.language, r.source_doc_id) for r in win_recs})
-        if len(win_recs) < 20 or len({r.difficulty_tier for r in win_recs}) < 3:
+        if not _has_evaluation_data(win_recs):
             lines.append(f"| **{LANGUAGE_NAMES.get(lang, lang)} (`{lang}`)** | {len(win_recs)} ({n_docs_w}) | `all` | insufficient data | — |")
             continue
         for idx, (name, fn) in enumerate(win_baselines):
@@ -452,14 +479,13 @@ def cmd_report(args: argparse.Namespace) -> int:
     for lang in sorted({r.language for r in test_recs}):
         sub_lang = [r for r in test_recs if r.language == lang]
         n_docs_lang = len({(r.language, r.source_doc_id) for r in sub_lang})
-        n_tiers_lang = len({r.difficulty_tier for r in sub_lang})
-        if len(sub_lang) < 20 or n_tiers_lang < 3:
+        if not _has_evaluation_data(sub_lang):
             lines.append(
                 f"| **{LANGUAGE_NAMES.get(lang, lang)} (`{lang}`)** | {len(sub_lang)} ({n_docs_lang}) | `all` | insufficient data | insufficient data | — |"
             )
             continue
         sub_t14 = [r for r in sub_lang if r.difficulty_tier <= 4]
-        t14_ok = len(sub_t14) >= 20 and len({r.difficulty_tier for r in sub_t14}) >= 3
+        t14_ok = _has_evaluation_data(sub_t14)
         for idx, (name, fn, tier_err) in enumerate(baselines):
             lang_cell = f"**{LANGUAGE_NAMES.get(lang, lang)} (`{lang}`)**" if idx == 0 else ""
             if name == "hindi_readability_hgl" and lang != "hi":
@@ -662,6 +688,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_eval.add_argument("--lang", default=None, choices=sorted(SUPPORTED_LANGUAGES))
     p_eval.add_argument("--weights", default=None)
     p_eval.add_argument("--json-out", default=None)
+    p_eval.add_argument("--fixed-windows", action="store_true", help="Evaluate sentence-aligned ~60-word windows instead of full passages")
+    p_eval.add_argument("--tiers-1-to-4", action="store_true", help="Restrict evaluation to tiers 1 through 4")
     p_eval.set_defaults(func=cmd_eval)
 
     p_err = sub.add_parser("inspect-errors", help="Inspect largest proxy-vs-prediction disagreements")
