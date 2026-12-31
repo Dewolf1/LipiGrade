@@ -2,7 +2,10 @@ from contextlib import redirect_stderr, redirect_stdout
 import csv
 import io
 import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -112,6 +115,90 @@ class TestCliWorkflow(unittest.TestCase):
         with redirect_stdout(io.StringIO()) as stdout:
             self.assertEqual(cli_main([*args, "--json"]), expected_code)
         return json.loads(stdout.getvalue())
+
+    def test_features_and_score_file_match_text(self):
+        text = "घर में फूल हैं। बच्चे खेलते हैं।"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "passage.txt"
+            path.write_text(text, encoding="utf-8")
+            for command in ("features", "score"):
+                with self.subTest(command=command):
+                    args = [command, "--lang", "hi"]
+                    if command == "score":
+                        args.append("--json")
+                    outputs = []
+                    for source in (["--file", str(path)], ["--text", text]):
+                        with redirect_stdout(io.StringIO()) as stdout:
+                            self.assertEqual(cli_main([*args, *source]), 0)
+                        outputs.append(json.loads(stdout.getvalue()))
+                    self.assertEqual(outputs[0], outputs[1])
+                    features = outputs[0] if command == "features" else outputs[0]["features"]
+                    self.assertEqual(features["word_count"], 7)
+
+    def test_compare_file_pair_matches_text_pair(self):
+        text_a, text_b = "घर में फूल हैं।", "बारिश हो रही है। बच्चे घर लौटे।"
+        with tempfile.TemporaryDirectory() as tmp:
+            path_a, path_b = Path(tmp) / "a.txt", Path(tmp) / "b.txt"
+            path_a.write_text(text_a, encoding="utf-8")
+            path_b.write_text(text_b, encoding="utf-8")
+            by_file = self.run_json(["compare", "--lang", "hi",
+                                     "--file-a", str(path_a), "--file-b", str(path_b)])
+            by_text = self.run_json(["compare", "--lang", "hi",
+                                     "--text-a", text_a, "--text-b", text_b])
+            self.assertEqual(by_file, by_text)
+            self.assertEqual(by_file["passage_a"]["word_count"], 4)
+            self.assertEqual(by_file["passage_b"]["word_count"], 7)
+
+    def test_cross_lingual_uses_parallel_groups_and_min_langs(self):
+        records = [
+            build_record(
+                record_id=f"synthetic-{lang}", language=lang, text=text,
+                difficulty_tier=1, raw_source_level="level_1",
+                label_basis="pratham_reading_level", domain="children_fiction",
+                source_name="synthetic", source_doc_id=f"synthetic-{lang}",
+                source_title="Synthetic passage", source_url="https://example.org",
+                author="Synthetic fixture", license_name="CC BY 4.0",
+                attribution="Synthetic fixture", parallel_group_id="pb:synthetic",
+            )
+            for lang, text in (("hi", "घर में फूल हैं।"), ("bn", "ঘরে ফুল আছে।"))
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "parallel.jsonl"
+            save_corpus(records, path)
+            for minimum in (2, 3):
+                with self.subTest(min_langs=minimum), redirect_stdout(io.StringIO()) as stdout:
+                    self.assertEqual(cli_main(["cross-lingual", "--corpus", str(path),
+                                               "--min-langs", str(minimum)]), 0)
+                report = json.loads(stdout.getvalue())
+                self.assertEqual(report["parallel_groups"], int(minimum == 2))
+                self.assertGreaterEqual(report["mean_cross_lang_std"], 0.0)
+                self.assertEqual(report["pair_correlations"], {})
+
+    def test_missing_or_invalid_utf8_text_file_exit_status(self):
+        # Test the actual command entry point: main() may raise rather than return.
+        root = Path(__file__).resolve().parents[1]
+        env = dict(os.environ, PYTHONPATH=str(root / "src"))
+        with tempfile.TemporaryDirectory() as tmp:
+            good, missing, corrupt = (Path(tmp) / name for name in ("good.txt", "missing.txt", "bad.txt"))
+            good.write_text("घर में फूल हैं।", encoding="utf-8")
+            corrupt.write_bytes(b"\xff")
+            for path, diagnostic in ((missing, "FileNotFoundError"), (corrupt, "UnicodeDecodeError")):
+                cases = [
+                    ["features", "--file", str(path)],
+                    ["score", "--file", str(path)],
+                    ["compare", "--file-a", str(path), "--file-b", str(good)],
+                    ["compare", "--file-a", str(good), "--file-b", str(path)],
+                ]
+                for args in cases:
+                    with self.subTest(file=path.name, args=args[0:2]):
+                        result = subprocess.run(
+                            [sys.executable, "-m", "indicread.cli", args[0], "--lang", "hi", *args[1:]],
+                            cwd=tmp, env=env, capture_output=True, text=True,
+                            timeout=30,
+                        )
+                        self.assertEqual(result.returncode, 1)
+                        self.assertEqual(result.stdout, "")
+                        self.assertIn(diagnostic, result.stderr)
 
     def test_end_to_end_audit_train_eval_and_export(self):
         easy_docs = [
