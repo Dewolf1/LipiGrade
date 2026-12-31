@@ -7,6 +7,7 @@ from indicread.dataset import build_record
 from indicread.eval import (
     evaluate_cross_lingual_parallel,
     evaluate_scorer,
+    extract_fixed_windows,
     find_disagreements,
     pairwise_concordance,
     pearson_r,
@@ -16,6 +17,55 @@ from indicread.eval import (
 
 
 class TestEval(unittest.TestCase):
+    def test_fixed_windows_respect_bounds(self):
+        def sentence(word, count):
+            return " ".join([word] * count) + "।"
+
+        long = sentence("लंबा", 76)
+        first = sentence("घर", 60)
+        last = sentence("नदी", 60)
+        short = sentence("फूल", 20)
+        near_max = sentence("पेड़", 70)
+        cases = [
+            ("middle", [first, long, last], [first, last], [60, 60]),
+            ("trailing", [first, long], [first], [60]),
+            ("leading", [long, last], [last], [60]),
+            ("long only", [long], [], []),
+            ("short before overflow", [short, near_max], [near_max], [70]),
+            ("short before long", [short, long, last], [last], [60]),
+            ("exact bounds", [sentence("घर", 45), sentence("नदी", 75)],
+             [sentence("घर", 45), sentence("नदी", 75)], [45, 75]),
+            ("combine short sentences", [short, short, short],
+             [" ".join([short, short, short])], [60]),
+        ]
+        for label, sentences, expected_texts, expected_counts in cases:
+            with self.subTest(label=label):
+                rec = build_record(
+                    record_id="hi-window",
+                    language="hi",
+                    text=" ".join(sentences),
+                    difficulty_tier=1,
+                    raw_source_level="test",
+                    label_basis="test",
+                    domain="test",
+                    source_name="test",
+                    source_doc_id="doc",
+                    source_title="Synthetic example",
+                    source_url="https://example.org",
+                    author="test",
+                    license_name="CC BY 4.0",
+                    attribution="test",
+                    split="test",
+                )
+                windows = extract_fixed_windows(rec)
+                self.assertEqual([w.text for w in windows], expected_texts)
+                self.assertEqual([w.word_count for w in windows], expected_counts)
+                self.assertEqual(
+                    [w.id for w in windows],
+                    [f"hi-window#w{i}" for i in range(len(windows))],
+                )
+                self.assertTrue(all(w.source_doc_id == "doc" for w in windows))
+
     def test_rank_and_kappa_metrics(self):
         yt = np.array([1, 2, 3, 4, 5], dtype=float)
         yp = np.array([1.1, 2.0, 2.9, 4.2, 4.8], dtype=float)
