@@ -36,7 +36,7 @@ class HindiReadabilityBaseline:
     and virama-heavy assumptions break down.
     """
 
-    name = "hindi_readability_hrs"
+    name = "hindi_readability_hgl"
 
     def score(self, text: str, language: str = "hi") -> BaselineScore:
         analysis = analyze_text(text, language=language)

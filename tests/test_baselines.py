@@ -4,6 +4,16 @@ from indicread.baselines import HindiReadabilityBaseline, SinhaBaseline, Structu
 
 
 class TestBaselines(unittest.TestCase):
+    def test_hindi_baseline_name_matches_difficulty_metric(self):
+        baseline = HindiReadabilityBaseline()
+        self.assertEqual(baseline.name, "hindi_readability_hgl")
+        for text in ("बिल्ली दूध पीती है।", ""):
+            with self.subTest(text=text):
+                result = baseline.score(text, language="hi")
+                self.assertEqual(result.name, baseline.name)
+                self.assertIn("hrs", result.details)
+                self.assertIn("hgl", result.details)
+
     def test_hindi_readability_formula_ordering(self):
         easy = "बिल्ली दूध पीती है। कुत्ता दौड़ता है।"
         hard = "प्रशासनिक पारदर्शिता एवं संवैधानिक उत्तरदायित्व लोकतांत्रिक व्यवस्था के आधारस्तंभ हैं।"
