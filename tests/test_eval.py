@@ -7,6 +7,7 @@ from indicread.dataset import build_record
 from indicread.eval import (
     evaluate_cross_lingual_parallel,
     evaluate_scorer,
+    extract_fixed_windows,
     find_disagreements,
     pairwise_concordance,
     pearson_r,
@@ -96,6 +97,36 @@ class TestEval(unittest.TestCase):
         res = evaluate_cross_lingual_parallel(recs, score_fn=lambda t, l: 1.5, min_langs=3)
         self.assertEqual(res["parallel_groups"], 1)
         self.assertAlmostEqual(res["mean_cross_lang_std"], 0.0, places=5)
+
+    def test_extract_fixed_windows_enforces_max_words_consistently(self):
+        long_sent = " ".join(["बिल्ली"] * 80) + "।"
+        short_mid = " ".join(["बच्चा"] * 5) + "।"
+        valid_sent = " ".join(["किताब"] * 50) + "।"
+
+        def _rec(rid: str, text: str):
+            return build_record(
+                record_id=rid,
+                language="hi",
+                text=text,
+                difficulty_tier=2,
+                raw_source_level="test",
+                label_basis="test",
+                domain="test",
+                source_name="test",
+                source_doc_id=rid,
+                source_title=rid,
+                source_url="https://example.org",
+                author="test",
+                license_name="CC BY 4.0",
+                attribution="test",
+            )
+
+        # Overlong sentence mid-passage must be skipped just like trailing overlong sentence.
+        mid_wins = extract_fixed_windows(_rec("mid", f"{long_sent} {short_mid} {valid_sent}"))
+        self.assertEqual([w.word_count for w in mid_wins], [55])
+
+        trail_wins = extract_fixed_windows(_rec("trail", f"{valid_sent} {long_sent}"))
+        self.assertEqual([w.word_count for w in trail_wins], [50])
 
     def test_cli_score_smoke(self):
         rc = cli_main(["score", "--lang", "hi", "--text", "बच्चा स्कूल गया। उसने पाठ पढ़ा।"])

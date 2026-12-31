@@ -33,7 +33,12 @@ def extract_fixed_windows(
     min_words: int = 45,
     max_words: int = 75,
 ) -> list[BenchmarkRecord]:
-    """Slice a passage into disjoint ~60-word sentence-aligned window records."""
+    """Slice a passage into disjoint ~60-word sentence-aligned window records.
+
+    Enforces ``min_words <= word_count <= max_words`` consistently for both
+    mid-passage and trailing windows; overlong sentences (``> max_words``)
+    are skipped instead of slipping into the output.
+    """
     spec = SUPPORTED_LANGUAGES[rec.language]
     sents = split_sentences_preserve(rec.text)
     if not sents:
@@ -45,7 +50,8 @@ def extract_fixed_windows(
     for s in sents:
         w = len(tokenize_words(s, spec))
         if cur and cw >= min_words and (cw + w > max_words or abs(cw - target_words) <= abs(cw + w - target_words)):
-            wins.append((" ".join(cur), cw))
+            if cw <= max_words:
+                wins.append((" ".join(cur), cw))
             cur = [s]
             cw = w
         else:
