@@ -197,6 +197,7 @@ class _BloomScope:
     story_page: bool = False
     field: str = ""
     parts: list[str] | None = None
+    in_image: bool = False
 
 
 class _BloomHTML(HTMLParser):
@@ -227,6 +228,7 @@ class _BloomHTML(HTMLParser):
             raise ValueError("duplicate Bloom HTML attribute")
         lang = a.get("lang", parent.lang).lower()
         classes = set(a.get("class", "").lower().split())
+        in_image = parent.in_image or tag in {"figure", "img"} or "bloom-imagecontainer" in classes
         story = parent.story_page
         if "bloom-page" in classes:
             story = not classes.intersection(self._MATTER)
@@ -236,14 +238,18 @@ class _BloomHTML(HTMLParser):
             parts.append(" ")
         if "data-book" in a:
             field, parts = a["data-book"].lower(), []
+            if in_image and field in {"copyright", "originalcopyright"}:
+                field = "imagecopyright"
         elif field == "booktitle" and lang != parent.lang:
             parts = []
         elif not field and story and "bloom-editable" in classes and a.get("lang", "").lower() == self.lang:
             parts = self.body
             parts.append(" ")
+        if "data-copyright" in a:
+            self.fields["imagecopyright" if in_image else "copyright"].append(a["data-copyright"])
         self._record_metadata(tag, a, field)
         if tag not in self._VOID:
-            self.stack.append(_BloomScope(tag, lang, story, field, parts))
+            self.stack.append(_BloomScope(tag, lang, story, field, parts, in_image))
 
     def _record_metadata(self, tag: str, a: dict[str, str], field: str) -> None:
         if tag == "meta" and self.stack[-1].tag in {"head", "html", ""}:
@@ -251,9 +257,6 @@ class _BloomHTML(HTMLParser):
             if name in {"reading-level", "reading_level"}:
                 name = "readinglevel"
             self.fields[name].append(a.get("content", ""))
-        if "data-copyright" in a:
-            key = "imagecopyright" if tag == "img" else "copyright"
-            self.fields[key].append(a["data-copyright"])
         if tag in {"html", "body"} or a.get("id") == "bloomDataDiv":
             for attr, key in (("data-leveledreaderlevel", "readinglevel"),
                               ("data-reading-level", "readinglevel"), ("data-license", "license")):
@@ -266,7 +269,9 @@ class _BloomHTML(HTMLParser):
             elif "license" in a.get("rel", "").lower().split():
                 # A link outside a book license field cannot grant rights on its own.
                 self.fields["licenselink"].append(a["href"])
-            elif field in self.CREDIT_FIELDS or field in {"copyright", "originalcopyright", "publisher"}:
+            elif field in self.CREDIT_FIELDS or field in {
+                "copyright", "originalcopyright", "publisher", "originalpublisher"
+            }:
                 self.fields["creditlink"].append(a["href"])
 
     def handle_data(self, data: str) -> None:
@@ -317,18 +322,24 @@ def parse_bloom_html_book(path: Path, lang: str) -> BloomBook:
             raise ValueError(f"conflicting Bloom {key}")
         return items[0] if items else ""
 
+    by_40 = r"(?i:CC[ _-]BY[ _-]4\.0)|https?://creativecommons\.org/licenses/by/4\.0/?"
     licenses = values(*parser.LICENSE_FIELDS)
     if not licenses or not all(
-        re.fullmatch(r"(?i:CC[ _-]BY[ _-]4\.0)|https?://creativecommons\.org/licenses/by/4\.0/?", value)
+        re.fullmatch(by_40, value)
         for value in licenses + values("licenselink")
     ):
         raise ValueError("Bloom license must be explicit CC BY 4.0")
 
     # Supplemental notices may contradict a valid URL. They never grant a license.
-    notices = " ".join(values("copyright", "originalcopyright", *parser.CREDIT_FIELDS))
-    if values("licensenotes") or re.search(
-        r"\ball rights reserved\b|\bCC[ _-]BY[ _-](?:NC|ND|SA)\b|\bCC0\b|\bpublic domain\b",
-        notices, re.I,
+    notices = values("copyright", "originalcopyright", *parser.CREDIT_FIELDS)
+    # Allow a matching declaration at the end of a notice. Any other license
+    # marker, including one in a credit link, needs manual review.
+    matching = re.compile(r"(?:^|[.,;:(]\s*)(?i:(?:book )?licen[cs]e:?\s+)?(?:" + by_40 + r")[.)]?$")
+    marker = re.compile(
+        r"\ball rights reserved\b|\bpublic domain\b|\bCC(?:0|BY|\b|_)|creative\s*commons|\blicen[cs]e", re.I
+    )
+    if values("licensenotes") or any(
+        marker.search(matching.sub("", value)) for value in notices + values("creditlink")
     ):
         raise ValueError("Bloom notices require review before accepting CC BY 4.0")
 

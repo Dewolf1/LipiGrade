@@ -141,6 +141,50 @@ class TestBloomHtmlBook(unittest.TestCase):
             with self.subTest(notice=notice), self.assertRaisesRegex(ValueError, "CC BY 4.0"):
                 self.parse(self.BOOK.replace("</body>", notice + "</body>"))
 
+    def test_copyright_license_evidence(self):
+        html = self.BOOK.replace("<body ", '<body data-license="CC BY 4.0" ')
+        url = "https://creativecommons.org/licenses/by/4.0/"
+        for good, bad in (("CC BY 4.0", "CC BY 3.0"), (url, url.replace("/by/", "/by-nc/")),
+                          ("CC BY 4.0", "CC BY"), ("CC BY 4.0", "unknown")):
+            with self.subTest(license=bad):
+                template = html.replace("© Example Press", "© X. Book license {}")
+                self.assertEqual(self.parse(template.format(good)).license_type, "CC BY 4.0")
+                with self.assertRaisesRegex(ValueError, "CC BY 4.0"):
+                    self.parse(template.format(bad))
+        for key in ("copyright", "originalCopyright"):
+            with self.subTest(field=key):
+                link = f'<div data-book="{key}"><a href="{url}">© X</a></div>'
+                self.assertEqual(self.parse(html.replace("</body>", link + "</body>")).license_type, "CC BY 4.0")
+                with self.assertRaisesRegex(ValueError, "CC BY 4.0"):
+                    self.parse(html.replace("</body>", link.replace("/by/", "/by-sa/") + "</body>"))
+
+    def test_image_copyright_does_not_supply_book_attribution(self):
+        html = self.BOOK.replace("Written by Test Author", "")
+        for image in ('<div class="bloom-imageContainer" data-copyright="© image only"><img></div>',
+                      '<figure data-copyright="© image only"><img></figure>',
+                      '<figure><span data-copyright="© image only"></span></figure>',
+                      '<figure><span data-book="copyright">© image only</span></figure>',
+                      '<img data-copyright="© image only">'):
+            with self.subTest(image=image):
+                both = html.replace("</body>", image + "</body>")
+                book = self.parse(both)
+                self.assertIn("© Example Press", book.origin_copyright)
+                self.assertIn("© image only", book.origin_copyright)
+                with self.assertRaisesRegex(ValueError, "attribution"):
+                    self.parse(both.replace("© Example Press", ""))
+
+    def test_publisher_origin_never_registers(self):
+        for field in ("publisher", "originalPublisher"):
+            for source in ("Pratham Books", '<a href="https://storyweaver.org.in/">X</a>'):
+                with self.subTest(field=field, source=source):
+                    html = self.BOOK.replace('data-book="publisher">Example Press', f'data-book="{field}">{source}')
+                    book = self.parse(html)
+                    index = DedupeIndex()
+                    results = [index.check_and_register(**book.dedupe_kwargs()) for _ in range(2)]
+                    self.assertEqual([(r.duplicate, r.stage) for r in results],
+                                     [(True, "stage_1_origin_pratham")] * 2)
+                    self.assertEqual(len(index.seen_doc_ids), 0)
+
     def test_missing_or_ambiguous_metadata_and_empty_body(self):
         for level in ("", "0", "5", "Level 2 or 3", "2.5", '2</div><div data-book="readingLevel">3'):
             with self.subTest(level=level), self.assertRaisesRegex(ValueError, "reading_level"):
