@@ -44,6 +44,56 @@ class TestCliWorkflow(unittest.TestCase):
                     self.assertEqual(stdout.getvalue(), "")
                     self.assertFalse(output.exists())
 
+    def test_eval_windows_and_length_baselines(self):
+        sentence = " ".join(["घर"] * 30) + "।"
+        records = [
+            build_record(
+                record_id=str(i), language="hi", text=" ".join([sentence] * 4),
+                difficulty_tier=tier, raw_source_level="test",
+                label_basis="test", domain="children_fiction", source_name="test",
+                source_doc_id=str(i), source_title=str(i),
+                source_url="https://example.org", author="test",
+                license_name="CC BY 4.0", attribution="test", split="test",
+            )
+            for i, tier in enumerate([1, 2, 3] * 3 + [4, 5])
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            corpus = Path(tmp) / "corpus.jsonl"
+            output = Path(tmp) / "results.json"
+            base = ["eval", "--corpus", str(corpus), "--json-out", str(output)]
+
+            def evaluate(sample, *flags):
+                save_corpus(sample, corpus)
+                with redirect_stdout(io.StringIO()) as stdout:
+                    self.assertEqual(cli_main(base + list(flags)), 0)
+                rows = json.loads(output.read_text(encoding="utf-8"))
+                return stdout.getvalue(), {row["scorer_name"]: row for row in rows}
+
+            text, results = evaluate(records, "--fixed-windows", "--tiers-1-to-4")
+            self.assertIn("word_count_only", text)
+            self.assertNotIn("insufficient data", text)
+            words = results["word_count_only"]
+            self.assertEqual((words["n_passages"], words["n_documents"]), (20, 10))
+            self.assertEqual(words["tier_means"], {str(i): 60 for i in range(1, 5)})
+            self.assertEqual(results["mean_sentence_length"]["tier_means"]["1"], 30)
+            self.assertIsNone(words["mae"])
+
+            # Check the sample size and tier requirements independently.
+            two_tiers = [replace(r, difficulty_tier=i % 2 + 1) for i, r in enumerate(records)]
+            for sample, flags, count in [
+                (records, [], 11),
+                (records, ["--tiers-1-to-4"], 10),
+                (two_tiers, ["--fixed-windows"], 22),
+                (records[-1:], ["--tiers-1-to-4"], 0),
+            ]:
+                with self.subTest(count=count):
+                    text, results = evaluate(sample, *flags)
+                    self.assertIn("insufficient data", text)
+                    for row in results.values():
+                        self.assertEqual(row["n_passages"], count)
+                        self.assertEqual(row["status"], "insufficient data")
+                        self.assertNotIn("spearman_rho", row)
+
     def test_inspect_errors_filters_and_windows(self):
         text = " ".join(["घर"] * 60) + "।"
         records = [
