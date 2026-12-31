@@ -74,10 +74,11 @@ class TestScripts(unittest.TestCase):
         self.assertEqual(conj.akshara_count, 3)
 
     def test_tamil_pulli_does_not_inflate_ligature_conjuncts(self):
-        # தமிழ் has word-final pulli (ழ்); அம்மா has geminate ம் + மா
-        tamil_word = analyze_word("தமிழ்", SUPPORTED_LANGUAGES["ta"])
-        self.assertEqual(tamil_word.coda_virama_count, 1)
-        self.assertEqual(tamil_word.conjunct_count, 0)
+        for word, expected_codas in (("தமிழ்", 1), ("அம்மா", 1), ("பள்ளிக்கு", 2)):
+            with self.subTest(word=word):
+                stats = analyze_word(word, SUPPORTED_LANGUAGES["ta"])
+                self.assertEqual(stats.coda_virama_count, expected_codas)
+                self.assertEqual(stats.conjunct_count, 0)
 
         analysis = analyze_text("அம்மா பள்ளிக்கு சென்றார். நான் மகிழ்ச்சியாக இருந்தேன்.", language="ta")
         self.assertEqual(analysis.sentence_count, 2)
