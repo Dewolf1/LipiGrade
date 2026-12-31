@@ -39,6 +39,46 @@ class TestCliWorkflow(unittest.TestCase):
                     self.assertEqual(stdout.getvalue(), "")
                     self.assertFalse(output.exists())
 
+    def test_inspect_errors_filters_and_windows(self):
+        text = " ".join(["घर"] * 60) + "।"
+        records = [
+            build_record(
+                record_id=record_id, language="hi", text=text,
+                difficulty_tier=tier, raw_source_level="test",
+                label_basis="test", domain=domain, source_name="test",
+                source_doc_id=record_id, source_title=record_id,
+                source_url="https://example.org", author="test",
+                license_name="CC BY 4.0", attribution="test", split="test",
+            )
+            for record_id, tier, domain in [
+                ("story-low", 1, "children_fiction"),
+                ("story-high", 5, "children_fiction"),
+                ("nonfiction", 2, "informational"),
+            ]
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            corpus = Path(tmp) / "corpus.jsonl"
+            save_corpus(records, corpus)
+            base = ["inspect-errors", "--lang", "hi", "--corpus", str(corpus)]
+            cases = [
+                ([], ["story-low", "story-high", "nonfiction"], [], False),
+                (["--tiers-1-to-4"], ["story-low", "nonfiction"], ["story-high"], False),
+                (["--domain", "children_fiction"], ["story-low", "story-high"], ["nonfiction"], False),
+                (["--domain", "children_fiction", "--tiers-1-to-4", "--fixed-windows"],
+                 ["story-low"], ["story-high", "nonfiction"], True),
+                (["--domain", "informational", "--domain", "children_fiction"],
+                 ["story-low", "story-high", "nonfiction"], [], False),
+            ]
+            for flags, included, excluded, windowed in cases:
+                with self.subTest(flags=flags), redirect_stdout(io.StringIO()) as out:
+                    self.assertEqual(cli_main(base + flags), 0)
+                    rows = out.getvalue()
+                    for record_id in included:
+                        suffix = "#w0" if windowed else ""
+                        self.assertIn(f"{record_id}{suffix} |", rows)
+                    for record_id in excluded:
+                        self.assertNotIn(record_id, rows)
+
     def test_batch_invalid_input_preserves_output(self):
         valid = json.dumps({"body": "राम घर गया।", "language": "hi"}, ensure_ascii=False)
         cases = [

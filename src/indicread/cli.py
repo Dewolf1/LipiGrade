@@ -237,6 +237,12 @@ def cmd_eval(args: argparse.Namespace) -> int:
 
 def cmd_inspect_errors(args: argparse.Namespace) -> int:
     records = _load_corpus_or_exit(args.corpus, language=args.lang, split=args.split)
+    if args.tiers_1_to_4:
+        records = [r for r in records if 1 <= r.difficulty_tier <= 4]
+    if args.domain:
+        records = [r for r in records if r.domain in args.domain]
+    if args.fixed_windows:
+        records = [w for r in records for w in extract_fixed_windows(r)]
     scorer = IndicReadScorer.load(args.weights)
     rows = find_disagreements(records, lambda t, l: scorer.score(t, l).predicted_score, limit=args.limit)
     for idx, row in enumerate(rows, start=1):
@@ -643,6 +649,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_err.add_argument("--split", default="test")
     p_err.add_argument("--weights", default=None)
     p_err.add_argument("--limit", type=int, default=10)
+    p_err.add_argument("--tiers-1-to-4", action="store_true", help="Exclude Tier 5 prose")
+    p_err.add_argument("--domain", action="append", help="Filter by exact corpus domain (repeat to allow multiple domains)")
+    p_err.add_argument("--fixed-windows", action="store_true", help="Inspect sentence-aligned ~60-word windows instead of full passages")
     p_err.set_defaults(func=cmd_inspect_errors)
 
     p_blind = sub.add_parser("export-blind-sheet", help="Export stratified blind CSV for human verification")
