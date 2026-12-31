@@ -29,7 +29,7 @@ SCRIPT_RANGES = {
 
 COPYRIGHT_PAT = re.compile(
     r"([^.\n]{0,80}(?:©|copyright|all rights reserved|creative commons|cc[- ]?by|"
-    r"ncert|gseb|gcert|ktbs|dsert|textbook society|mitra|reproduce|permission|"
+    r"ncert|gseb|gcert|ktbs|dsert|textbook society|mitra|reproduce|permission|not to be republished|"
     r"પાઠ્યપુસ્તક|હક્ક|કોપીરાઇટ|ಪ್ರಕಾಶನ|ಹಕ್ಕು|ಪಠ್ಯಪುಸ್ತಕ)[^.\n]{0,120})",
     re.I,
 )
@@ -189,7 +189,7 @@ def extract_copyright_and_mismatch(full_text: str, api_license: str) -> tuple[st
 
     has_restrictive = any(
         k in low
-        for k in ["all rights reserved", "no part of this", "not be reproduced", "prior permission", "© ncert"]
+        for k in ["all rights reserved", "no part of this", "not be reproduced", "not to be republished", "prior permission", "© ncert"]
     )
     has_cc = any(k in low for k in ["creative commons", "cc by", "cc-by"])
 
