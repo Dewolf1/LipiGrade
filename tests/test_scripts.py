@@ -37,6 +37,30 @@ class TestScripts(unittest.TestCase):
         text = " ".join(f"**{word}**" for word in words)
         self.assertEqual(tokenize_words(text, SUPPORTED_LANGUAGES["hi"]), words)
 
+    def test_script_purity_ignores_joiners(self):
+        for lang, text in (("mr", "सूर्\u200dय"), ("ml", "കുട്ടികള്\u200d"), ("hi", "क्\u200cष")):
+            with self.subTest(lang=lang):
+                analysis = analyze_text(text, language=lang)
+                self.assertEqual(analysis.script_purity, 1.0)
+
+    def test_script_purity_keeps_other_non_script_characters(self):
+        # Both a Latin letter and a zero-width space still count against purity.
+        for other in ("X", "\u200b"):
+            with self.subTest(other=other):
+                analysis = analyze_text(f"क्\u200cष {other}!", language="hi")
+                self.assertEqual(analysis.total_script_chars, 3)
+                self.assertEqual(analysis.total_chars, 4)
+                self.assertEqual(analysis.script_purity, 0.75)
+                self.assertEqual(analysis.coda_virama_count, 1)
+                self.assertEqual(analysis.conjunct_count, 0)
+
+    def test_script_purity_without_countable_characters(self):
+        for text in ("", "\u200c\u200d"):
+            with self.subTest(text=text):
+                analysis = analyze_text(text)
+                self.assertEqual(analysis.total_chars, 0)
+                self.assertEqual(analysis.script_purity, 0.0)
+
     def test_devanagari_conjunct_vs_simple(self):
         simple = analyze_word("कमल", SUPPORTED_LANGUAGES["hi"])
         self.assertEqual(simple.akshara_count, 3)

@@ -461,7 +461,11 @@ def analyze_text(text: str, language: str = "hi") -> TextAnalysis:
     raw_words = tokenize_words(norm, spec)
     word_stats = [analyze_word(w, spec) for w in raw_words]
 
-    non_ws_chars = [c for c in norm if not c.isspace() and not unicodedata.category(c).startswith("P")]
+    # ZWNJ and ZWJ affect shaping but do not indicate a different script.
+    non_ws_chars = [
+        c for c in norm
+        if not c.isspace() and c not in "\u200C\u200D" and not unicodedata.category(c).startswith("P")
+    ]
     script_chars = [c for c in non_ws_chars if spec.in_script(c)]
     purity = (len(script_chars) / len(non_ws_chars)) if non_ws_chars else 0.0
 
