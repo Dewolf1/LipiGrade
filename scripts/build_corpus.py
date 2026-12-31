@@ -16,6 +16,8 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
+from dataclasses import replace
+from datetime import datetime, timezone
 import hashlib
 import io
 import json
@@ -24,6 +26,7 @@ import re
 import sys
 import time
 import unicodedata
+from urllib.parse import quote
 import zipfile
 
 import requests
@@ -36,7 +39,7 @@ from indicread.dataset import BenchmarkRecord, assign_grouped_splits, audit_corp
 from indicread.scripts import SUPPORTED_LANGUAGES, analyze_text, normalize_text, split_sentences
 
 HEADERS = {
-    "User-Agent": "IndicReadBenchmark/0.1 (https://example.org/indicread; mailto:indicread-research@example.org) python-requests"
+    "User-Agent": "LipiGrade-IndicRead/0.1.0 (https://github.com/Dewolf1/LipiGrade) python-requests"
 }
 SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
@@ -557,6 +560,16 @@ def fetch_wiki_langlinks(cache_dir: Path) -> tuple[dict[str, list[str]], dict[st
     return titles_by_lang, en_map_by_lang
 
 
+def build_history_url(lang: str, title: str, fullurl: str | None = None) -> str:
+    """Construct the canonical MediaWiki page-history URL for CC BY-SA attribution."""
+    if fullurl and "/wiki/" in fullurl:
+        slug = fullurl.split("/wiki/", 1)[1].split("#", 1)[0].split("?", 1)[0]
+        if slug:
+            return f"https://{lang}.wikipedia.org/w/index.php?title={slug}&action=history"
+    slug = quote((title or "").strip().replace(" ", "_"), safe="")
+    return f"https://{lang}.wikipedia.org/w/index.php?title={slug}&action=history"
+
+
 def _clean_wiki_paragraphs(extract: str, language: str, max_passages: int = 2) -> list[str]:
     """Extract clean, substantive formal prose paragraphs from a Wikipedia plain-text extract."""
     candidates: list[str] = []
@@ -613,6 +626,7 @@ def build_wikipedia_tier5_records(
             pages_data = []
             for start in range(0, len(titles), 20):
                 batch = titles[start : start + 20]
+                fetched_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
                 data = _get_json_with_retry(
                     f"https://{lang_code}.wikipedia.org/w/api.php",
                     params={
@@ -636,11 +650,17 @@ def build_wikipedia_tier5_records(
                         and "disambiguation" not in page.get("pageprops", {})
                         and page.get("extract")
                     ):
+                        fullurl = page.get("fullurl", f"https://{lang_code}.wikipedia.org/?curid={page['pageid']}")
+                        rev_raw = page.get("lastrevid")
+                        rev_id = str(rev_raw).strip() if rev_raw is not None and str(rev_raw).strip() else None
                         pages_data.append(
                             {
                                 "pageid": page["pageid"],
                                 "title": page["title"],
-                                "fullurl": page.get("fullurl", f"https://{lang_code}.wikipedia.org/?curid={page['pageid']}"),
+                                "fullurl": fullurl,
+                                "revision_id": rev_id,
+                                "page_history_url": build_history_url(lang_code, page["title"], fullurl),
+                                "retrieved_at": fetched_at,
                                 "extract": page["extract"],
                             }
                         )
@@ -650,12 +670,14 @@ def build_wikipedia_tier5_records(
             if intro_passages < 65:
                 existing_ids = {p["pageid"] for p in pages_data}
                 for p_entry in list(pages_data)[:35]:
+                    full_fetched_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
                     full_data = _get_json_with_retry(
                         f"https://{lang_code}.wikipedia.org/w/api.php",
                         params={
                             "action": "query",
                             "pageids": p_entry["pageid"],
-                            "prop": "extracts",
+                            "prop": "extracts|info",
+                            "inprop": "url",
                             "explaintext": 1,
                             "exsectionformat": "plain",
                             "format": "json",
@@ -665,6 +687,20 @@ def build_wikipedia_tier5_records(
                     full_page = full_data.get("query", {}).get("pages", {}).get(str(p_entry["pageid"]), {})
                     if full_page.get("extract") and p_entry["pageid"] in existing_ids:
                         p_entry["extract"] = full_page["extract"]
+                        if full_page.get("title"):
+                            p_entry["title"] = full_page["title"]
+                        if full_page.get("fullurl"):
+                            p_entry["fullurl"] = full_page["fullurl"]
+                        full_rev_raw = full_page.get("lastrevid")
+                        p_entry["revision_id"] = (
+                            str(full_rev_raw).strip()
+                            if full_rev_raw is not None and str(full_rev_raw).strip()
+                            else None
+                        )
+                        p_entry["page_history_url"] = build_history_url(
+                            lang_code, p_entry["title"], p_entry["fullurl"]
+                        )
+                        p_entry["retrieved_at"] = full_fetched_at
                     time.sleep(0.4)
             cache_file.write_text(json.dumps(pages_data, ensure_ascii=False), encoding="utf-8")
 
@@ -681,28 +717,48 @@ def build_wikipedia_tier5_records(
                     continue
                 doc_id = f"wp_{lang_code}_{page['pageid']}"
                 url = page["fullurl"]
+                raw_rev = page.get("revision_id") or page.get("lastrevid")
+                revision_id = str(raw_rev).strip() if raw_rev is not None and str(raw_rev).strip() else None
+                page_history_url = (
+                    str(page.get("page_history_url") or build_history_url(lang_code, page["title"], url)).strip()
+                    or None
+                )
+                raw_ret = page.get("retrieved_at")
+                retrieved_at = str(raw_ret).strip() if raw_ret is not None and str(raw_ret).strip() else None
+                meta_parts = [url]
+                if revision_id:
+                    meta_parts.append(f"rev. {revision_id}")
+                if page_history_url:
+                    meta_parts.append(f"history: {page_history_url}")
+                if retrieved_at:
+                    meta_parts.append(f"retrieved {retrieved_at}")
                 attribution = (
-                    f"Wikipedia article '{page['title']}' ({url}) by Wikipedia contributors, "
+                    f"Wikipedia article '{page['title']}' ({', '.join(meta_parts)}) by Wikipedia contributors, "
                     "licensed under CC BY-SA 4.0."
                 )
                 en_topic = en_map.get(lang_code, {}).get(page["title"])
                 parallel_id = f"wp:{en_topic}" if en_topic else None
-                rec = build_record(
-                    record_id=f"{lang_code}-wp-{page['pageid']}-p{idx:02d}",
-                    language=lang_code,
-                    text=text,
-                    difficulty_tier=5,
-                    raw_source_level="wikipedia_encyclopedic",
-                    label_basis="wikimedia_encyclopedic_prose",
-                    domain="encyclopedic_informational",
-                    source_name="Wikipedia",
-                    source_doc_id=doc_id,
-                    source_title=page["title"],
-                    source_url=url,
-                    author="Wikipedia contributors",
-                    license_name="CC BY-SA 4.0",
-                    attribution=attribution,
-                    parallel_group_id=parallel_id,
+                rec = replace(
+                    build_record(
+                        record_id=f"{lang_code}-wp-{page['pageid']}-p{idx:02d}",
+                        language=lang_code,
+                        text=text,
+                        difficulty_tier=5,
+                        raw_source_level="wikipedia_encyclopedic",
+                        label_basis="wikimedia_encyclopedic_prose",
+                        domain="encyclopedic_informational",
+                        source_name="Wikipedia",
+                        source_doc_id=doc_id,
+                        source_title=page["title"],
+                        source_url=url,
+                        author="Wikipedia contributors",
+                        license_name="CC BY-SA 4.0",
+                        attribution=attribution,
+                        parallel_group_id=parallel_id,
+                    ),
+                    revision_id=revision_id,
+                    page_history_url=page_history_url,
+                    retrieved_at=retrieved_at,
                 )
                 seen_hashes.add(digest)
                 records.append(rec)
@@ -712,14 +768,23 @@ def build_wikipedia_tier5_records(
     return records, stats
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build the openly licensed IndicRead benchmark corpus.")
-    parser.add_argument("--out", default=str(ROOT / "data" / "benchmark.jsonl"))
-    parser.add_argument("--summary-out", default=str(ROOT / "data" / "summary.json"))
+    parser.add_argument(
+        "--out-dir",
+        default=str(ROOT / "data"),
+        help="Directory to write split storyweaver.jsonl (CC BY 4.0) and wikipedia.jsonl (CC BY-SA 4.0) files.",
+    )
+    parser.add_argument(
+        "--summary-out",
+        default=None,
+        help="Path for summary JSON (defaults to <out-dir>/summary.json).",
+    )
     parser.add_argument("--cache-dir", default=str(ROOT / ".cache" / "indicread"))
     parser.add_argument("--seed", type=int, default=42)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
+    out_dir = Path(args.out_dir)
     cache_dir = Path(args.cache_dir)
     cache_dir.mkdir(parents=True, exist_ok=True)
 
@@ -736,17 +801,33 @@ def main() -> int:
     print("    Wikipedia Tier 5 summary:", json.dumps(wp_stats, ensure_ascii=False))
 
     all_records = sw_records + wp_records
+    sw_ids = {r.id for r in sw_records}
     # Deduplicate across sources if needed and assign grouped train/dev/test splits
     split_records = assign_grouped_splits(all_records, train_ratio=0.60, dev_ratio=0.15, seed=args.seed)
-    report = audit_corpus(split_records, min_words=12, min_purity=0.80)
-    if not report.passed:
+    storyweaver_split = [r for r in split_records if r.id in sw_ids]
+    wikipedia_split = [r for r in split_records if r.id not in sw_ids]
+
+    license_errors = [
+        f"{r.id}: expected 'CC BY 4.0' in storyweaver.jsonl, found {r.license!r}"
+        for r in storyweaver_split
+        if r.license != "CC BY 4.0"
+    ] + [
+        f"{r.id}: expected 'CC BY-SA 4.0' in wikipedia.jsonl, found {r.license!r}"
+        for r in wikipedia_split
+        if r.license != "CC BY-SA 4.0"
+    ]
+    report = audit_corpus(split_records, min_words=12, min_purity=0.80, release=True)
+    all_errors = license_errors + report.errors
+    if all_errors:
         print("AUDIT FAILED:")
-        for err in report.errors[:20]:
+        for err in all_errors[:20]:
             print(" ", err)
         return 1
 
-    out_path = Path(args.out)
-    save_corpus(split_records, out_path)
+    sw_out_path = out_dir / "storyweaver.jsonl"
+    wp_out_path = out_dir / "wikipedia.jsonl"
+    save_corpus(storyweaver_split, sw_out_path)
+    save_corpus(wikipedia_split, wp_out_path)
 
     summary = {
         "total_passages": report.total_records,
@@ -759,11 +840,14 @@ def main() -> int:
         "audit_passed": report.passed,
         "audit_warnings": len(report.warnings),
     }
-    summary_path = Path(args.summary_out)
+    summary_path = Path(args.summary_out) if args.summary_out else out_dir / "summary.json"
     summary_path.parent.mkdir(parents=True, exist_ok=True)
     summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    print(f"4/4 Saved {report.total_records} audited passages to {out_path}")
+    print(
+        f"4/4 Saved {len(storyweaver_split)} StoryWeaver passages to {sw_out_path} "
+        f"and {len(wikipedia_split)} Wikipedia passages to {wp_out_path}"
+    )
     print(json.dumps(summary, indent=2, ensure_ascii=False))
     return 0
 
