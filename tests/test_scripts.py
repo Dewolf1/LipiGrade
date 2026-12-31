@@ -136,6 +136,29 @@ class TestScripts(unittest.TestCase):
         chillu = analyze_word("കുട്ടികൾ", SUPPORTED_LANGUAGES["ml"])
         self.assertGreaterEqual(chillu.coda_virama_count, 1)
 
+    def test_malayalam_dot_reph_joins_following_consonant(self):
+        spec = SUPPORTED_LANGUAGES["ml"]
+        metrics = (
+            "akshara_count", "syllable_count", "conjunct_count",
+            "coda_virama_count", "matra_count", "heavy_matra_count",
+            "heavy_syllable_count",
+        )
+        for historical, expanded in (
+            ("ൎക്ക", "ര്ക്ക"),
+            ("ൎകാ", "ര്കാ"),
+            ("അൎക്ക", "അര്ക്ക"),
+        ):
+            with self.subTest(word=historical):
+                actual = analyze_word(historical, spec)
+                expected = analyze_word(expanded, spec)
+                self.assertEqual(actual.word, historical)
+                self.assertEqual(actual.char_count, len(historical))
+                for metric in metrics:
+                    self.assertEqual(getattr(actual, metric), getattr(expected, metric), metric)
+                self.assertEqual(actual.coda_virama_count, 0)
+        self.assertEqual(analyze_word("ർ", spec).coda_virama_count, 1)
+        self.assertEqual(analyze_word("ൎ", spec).coda_virama_count, 0)
+
     def test_indic_digits_excluded_from_word_tokens(self):
         # Gujarati / Devanagari digits alone should not become alphabetic word tokens
         res = analyze_text("૨૦૨૬ વર્ષમાં ૩ પુસ્તકો વાંચ્યા.", language="gu")

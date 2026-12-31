@@ -185,7 +185,7 @@ MALAYALAM_SPEC = ScriptSpec(
     virama="\u0D4D",
     nukta=None,
     modifiers=_cp_set((0x0D00, 0x0D04), 0x0D3D),
-    special_consonants=_cp_set((0x0D7A, 0x0D7F), 0x0D4E),  # Chillu letters ൺ..ൿ and dot reph ൎ
+    special_consonants=_cp_set((0x0D7A, 0x0D7F)),  # Chillu letters ൺ..ൿ
     uses_ligature_conjuncts=True,
 )
 
@@ -346,8 +346,18 @@ def analyze_word(word: str, spec: ScriptSpec) -> WordStats:
             i += 1
             continue
 
-        if ch in spec.consonants:
+        # Malayalam dot reph represents an initial ra in the following
+        # consonant cluster, not a standalone dead consonant.
+        has_dot_reph = (
+            spec.name == "malayalam" and ch == "\u0D4E"
+            and i + 1 < n and clean[i + 1] in spec.consonants
+        )
+        if ch in spec.consonants or has_dot_reph:
             cluster_consonants = 1
+            if has_dot_reph:
+                cluster_consonants += 1
+                conjunct_count += 1
+                i += 1
             has_coda_virama = False
             i += 1
             if i < n and clean[i] == spec.nukta:
