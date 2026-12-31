@@ -1,4 +1,5 @@
 from contextlib import redirect_stderr, redirect_stdout
+from dataclasses import replace
 import csv
 import io
 import json
@@ -11,6 +12,7 @@ import unittest
 
 from indicread.cli import main as cli_main
 from indicread.dataset import assign_grouped_splits, build_record, save_corpus
+from indicread.scorer import IndicReadScorer
 
 
 class TestCliWorkflow(unittest.TestCase):
@@ -81,6 +83,57 @@ class TestCliWorkflow(unittest.TestCase):
                         self.assertIn(f"{record_id}{suffix} |", rows)
                     for record_id in excluded:
                         self.assertNotIn(record_id, rows)
+
+    def test_train_fixed_windows_preserves_frozen_weights(self):
+        sentence = " ".join(["घर"] * 60) + "।"
+        records = [
+            build_record(
+                record_id=record_id, language="hi", text=text,
+                difficulty_tier=tier, raw_source_level="test",
+                label_basis="test", domain="test", source_name="test",
+                source_doc_id=record_id, source_title=record_id,
+                source_url="https://example.org", author="test",
+                license_name="CC BY 4.0", attribution="test", split=split,
+            )
+            for record_id, text, tier, split in [
+                ("train-a", sentence + " " + sentence, 1, "train"),
+                ("train-b", sentence, 3, "train"),
+                ("train-short", "घर।", 2, "train"),
+                ("dev-a", sentence, 1, "dev"),
+                ("test-a", sentence, 4, "test"),
+            ]
+        ]
+        default_path = IndicReadScorer.default_weights_path()
+        original = default_path.read_bytes()
+        with tempfile.TemporaryDirectory() as tmp:
+            corpus, weights = Path(tmp) / "data.jsonl", Path(tmp) / "experimental.json"
+            save_corpus(records, corpus)
+            base = ["train", "--corpus", str(corpus), "--fixed-windows"]
+            with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                self.assertNotEqual(cli_main(base), 0)
+                self.assertNotEqual(cli_main(base + ["--out", str(default_path)]), 0)
+                self.assertEqual(cli_main(base + ["--out", str(weights)]), 0)
+            payload = json.loads(weights.read_text(encoding="utf-8"))
+            self.assertEqual(payload["models"]["hi"]["train_size"], 3)
+            self.assertEqual(payload["metadata"]["train_records"], 3)
+            self.assertEqual(payload["metadata"]["dev_records"], 1)
+            self.assertTrue(payload["metadata"]["fixed_windows"])
+            self.assertEqual(default_path.read_bytes(), original)
+
+            # A corpus with no eligible training windows must not write weights.
+            save_corpus([records[2]], corpus)
+            before = weights.read_bytes()
+            with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                self.assertNotEqual(cli_main(base + ["--out", str(weights)]), 0)
+            self.assertEqual(weights.read_bytes(), before)
+
+            # Reject train/dev document leakage before fitting.
+            save_corpus([records[0], replace(records[3], source_doc_id=records[0].source_doc_id)], corpus)
+            stderr = io.StringIO()
+            with redirect_stdout(io.StringIO()), redirect_stderr(stderr):
+                self.assertNotEqual(cli_main(base + ["--out", str(weights)]), 0)
+            self.assertIn("disjoint train/dev", stderr.getvalue())
+            self.assertEqual(weights.read_bytes(), before)
 
     def test_batch_invalid_input_preserves_output(self):
         valid = json.dumps({"body": "राम घर गया।", "language": "hi"}, ensure_ascii=False)

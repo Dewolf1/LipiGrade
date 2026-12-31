@@ -91,6 +91,9 @@ indicread audit --release --corpus data/storyweaver.jsonl data/wikipedia.jsonl
 
 # 5. Batch-score JSONL or line-delimited text
 indicread batch --lang mr --input input.txt --out scored.jsonl
+
+# 6. Fit experimental window-matched weights (preserves the bundled model)
+indicread train --fixed-windows --out experimental_weights.json
 ```
 
 ```python

@@ -179,16 +179,36 @@ def cmd_audit(args: argparse.Namespace) -> int:
 
 
 def cmd_train(args: argparse.Namespace) -> int:
+    if args.fixed_windows and (
+        args.out is None
+        or Path(args.out).resolve() == IndicReadScorer.default_weights_path().resolve()
+    ):
+        print("Fixed-window training requires --out pointing to separate experimental weights.", file=sys.stderr)
+        return 1
     train_recs = _load_corpus_or_exit(args.corpus, split="train")
     dev_recs = _load_corpus_or_exit(args.corpus, split="dev")
     if not train_recs:
         raise SystemExit("No training records found in corpus.")
+    if args.fixed_windows:
+        train_docs = {(r.language, r.source_doc_id) for r in train_recs}
+        dev_docs = {(r.language, r.source_doc_id) for r in dev_recs}
+        if train_docs & dev_docs:
+            print("Fixed-window training requires disjoint train/dev source documents.", file=sys.stderr)
+            return 1
+        # Window records retain their source documents for the existing grouped CV.
+        train_recs = [w for r in train_recs for w in extract_fixed_windows(r)
+                      if 45 <= w.word_count <= 75]
+        dev_recs = [w for r in dev_recs for w in extract_fixed_windows(r)
+                    if 45 <= w.word_count <= 75]
+        if not train_recs:
+            print("No eligible fixed training windows found in corpus.", file=sys.stderr)
+            return 1
     scorer = IndicReadScorer.fit_corpus(train_recs, dev_records=dev_recs)
     corpus_meta = ", ".join(str(p) for p in args.corpus) if isinstance(args.corpus, (list, tuple)) else str(args.corpus)
-    saved_path = scorer.save(
-        args.out,
-        metadata={"corpus": corpus_meta, "train_records": len(train_recs), "dev_records": len(dev_recs)},
-    )
+    metadata = {"corpus": corpus_meta, "train_records": len(train_recs), "dev_records": len(dev_recs)}
+    if args.fixed_windows:
+        metadata["fixed_windows"] = True
+    saved_path = scorer.save(args.out, metadata=metadata)
     print(f"Saved calibrated models for {sorted(scorer.models)} to {saved_path}")
     for lang, params in sorted(scorer.models.items()):
         print(f"  {lang}: n_train={params.train_size}, alpha={params.alpha}, intercept={params.intercept}")
@@ -633,6 +653,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_train = sub.add_parser("train", help="Fit calibrated per-language ridge models on train/dev splits")
     p_train.add_argument("--corpus", nargs="+", default=default_corpora)
     p_train.add_argument("--out", default=None)
+    p_train.add_argument("--fixed-windows", action="store_true", help="Fit experimental weights on 45–75-word sentence-aligned windows (requires separate --out)")
     p_train.set_defaults(func=cmd_train)
 
     p_eval = sub.add_parser("eval", help="Evaluate calibrated scorer and baselines on a split")
