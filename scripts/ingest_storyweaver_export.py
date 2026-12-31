@@ -8,14 +8,16 @@ Intended for validating and staging future official Pratham Books StoryWeaver JS
 from __future__ import annotations
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 import hashlib
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
 import sys
 import unicodedata
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -160,6 +162,205 @@ def build_attribution(raw: dict) -> tuple[str, str, str]:
     tr_clause = f" (translated by {tr_str})" if tr_str else ""
     attr = f'"{title}" by {author_str}{tr_clause}, {publisher}, {source_url}, licensed under CC BY 4.0.'
     return author_str, source_url, attr
+
+
+@dataclass
+class BloomBook:
+    """Offline candidate for deduplication, not a StoryWeaver export or release record."""
+
+    language: str
+    title: str
+    en_title: str
+    full_text: str
+    reading_level: int
+    doc_id: str
+    source_url: str
+    origin_copyright: str
+    origin_contributions: str
+    publisher: str
+    license_type: str
+
+    def dedupe_kwargs(self) -> dict[str, str]:
+        """Pass all origin evidence to DedupeIndex.check_and_register, including publisher."""
+        evidence = (self.origin_contributions, self.publisher, self.source_url)
+        return dict(
+            lang=self.language, doc_id=self.doc_id, title=self.title, en_title=self.en_title,
+            full_text=self.full_text, source_platform="bloom", origin_copyright=self.origin_copyright,
+            origin_contributions=" ".join(filter(None, evidence)),
+        )
+
+
+@dataclass
+class _BloomScope:
+    tag: str
+    lang: str = ""
+    story_page: bool = False
+    field: str = ""
+    parts: list[str] | None = None
+
+
+class _BloomHTML(HTMLParser):
+    """Collect book fields separately from target-language editables on story pages."""
+
+    _VOID = set("area base br col embed hr img input link meta param source track wbr".split())
+    _MATTER = {"bloom-frontmatter", "bloom-backmatter", "frontmatter", "backmatter",
+               "frontcover", "backcover", "cover"}
+    LICENSE_FIELDS = ("license", "licenseurl", "licensedescription")
+    CREDIT_FIELDS = ("contributions", "originalcontributions", "credits", "author", "authors",
+                     "translator", "translators", "illustrator", "acknowledgments")
+
+    def __init__(self, lang: str) -> None:
+        super().__init__()
+        self.lang = lang
+        self.stack = [_BloomScope("")]
+        self.fields: dict[str, list[str]] = defaultdict(list)
+        self.body: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        a = {key: value or "" for key, value in attrs}
+        parent = self.stack[-1]
+        if tag in {"script", "style", "template"} or parent.field == "skip":
+            if tag not in self._VOID:
+                self.stack.append(_BloomScope(tag, field="skip"))
+            return
+        if len(a) != len(attrs):
+            raise ValueError("duplicate Bloom HTML attribute")
+        lang = a.get("lang", parent.lang).lower()
+        classes = set(a.get("class", "").lower().split())
+        story = parent.story_page
+        if "bloom-page" in classes:
+            story = not classes.intersection(self._MATTER)
+
+        field, parts = parent.field, parent.parts
+        if tag in {"div", "p", "br", "li"} and parts is not None:
+            parts.append(" ")
+        if "data-book" in a:
+            field, parts = a["data-book"].lower(), []
+        elif field == "booktitle" and lang != parent.lang:
+            parts = []
+        elif not field and story and "bloom-editable" in classes and a.get("lang", "").lower() == self.lang:
+            parts = self.body
+            parts.append(" ")
+        self._record_metadata(tag, a, field)
+        if tag not in self._VOID:
+            self.stack.append(_BloomScope(tag, lang, story, field, parts))
+
+    def _record_metadata(self, tag: str, a: dict[str, str], field: str) -> None:
+        if tag == "meta" and self.stack[-1].tag in {"head", "html", ""}:
+            name = a.get("name", "").lower()
+            if name in {"reading-level", "reading_level"}:
+                name = "readinglevel"
+            self.fields[name].append(a.get("content", ""))
+        if "data-copyright" in a:
+            key = "imagecopyright" if tag == "img" else "copyright"
+            self.fields[key].append(a["data-copyright"])
+        if tag in {"html", "body"} or a.get("id") == "bloomDataDiv":
+            for attr, key in (("data-leveledreaderlevel", "readinglevel"),
+                              ("data-reading-level", "readinglevel"), ("data-license", "license")):
+                if attr in a:
+                    self.fields[key].append(a[attr])
+
+        if tag in {"a", "link"} and a.get("href"):
+            if field in self.LICENSE_FIELDS:
+                self.fields["licenseurl"].append(a["href"])
+            elif "license" in a.get("rel", "").lower().split():
+                # A link outside a book license field cannot grant rights on its own.
+                self.fields["licenselink"].append(a["href"])
+            elif field in self.CREDIT_FIELDS or field in {"copyright", "originalcopyright", "publisher"}:
+                self.fields["creditlink"].append(a["href"])
+
+    def handle_data(self, data: str) -> None:
+        scope = self.stack[-1]
+        if scope.parts is not None and (scope.field or scope.lang == self.lang):
+            scope.parts.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in self._VOID:
+            return
+        if len(self.stack) == 1 or self.stack[-1].tag != tag:
+            raise ValueError("unbalanced Bloom HTML")
+        scope = self.stack.pop()
+        if scope.parts is not None:
+            if tag in {"div", "p", "li"}:
+                scope.parts.append(" ")
+            if scope.field and scope.parts is not self.stack[-1].parts:
+                key = "title:" + scope.lang if scope.field == "booktitle" else scope.field
+                self.fields[key].append("".join(scope.parts))
+
+
+def parse_bloom_html_book(path: Path, lang: str) -> BloomBook:
+    """Read one UTF-8 Bloom .htm with balanced tags, offline.
+
+    Use bookTitle and .bloom-editable[lang] for the requested language.
+    Require a CC BY 4.0 label or canonical URL in book license metadata and
+    one readingLevel (1..4 or Level 1..4, including data-leveledreaderlevel).
+    Raise ValueError for missing or conflicting evidence. Free-form license
+    notes require manual review. Without bookId or sourceUrl, the file path
+    identifies this local candidate only. Never synthesize a public URL.
+    """
+    language = normalize_language_code(lang)
+    if language not in SUPPORTED_LANGUAGES:
+        raise ValueError("unsupported Bloom language")
+    parser = _BloomHTML(language)
+    parser.feed(path.read_text(encoding="utf-8-sig"))
+    parser.close()
+    if len(parser.stack) != 1:
+        raise ValueError("unclosed Bloom HTML tags")
+
+    def values(*keys: str) -> list[str]:
+        items = (" ".join(v.split()) for k in keys for v in parser.fields[k])
+        return list(dict.fromkeys(v for v in items if v))
+
+    def single(key: str) -> str:
+        items = values(key)
+        if len(items) > 1:
+            raise ValueError(f"conflicting Bloom {key}")
+        return items[0] if items else ""
+
+    licenses = values(*parser.LICENSE_FIELDS)
+    if not licenses or not all(
+        re.fullmatch(r"(?i:CC[ _-]BY[ _-]4\.0)|https?://creativecommons\.org/licenses/by/4\.0/?", value)
+        for value in licenses + values("licenselink")
+    ):
+        raise ValueError("Bloom license must be explicit CC BY 4.0")
+
+    # Supplemental notices may contradict a valid URL. They never grant a license.
+    notices = " ".join(values("copyright", "originalcopyright", *parser.CREDIT_FIELDS))
+    if values("licensenotes") or re.search(
+        r"\ball rights reserved\b|\bCC[ _-]BY[ _-](?:NC|ND|SA)\b|\bCC0\b|\bpublic domain\b",
+        notices, re.I,
+    ):
+        raise ValueError("Bloom notices require review before accepting CC BY 4.0")
+
+    levels = set()
+    for value in values("readinglevel"):
+        match = re.fullmatch(r"(?:level[ _-])?([1-4])", value, re.I)
+        if not match:
+            raise ValueError("invalid Bloom reading_level")
+        levels.add(int(match[1]))
+    if len(levels) != 1:
+        raise ValueError("missing or conflicting Bloom reading_level")
+
+    title = single("title:" + language)
+    text = " ".join("".join(parser.body).split())
+    if not title or not text:
+        raise ValueError("missing target-language Bloom title or story text")
+    if not notices:
+        raise ValueError("missing Bloom attribution")
+    url = single("sourceurl")
+    if url:
+        source = urlsplit(url)
+        if (source.scheme not in {"http", "https"} or not source.hostname
+                or " " in url or source.username is not None):
+            raise ValueError("invalid Bloom source URL")
+    return BloomBook(
+        language=language, title=title, en_title=single("title:en"), full_text=text,
+        reading_level=levels.pop(), license_type="CC BY 4.0",
+        doc_id=single("bookid") or url or str(path), source_url=url,
+        origin_copyright=" ".join(values("copyright", "originalcopyright", "imagecopyright")),
+        origin_contributions=" ".join(values(*parser.CREDIT_FIELDS, "creditlink")),
+        publisher=" ".join(values("publisher", "originalpublisher")),
+    )
 
 
 @dataclass
