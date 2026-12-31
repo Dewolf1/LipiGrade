@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install test and build dependencies
-        run: python3 -m pip install "numpy>=1.24" "setuptools>=68.0" wheel
+        run: python3 -m pip install "numpy>=1.24" "requests>=2.31" "setuptools>=68.0" wheel
       - name: Run unit tests
         run: PYTHONPATH=src python3 -m unittest discover -s tests -v
       - name: Audit release corpora
