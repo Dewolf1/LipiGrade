@@ -270,7 +270,7 @@ class _BloomHTML(HTMLParser):
                 # A link outside a book license field cannot grant rights on its own.
                 self.fields["licenselink"].append(a["href"])
             elif field in self.CREDIT_FIELDS or field in {
-                "copyright", "originalcopyright", "publisher", "originalpublisher"
+                "copyright", "originalcopyright", "imagecopyright", "publisher", "originalpublisher"
             }:
                 self.fields["creditlink"].append(a["href"])
 

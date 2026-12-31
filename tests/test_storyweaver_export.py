@@ -173,6 +173,21 @@ class TestBloomHtmlBook(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "attribution"):
                     self.parse(both.replace("© Example Press", ""))
 
+        url = "https://storyweaver.org.in/"
+        image = f'<figure><span data-book="copyright"><a href="{url}">X</a></span></figure>'
+        both = html.replace("</body>", image + "</body>")
+        with self.assertRaisesRegex(ValueError, "attribution"):
+            self.parse(both.replace("© Example Press", ""))
+        book = self.parse(both)
+        with self.subTest(evidence="image copyright link"):
+            self.assertIn(url, book.origin_contributions)
+        index = DedupeIndex()
+        for attempt in range(2):
+            with self.subTest(attempt=attempt):
+                result = index.check_and_register(**book.dedupe_kwargs())
+                self.assertEqual((result.duplicate, result.stage), (True, "stage_1_origin_pratham"))
+        self.assertEqual(len(index.seen_doc_ids), 0)
+
     def test_publisher_origin_never_registers(self):
         for field in ("publisher", "originalPublisher"):
             for source in ("Pratham Books", '<a href="https://storyweaver.org.in/">X</a>'):
