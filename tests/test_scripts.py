@@ -109,6 +109,49 @@ class TestScripts(unittest.TestCase):
         self.assertGreater(analysis.script_purity, 0.95)
         self.assertGreater(analysis.coda_virama_count, 0)
 
+    def test_codas_make_each_preceding_light_syllable_heavy(self):
+        # Orthographic syllable counts, not phonetic pronunciations.
+        # The Tamil example is already used by the pulli regression above.
+        cases = (
+            ("ta", "பள்ளிக்கு", 3, 2, 2),
+            ("ta", "கற்கல்", 2, 2, 2),
+            ("ta", "காகல்", 2, 1, 2),  # long first syllable, light second + coda
+            ("hi", "काकत्", 2, 1, 2),
+            ("hi", "कक्\u200cपत्", 2, 2, 2),  # explicit non-ligating halant
+            ("ml", "കൽപൽ", 2, 2, 2),
+            ("ml", "കാൽപൽ", 2, 2, 2),
+            ("ml", "അൽ", 1, 1, 1),  # independent short vowel
+            ("bn", "কৎপৎ", 2, 2, 2),  # khanda ta is also a dead consonant
+        )
+        for lang, word, syllables, codas, heavy in cases:
+            with self.subTest(lang=lang, word=word):
+                result = analyze_word(word, SUPPORTED_LANGUAGES[lang])
+                self.assertEqual(result.syllable_count, syllables)
+                self.assertEqual(result.coda_virama_count, codas)
+                self.assertEqual(result.heavy_syllable_count, heavy)
+
+    def test_codas_do_not_count_an_already_heavy_syllable_twice(self):
+        cases = (
+            ("ta", "கால்கா", 2, 1, 2),  # long vowel with a coda
+            ("ta", "ல்க்", 1, 2, 1),  # consecutive initial dead consonants
+            ("ta", "கல்க", 2, 1, 1),  # following open syllable remains light
+            ("hi", "क्\u200cत्", 1, 2, 1),
+            ("ml", "കൽൾ", 1, 2, 1),  # consecutive chillus
+            ("ml", "ൽ", 1, 1, 1),  # same standalone fallback as virama
+            ("ml", "കംൽ", 1, 1, 1),  # already heavy by modifier
+            ("ml", "ആൽ", 1, 1, 1),  # independent long vowel
+            ("ml", "ൎക്കൽ", 1, 1, 1),  # dot reph / conjunct is already heavy
+            ("ml", "കാൽപ", 2, 1, 1),
+            ("ta", "கா", 1, 0, 1),
+            ("ta", "க", 1, 0, 0),
+        )
+        for lang, word, syllables, codas, heavy in cases:
+            with self.subTest(lang=lang, word=word):
+                result = analyze_word(word, SUPPORTED_LANGUAGES[lang])
+                self.assertEqual(result.syllable_count, syllables)
+                self.assertEqual(result.coda_virama_count, codas)
+                self.assertEqual(result.heavy_syllable_count, heavy)
+
     def test_unicode_paragraph_separator_and_nfc(self):
         # Ensure \u2029 (seen in pb-source files) is normalized cleanly
         text = "हिरण दौड़ रहा था।\u2029वह नाला कूद गया।"

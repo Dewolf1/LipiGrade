@@ -314,6 +314,7 @@ def analyze_word(word: str, spec: ScriptSpec) -> WordStats:
     matra_count = 0
     heavy_matra_count = 0
     heavy_syllable_count = 0
+    last_syllable_was_heavy = False
     modifier_count = 0
     script_chars = 0
 
@@ -336,6 +337,7 @@ def analyze_word(word: str, spec: ScriptSpec) -> WordStats:
                 i += 1
             if is_heavy:
                 heavy_syllable_count += 1
+            last_syllable_was_heavy = is_heavy
             continue
 
         if ch in spec.special_consonants:
@@ -343,6 +345,9 @@ def analyze_word(word: str, spec: ScriptSpec) -> WordStats:
             coda_virama_count += 1
             if syllable_count == 0:
                 syllable_count = 1
+            if not last_syllable_was_heavy:
+                heavy_syllable_count += 1
+                last_syllable_was_heavy = True
             i += 1
             continue
 
@@ -404,11 +409,16 @@ def analyze_word(word: str, spec: ScriptSpec) -> WordStats:
             if has_coda_virama:
                 if syllable_count == 0:
                     syllable_count = 1
-                heavy_syllable_count = max(heavy_syllable_count, 1)
+                # A coda closes the preceding syllable, not a new syllable.
+                # Consecutive codas or an already heavy vowel count only once.
+                if not last_syllable_was_heavy:
+                    heavy_syllable_count += 1
+                    last_syllable_was_heavy = True
             else:
                 syllable_count += 1
                 if is_heavy:
                     heavy_syllable_count += 1
+                last_syllable_was_heavy = is_heavy
             continue
 
         if ch in spec.matras:
