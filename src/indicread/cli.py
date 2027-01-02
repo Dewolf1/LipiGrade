@@ -314,8 +314,36 @@ def cmd_export_blind_sheet(args: argparse.Namespace) -> int:
 
 
 def cmd_audit_human_sheet(args: argparse.Namespace) -> int:
-    """Evaluate human-assigned ratings in a blind CSV against proxy labels and scorers."""
-    by_id = {r.id: r for r in _load_corpus_or_exit(args.corpus)}
+    """Evaluate single- or multi-rater human ratings in blind CSV sheet(s)."""
+    from indicread.agreement import _evaluate_agreement_from_records, load_rating_sheets
+
+    corpus_recs = _load_corpus_or_exit(args.corpus)
+    by_id = {r.id: r for r in corpus_recs}
+    sheet_paths = [Path(s) for s in args.sheet]
+    weights_path = Path(args.weights) if args.weights else None
+    report = _evaluate_agreement_from_records(
+        sheet_paths,
+        corpus_recs,
+        weights_path=weights_path,
+    )
+
+    if args.json_out:
+        out_path = Path(args.json_out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(
+            json.dumps(report, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+
+    ratings, texts, _ = load_rating_sheets(sheet_paths)
+    if report["status"] == "unvalidated":
+        if args.json_out:
+            print("Status: unvalidated (no human ratings populated).")
+            return 0
+        raise SystemExit(
+            "Need at least 3 rated rows with `human_tier_1_to_5` populated."
+        )
+
     human_vals: list[float] = []
     proxy_vals: list[float] = []
     model_vals: list[float] = []
@@ -324,52 +352,65 @@ def cmd_audit_human_sheet(args: argparse.Namespace) -> int:
 
     scorer = IndicReadScorer.load(args.weights)
     baseline = HindiReadabilityBaseline()
+    for rid, items in sorted(ratings.items()):
+        rec = by_id.get(rid)
+        if rec is None:
+            continue
+        text = texts.get(rid) or rec.text
+        h = float(np.mean([v for _, v in items]))
+        m = scorer.score(text, language=rec.language).predicted_score
+        b = baseline.score(text, language=rec.language).difficulty_score
+        human_vals.append(h)
+        proxy_vals.append(float(rec.difficulty_tier))
+        model_vals.append(m)
+        baseline_vals.append(b)
+        rows_matched.append((rec.id, h, rec.difficulty_tier, m, text[:140]))
 
-    with Path(args.sheet).open("r", encoding="utf-8", newline="") as fh:
-        reader = csv.DictReader(fh)
-        for row in reader:
-            raw_rating = (row.get("human_tier_1_to_5") or "").strip()
-            if not raw_rating:
-                continue
-            rec = by_id.get(row["id"])
-            if rec is None:
-                continue
-            h = float(raw_rating)
-            m = scorer.score(rec.text, language=rec.language).predicted_score
-            b = baseline.score(rec.text, language=rec.language).difficulty_score
-            human_vals.append(h)
-            proxy_vals.append(float(rec.difficulty_tier))
-            model_vals.append(m)
-            baseline_vals.append(b)
-            rows_matched.append((rec.id, h, rec.difficulty_tier, m, rec.text[:140]))
+    if len(human_vals) < 3 and report["double_rated_items"] == 0 and not args.json_out:
+        raise SystemExit(
+            "Need at least 3 rated rows with `human_tier_1_to_5` populated."
+        )
 
-    if len(human_vals) < 3:
-        raise SystemExit("Need at least 3 rated rows with `human_tier_1_to_5` populated.")
+    if human_vals:
+        yh = np.array(human_vals, dtype=np.float64)
+        yp = np.array(proxy_vals, dtype=np.float64)
+        ym = np.array(model_vals, dtype=np.float64)
+        yb = np.array(baseline_vals, dtype=np.float64)
 
-    yh = np.array(human_vals, dtype=np.float64)
-    yp = np.array(proxy_vals, dtype=np.float64)
-    ym = np.array(model_vals, dtype=np.float64)
-    yb = np.array(baseline_vals, dtype=np.float64)
+        print(f"Rated passages: {len(yh)}")
+        print(
+            f"Human vs. Proxy Label   : rho={spearman_rho(yh, yp):.3f}, "
+            f"conc={pairwise_concordance(yh, yp):.3f}, "
+            f"QWK={quadratic_weighted_kappa(np.rint(yh).astype(int), yp.astype(int)):.3f}"
+        )
+        print(
+            f"Human vs. IndicRead     : rho={spearman_rho(yh, ym):.3f}, "
+            f"conc={pairwise_concordance(yh, ym):.3f}, "
+            f"QWK={quadratic_weighted_kappa(np.rint(yh).astype(int), np.clip(np.rint(ym), 1, 5).astype(int)):.3f}"
+        )
+        print(
+            f"Human vs. HRS/HGL       : rho={spearman_rho(yh, yb):.3f}, "
+            f"conc={pairwise_concordance(yh, yb):.3f}"
+        )
+        rows_matched.sort(key=lambda x: abs(x[1] - x[2]), reverse=True)
+        print("\nLargest human-vs-proxy disagreements:")
+        for rid, h, p, m, preview in rows_matched[:5]:
+            print(f"  {rid}: human={h:.1f}, proxy={p}, model={m:.2f} | {preview}")
 
-    print(f"Rated passages: {len(yh)}")
-    print(
-        f"Human vs. Proxy Label   : rho={spearman_rho(yh, yp):.3f}, "
-        f"conc={pairwise_concordance(yh, yp):.3f}, "
-        f"QWK={quadratic_weighted_kappa(np.rint(yh).astype(int), yp.astype(int)):.3f}"
-    )
-    print(
-        f"Human vs. IndicRead     : rho={spearman_rho(yh, ym):.3f}, "
-        f"conc={pairwise_concordance(yh, ym):.3f}, "
-        f"QWK={quadratic_weighted_kappa(np.rint(yh).astype(int), np.clip(np.rint(ym), 1, 5).astype(int)):.3f}"
-    )
-    print(
-        f"Human vs. HRS/HGL       : rho={spearman_rho(yh, yb):.3f}, "
-        f"conc={pairwise_concordance(yh, yb):.3f}"
-    )
-    rows_matched.sort(key=lambda x: abs(x[1] - x[2]), reverse=True)
-    print("\nLargest human-vs-proxy disagreements:")
-    for rid, h, p, m, preview in rows_matched[:5]:
-        print(f"  {rid}: human={h:.1f}, proxy={p}, model={m:.2f} | {preview}")
+    if report["double_rated_items"] > 0:
+        print(
+            f"\nInter-rater reliability ({report['status']}): "
+            f"double_rated={report['double_rated_items']}, "
+            f"overlap_30={report['overlap_30_rated_items']}, "
+            f"Krippendorff alpha (all paired)="
+            f"{report['krippendorff_alpha_ordinal_all_paired']}, "
+            f"overlap_30={report['krippendorff_alpha_ordinal_overlap_30']}"
+        )
+        for pair_key, stats in report["pairwise_rater_agreement"].items():
+            print(
+                f"  {pair_key}: n={stats['n_shared']}, "
+                f"QWK={stats['qwk']:.3f}, LWK={stats['lwk']:.3f}"
+            )
     return 0
 
 
@@ -684,10 +725,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_blind.add_argument("--out", required=True)
     p_blind.set_defaults(func=cmd_export_blind_sheet)
 
-    p_human = sub.add_parser("audit-human-sheet", help="Score a completed human-rating CSV against proxy labels")
+    p_human = sub.add_parser(
+        "audit-human-sheet",
+        help="Score single- or multi-rater completed human-rating CSV sheet(s)",
+    )
     p_human.add_argument("--corpus", nargs="+", default=default_corpora)
-    p_human.add_argument("--sheet", required=True)
+    p_human.add_argument("--sheet", nargs="+", required=True)
     p_human.add_argument("--weights", default=None)
+    p_human.add_argument("--json-out", default=None)
     p_human.set_defaults(func=cmd_audit_human_sheet)
 
     p_report = sub.add_parser("report", help="Write a Markdown benchmark evaluation report")
